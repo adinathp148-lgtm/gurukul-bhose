@@ -23,6 +23,33 @@ export const HeroSection = ({ slides = [], institution = {} }) => {
 
   const slide = effectiveSlides[currentSlideIndex] || effectiveSlides[0] || {};
 
+  const DEFAULT_EN_SLIDES = {
+    'slide-1': {
+      badge: 'Admissions Open - Current Academic Year',
+      title: 'Gurukul Vidyamandir & Junior College, Bhose',
+      subtitle: '5th to 12th Std. Sainik Pattern Residential School & College',
+      description: '4-acre scenic safe campus, military discipline, quality education and assured career success.',
+      ctaPrimaryText: 'Apply for Admission',
+      ctaSecondaryText: 'Download Brochure'
+    },
+    'slide-2': {
+      badge: 'Sainik Pattern Residential Training',
+      title: 'Assured Government Jobs & Careers After 12th',
+      subtitle: 'NDA, Army, Navy, Airforce, Police, MPSC, UPSC',
+      description: 'Daily morning & evening physical training, rifle shooting and competitive exam coaching alongside regular schooling.',
+      ctaPrimaryText: 'Explore Courses',
+      ctaSecondaryText: 'Campus Contact'
+    },
+    'slide-3': {
+      badge: 'Proven Tradition of Academic Excellence',
+      title: 'Gurukul Residential Science & Talent Academy',
+      subtitle: 'NEET, JEE, MHT-CET, Scholarship, Navodaya School',
+      description: 'Personalized mentorship, only 30 students per class, modern digital labs and expert coaching faculty.',
+      ctaPrimaryText: 'About Gurukul Bhose',
+      ctaSecondaryText: 'Watch Videos'
+    }
+  };
+
   // Bilingual resolution helper
   const getSlideText = () => {
     if (isMarathi) {
@@ -36,34 +63,27 @@ export const HeroSection = ({ slides = [], institution = {} }) => {
       };
     }
 
-    // English translations based on slide id/index with dynamic fallback
-    if (slide.id === 'slide-2') {
-      return {
-        badge: slide.badge || 'Sainik Pattern Residential Training',
-        title: slide.title || 'Assured Government Jobs & Careers After 12th',
-        subtitle: slide.subtitle || 'NDA, Army, Navy, Airforce, Police, MPSC, UPSC',
-        description: slide.description || 'Daily morning & evening physical training, rifle shooting and competitive exam coaching alongside regular schooling.',
-        ctaPrimaryText: slide.ctaText || slide.ctaPrimary?.text || 'Explore Courses',
-        ctaSecondaryText: slide.ctaSecondary?.text || 'Campus Contact'
-      };
-    }
-    if (slide.id === 'slide-3') {
-      return {
-        badge: slide.badge || 'Proven Tradition of Academic Excellence',
-        title: slide.title || 'Gurukul Residential Science & Talent Academy',
-        subtitle: slide.subtitle || 'NEET, JEE, MHT-CET, Scholarship, Navodaya School',
-        description: slide.description || 'Personalized mentorship, only 30 students per class, modern digital labs and expert coaching faculty.',
-        ctaPrimaryText: slide.ctaText || slide.ctaPrimary?.text || 'About Gurukul Bhose',
-        ctaSecondaryText: slide.ctaSecondary?.text || 'Watch Videos'
-      };
-    }
+    const enDefaults = DEFAULT_EN_SLIDES[slide.id] || null;
+    const fallbackEn = enDefaults || DEFAULT_EN_SLIDES[`slide-${currentSlideIndex + 1}`] || DEFAULT_EN_SLIDES['slide-1'];
+    const hasMarathiScript = (val) => typeof val === 'string' && /[\u0900-\u097F]/.test(val);
+
+    const resolveEn = (enVal, rawVal, defaultVal) => {
+      if (enVal && !hasMarathiScript(enVal)) return enVal;
+      if (enDefaults) return defaultVal;
+      if (rawVal && !hasMarathiScript(rawVal)) return rawVal;
+      return defaultVal || rawVal;
+    };
+
+    const rawPrimaryCta = slide.ctaText || slide.ctaPrimary?.text;
+    const rawSecondaryCta = slide.ctaSecondary?.text;
+
     return {
-      badge: slide.badge || 'Admissions Open - Current Academic Year',
-      title: slide.title || 'Gurukul Vidyamandir & Junior College, Bhose',
-      subtitle: slide.subtitle || '5th to 12th Std. Sainik Pattern Residential School & College',
-      description: slide.description || '4-acre scenic safe campus, military discipline, quality education and assured career success.',
-      ctaPrimaryText: slide.ctaText || slide.ctaPrimary?.text || 'Apply for Admission',
-      ctaSecondaryText: slide.ctaSecondary?.text || 'Download Brochure'
+      badge: resolveEn(slide.badgeEn, slide.badge, fallbackEn.badge),
+      title: resolveEn(slide.titleEn, slide.title, fallbackEn.title),
+      subtitle: resolveEn(slide.subtitleEn, slide.subtitle, fallbackEn.subtitle),
+      description: resolveEn(slide.descriptionEn, slide.description, fallbackEn.description),
+      ctaPrimaryText: resolveEn(slide.ctaTextEn || slide.ctaPrimary?.textEn, rawPrimaryCta, fallbackEn.ctaPrimaryText),
+      ctaSecondaryText: resolveEn(slide.ctaSecondaryTextEn || slide.ctaSecondary?.textEn, rawSecondaryCta, fallbackEn.ctaSecondaryText)
     };
   };
 

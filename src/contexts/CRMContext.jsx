@@ -85,7 +85,8 @@ import {
   triggerFollowUpReminders,
   calculateTelecallerPerformance,
   exportPerformanceToCSV,
-  exportCallMonitoringToCSV
+  exportCallMonitoringToCSV,
+  deleteLead as serviceDeleteLead
 } from '../services/firestore/crmService';
 import {
   DEFAULT_SYSTEM_SETTINGS,
@@ -1064,6 +1065,34 @@ export const CRMProvider = ({ children }) => {
     }
   };
 
+  const deleteLead = async (leadId, reason = '') => {
+    const leadToDelete = leads.find(l => l.id === leadId);
+    const res = await serviceDeleteLead({
+      leadId,
+      caller: userProfile || currentUser,
+      reason
+    });
+    setLeads(prev => prev.filter(l => l.id !== leadId));
+    setFollowUps(prev => prev.filter(f => f.leadId !== leadId));
+    try {
+      await recordAuditLog({
+        action: 'DELETE_LEAD',
+        module: 'leads_crm',
+        targetId: leadId,
+        details: `Deleted student lead: ${leadToDelete?.leadNumber || leadId} (${leadToDelete?.studentName || ''})`,
+        actor: userProfile || currentUser
+      });
+    } catch (e) {}
+    return res || { success: true };
+  };
+
+  const bulkDeleteLeads = async (leadIds = [], reason = '') => {
+    for (const id of leadIds) {
+      await deleteLead(id, reason);
+    }
+    return { success: true, count: leadIds.length };
+  };
+
   const logFollowUp = async (data) => {
     return await logCallAttempt(data.leadId, {
       callOutcome: 'Connected',
@@ -1689,6 +1718,9 @@ export const CRMProvider = ({ children }) => {
     // Core actions
     submitAdmissionEnquiry,
     addLead,
+    updateLead,
+    deleteLead,
+    bulkDeleteLeads,
     assignLead,
     bulkAssign,
     changeLeadStatus,
@@ -1739,7 +1771,6 @@ export const CRMProvider = ({ children }) => {
     recordAuditEvent,
 
     // Backward compatibility
-    updateLead,
     logFollowUp,
     convertLeadToAdmission,
     addTelecaller,

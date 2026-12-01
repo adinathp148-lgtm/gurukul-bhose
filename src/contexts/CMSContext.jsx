@@ -117,7 +117,13 @@ export const CMSProvider = ({ children }) => {
       const saved = localStorage.getItem('gurukul_cms_courses');
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          return parsed.map(c => ({
+            ...c,
+            title: typeof c.title === 'string' ? c.title.replace(/५\s*वी\s*ते\s*१०\s*वी/g, '१ ली ते १० वी') : c.title,
+            name: typeof c.name === 'string' ? c.name.replace(/५\s*वी\s*ते\s*१०\s*वी/g, '१ ली ते १० वी') : c.name
+          }));
+        }
       }
     } catch {
       // ignore

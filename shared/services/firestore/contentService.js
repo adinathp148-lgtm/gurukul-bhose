@@ -95,6 +95,45 @@ export const getProgramBySlug = async (slug) => {
 };
 
 // 3. Courses
+const upgradeCourseText = (str = '') => {
+  if (typeof str !== 'string') return str;
+  return str
+    .replace(/५\s*वी\s*ते\s*१०\s*वी/g, '१ ली ते १० वी')
+    .replace(/5\s*वी\s*ते\s*10\s*वी/g, '1 ली ते 10 वी')
+    .replace(/5th\s*to\s*10th/gi, '1st to 10th')
+    .replace(/५\s*वी\s*ते\s*१२\s*वी\s*विद्यार्थी/g, '१ ली ते १२ वी विद्यार्थी');
+};
+
+const normalizeCourseRecord = (course) => {
+  if (!course) return course;
+  const fallback = coursesList.find(
+    (c) => c.id === course.id || c.id === course.courseId
+  );
+  const rawTitle = course.title || course.name || fallback?.title || '';
+  const normalizedTitle = upgradeCourseText(rawTitle);
+  const normalizedSlug =
+    course.slug === 'vidyamandir-5th-10th' || course.slug === '/courses/vidyamandir-5th-10th'
+      ? (fallback?.slug || 'vidyamandir-1st-10th')
+      : (course.slug || fallback?.slug || '');
+
+  return {
+    ...fallback,
+    ...course,
+    title: normalizedTitle,
+    name: upgradeCourseText(course.name || normalizedTitle),
+    slug: normalizedSlug,
+    programName: course.programName || fallback?.programName || '',
+    pattern: course.pattern || fallback?.pattern || 'सैनिक पॅटर्न निवासी',
+    eligibility: upgradeCourseText(course.eligibility || fallback?.eligibility || ''),
+    description: upgradeCourseText(course.description || fallback?.description || ''),
+    imageUrl: course.imageUrl || course.image || fallback?.imageUrl || '',
+    image: course.image || course.imageUrl || fallback?.imageUrl || '',
+    features: Array.isArray(course.features) && course.features.length > 0 ? course.features : (fallback?.features || []),
+    syllabus: Array.isArray(course.syllabus) && course.syllabus.length > 0 ? course.syllabus : (fallback?.syllabus || []),
+    careerScope: course.careerScope || fallback?.careerScope || ''
+  };
+};
+
 export const getCourses = async (categoryFilter = 'ALL') => {
   if (isConfigured && db) {
     try {
@@ -114,7 +153,7 @@ export const getCourses = async (categoryFilter = 'ALL') => {
       const snapshot = await getDocs(q);
       if (!snapshot.empty) {
         return {
-          data: snapshot.docs.map(d => ({ id: d.id, ...d.data() })),
+          data: snapshot.docs.map(d => normalizeCourseRecord({ id: d.id, ...d.data() })),
           fromFirestore: true
         };
       }
@@ -136,6 +175,8 @@ export const getCourses = async (categoryFilter = 'ALL') => {
     console.warn('[ContentService] Error parsing cached courses:', e);
   }
 
+  list = list.map(normalizeCourseRecord);
+
   if (categoryFilter && categoryFilter !== 'ALL') {
     list = list.filter(c => c.category === categoryFilter);
   }
@@ -148,6 +189,9 @@ export const getCourseBySlug = async (slug) => {
   const found = courses.find(c => {
     const cSlug = String(c.slug || '').replace(/^\/courses\//, '').replace(/^\//, '').toLowerCase();
     const cId = String(c.id || c.courseId || '').toLowerCase();
+    if (cleanParam === 'vidyamandir-5th-10th' && (cId === 'c-vidyamandir-5-10' || cSlug === 'vidyamandir-1st-10th')) {
+      return true;
+    }
     return cSlug === cleanParam || cId === cleanParam;
   });
   return found || null;

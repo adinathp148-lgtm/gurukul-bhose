@@ -173,7 +173,7 @@ export const ParentCommunicationPage = () => {
                   className="w-full text-xs px-3 py-2 border rounded-lg bg-white"
                 >
                   <option value="All Admitted Students">{isMarathi ? `सर्व प्रवेशित विद्यार्थी (${admissions.length} पालक)` : `All Admitted Students (${admissions.length} parents)`}</option>
-                  <option value="Vidyamandir 5th to 10th">{isMarathi ? 'गुरुकुल विद्यामंदिर (५ वी ते १० वी)' : 'Vidyamandir (5th to 10th)'}</option>
+                  <option value="Vidyamandir 1st to 10th">{isMarathi ? 'गुरुकुल विद्यामंदिर (१ ली ते १० वी)' : 'Vidyamandir (1st to 10th)'}</option>
                   <option value="Junior College 11th & 12th">{isMarathi ? 'गुरुकुल जुनियर कॉलेज (११ वी व १२ वी)' : 'Junior College (11th & 12th)'}</option>
                 </select>
               </div>

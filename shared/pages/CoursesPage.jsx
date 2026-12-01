@@ -7,8 +7,10 @@ import { GridSkeleton } from '../components/common/LoadingSkeleton';
 import { EmptyState } from '../components/common/EmptyState';
 import { CTASection } from '../components/sections/CTASection';
 import { getCourses, getWebsiteContent } from '../services/firestore/contentService';
+import { useLanguage } from '../contexts/LanguageContext';
 
 export const CoursesPage = () => {
+  const { isMarathi } = useLanguage();
   const [courses, setCourses] = useState([]);
   const [institution, setInstitution] = useState({});
   const [loading, setLoading] = useState(true);
@@ -36,12 +38,12 @@ export const CoursesPage = () => {
   }, []);
 
   const categories = [
-    { id: 'ALL', label: 'सर्व अभ्यासक्रम (All Courses)' },
-    { id: 'शालेय शिक्षण', label: 'शालेय शिक्षण (5th to 10th)' },
-    { id: 'उच्च माध्यमिक', label: 'उच्च माध्यमिक (11th & 12th)' },
-    { id: 'स्पर्धा परीक्षा', label: 'स्पर्धा परीक्षा (Talent Search)' },
-    { id: 'व्यावसायिक कौशल्ये', label: 'कम्प्युटर व टायपिंग' },
-    { id: 'क्रीडा व डिफेन्स', label: 'क्रीडा व डिफेन्स (Sports)' }
+    { id: 'ALL', label: isMarathi ? 'सर्व अभ्यासक्रम (All Courses)' : 'All Courses' },
+    { id: 'शालेय शिक्षण', label: isMarathi ? 'शालेय शिक्षण (1st to 10th)' : 'Schooling (1st to 10th)' },
+    { id: 'उच्च माध्यमिक', label: isMarathi ? 'उच्च माध्यमिक (11th & 12th)' : 'Junior College (11th & 12th)' },
+    { id: 'स्पर्धा परीक्षा', label: isMarathi ? 'स्पर्धा परीक्षा (Talent Search)' : 'Competitive Exams' },
+    { id: 'व्यावसायिक कौशल्ये', label: isMarathi ? 'कम्प्युटर व टायपिंग' : 'Computers & Vocational' },
+    { id: 'क्रीडा व डिफेन्स', label: isMarathi ? 'क्रीडा व डिफेन्स (Sports)' : 'Sports & Defence Training' }
   ];
 
   const filteredCourses = courses.filter(c => {
@@ -57,14 +59,16 @@ export const CoursesPage = () => {
     <div className="space-y-16 pb-16">
       <SEO
         title="कोर्सेस व अभ्यासक्रम | गुरुकुल भोसे"
-        description="गुरुकुल भोसे निवासी अभ्यासक्रम: ५ वी ते १० वी सैनिक पॅटर्न, ११ वी १२ वी सायन्स व आर्टस्, स्पर्धा परीक्षा, MS-CIT, Tally, टायपिंग व डिफेन्स ट्रेनिंग."
+        description="गुरुकुल भोसे निवासी अभ्यासक्रम: १ ली ते १० वी सैनिक पॅटर्न, ११ वी १२ वी सायन्स व आर्टस्, स्पर्धा परीक्षा, MS-CIT, Tally, टायपिंग व डिफेन्स ट्रेनिंग."
       />
 
       <PageHeader
-        badge="सैनिक पॅटर्न निवासी अभ्यासक्रम"
-        title="गुरुकुल भोसे शैक्षणिक कोर्सेस (Courses)"
-        subtitle="दर्जेदार अध्यापन, सैनिक शिस्त, हमखास निकाल आणि बारावी नंतर हमखास सरकारी नोकरी पूर्वतयारी"
-        breadcrumbs={[{ label: 'कोर्सेस (Courses)' }]}
+        badge={isMarathi ? 'सैनिक पॅटर्न निवासी अभ्यासक्रम' : 'Sainik Pattern Residential Courses'}
+        title={isMarathi ? 'गुरुकुल भोसे शैक्षणिक कोर्सेस (Courses)' : 'Academic Courses & Programs (अभ्यासक्रम)'}
+        subtitle={isMarathi
+          ? 'दर्जेदार अध्यापन, सैनिक शिस्त, हमखास निकाल आणि बारावी नंतर हमखास सरकारी नोकरी पूर्वतयारी'
+          : 'High quality teaching, military discipline, guaranteed academic success, and government job pre-training'}
+        breadcrumbs={[{ label: isMarathi ? 'कोर्सेस (Courses)' : 'Courses' }]}
       />
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">

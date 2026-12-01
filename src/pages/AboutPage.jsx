@@ -77,9 +77,9 @@ export const AboutPage = () => {
             </p>
             <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
               {isMarathi ? (
-                'येथे इयत्ता ५ वी ते १० वी (मराठी व सेमी-इंग्रजी माध्यम) आणि इयत्ता ११ वी व १२ वी (आर्टस् व सायन्स PCMB) चे निवासी शिक्षण दिले जाते. शाळा, कॉलेज, अभ्यासिका, स्पर्धा परीक्षा मार्गदर्शन, मेस, वसतिगृह आणि दररोज सकाळ-संध्याकाळ मैदानी तयारी एकाच संकुलात उपलब्ध आहे.'
+                'येथे इयत्ता १ ली ते १० वी (मराठी व सेमी-इंग्रजी माध्यम) आणि इयत्ता ११ वी व १२ वी (आर्टस् व सायन्स PCMB) चे निवासी शिक्षण दिले जाते. शाळा, कॉलेज, अभ्यासिका, स्पर्धा परीक्षा मार्गदर्शन, मेस, वसतिगृह आणि दररोज सकाळ-संध्याकाळ मैदानी तयारी एकाच संकुलात उपलब्ध आहे.'
               ) : (
-                'Residential education is provided here for classes 5th to 10th (Marathi & Semi-English medium) and classes 11th & 12th (Arts & Science PCMB). School, junior college, study hall, competitive exam guidance, mess, hostel, and daily morning-evening ground training are all available within a single integrated campus.'
+                'Residential education is provided here for classes 1st to 10th (Marathi & Semi-English medium) and classes 11th & 12th (Arts & Science PCMB). School, junior college, study hall, competitive exam guidance, mess, hostel, and daily morning-evening ground training are all available within a single integrated campus.'
               )}
             </p>
 

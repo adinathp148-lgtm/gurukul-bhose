@@ -22,7 +22,8 @@ import {
   Check,
   Edit,
   ExternalLink,
-  ChevronRight
+  ChevronRight,
+  Trash2
 } from 'lucide-react';
 import { useCRM } from '../../contexts/CRMContext';
 import { useAuth } from '../../contexts/AuthContext';
@@ -48,13 +49,17 @@ export const LeadDetailsPage = () => {
     assignLead, 
     changeLeadStatus, 
     logCallAttempt, 
-    resolveDuplicate 
+    resolveDuplicate,
+    deleteLead
   } = useCRM();
   const { isAdmin, isSuperAdmin, isTelecaller, currentUser, userProfile } = useAuth();
 
   const [copied, setCopied] = useState(false);
 
   // Modals state
+  const [deleteModalOpen, setDeleteModalOpen] = useState(false);
+  const [deleteReason, setDeleteReason] = useState('');
+  const [isDeleting, setIsDeleting] = useState(false);
   const [assignModalOpen, setAssignModalOpen] = useState(false);
   const [selectedTelecaller, setSelectedTelecaller] = useState('');
   const [assignmentReason, setAssignmentReason] = useState('');
@@ -198,6 +203,19 @@ export const LeadDetailsPage = () => {
     setDuplicateActionNotes('');
   };
 
+  const handleDeleteConfirm = async (e) => {
+    e.preventDefault();
+    setIsDeleting(true);
+    try {
+      await deleteLead(lead.id, deleteReason);
+      navigate(isAdmin ? '/admin/leads' : '/telecaller/leads', { replace: true });
+    } catch (err) {
+      console.error('Failed to delete lead:', err);
+    } finally {
+      setIsDeleting(false);
+    }
+  };
+
   return (
     <div className="space-y-6 pb-12">
       
@@ -306,6 +324,19 @@ export const LeadDetailsPage = () => {
             >
               <AlertTriangle className="w-3.5 h-3.5 mr-1" />
               <span>{isMarathi ? 'नक्कल पडताळणी' : 'Review Duplicate'}</span>
+            </Button>
+          )}
+
+          {/* Delete Lead (Admins Only) */}
+          {isAdmin && (
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setDeleteModalOpen(true)}
+              className="text-xs rounded-xl border-rose-200 text-rose-600 hover:bg-rose-50 hover:border-rose-300"
+            >
+              <Trash2 className="w-3.5 h-3.5 mr-1" />
+              <span>{isMarathi ? 'लीड हटवा' : 'Delete Lead'}</span>
             </Button>
           )}
         </div>
@@ -880,6 +911,71 @@ export const LeadDetailsPage = () => {
             </Button>
           </div>
         </div>
+      </Modal>
+
+      {/* MODAL 5: DELETE LEAD CONFIRMATION */}
+      <Modal
+        isOpen={deleteModalOpen}
+        onClose={() => { if (!isDeleting) setDeleteModalOpen(false); }}
+        title={isMarathi ? "लीड हटवा (Delete Student Lead)" : "Delete Student Lead"}
+      >
+        <form onSubmit={handleDeleteConfirm} className="space-y-4">
+          <div className="p-3.5 bg-rose-50 border border-rose-200 rounded-xl flex items-start gap-3">
+            <AlertTriangle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
+            <div className="text-xs text-rose-800">
+              <p className="font-bold">
+                {isMarathi ? 'तुम्हाला ही विद्यार्थी नोंद नक्की हटवायची आहे का?' : 'Are you sure you want to delete this student lead?'}
+              </p>
+              <p className="mt-1 text-rose-700">
+                {isMarathi 
+                  ? 'हा ॲक्शन कायमस्वरूपी आहे आणि यामुळे लीड व त्याचा संबंधित कॉल इतिहास सिस्टीममधून काढून टाकला जाईल.' 
+                  : 'This action cannot be undone. The lead and associated records will be permanently removed from the system.'}
+              </p>
+            </div>
+          </div>
+
+          <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs space-y-1.5">
+            <div className="flex justify-between">
+              <span className="text-slate-500">{isMarathi ? 'लीड नंबर:' : 'Lead Number:'}</span>
+              <span className="font-bold text-slate-800">{lead.leadNumber || lead.id}</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-slate-500">{isMarathi ? 'विद्यार्थ्याचे नाव:' : 'Student Name:'}</span>
+              <span className="font-semibold text-slate-800">{lead.studentName}</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-slate-500">{isMarathi ? 'पालकांचे नाव:' : 'Parent Name:'}</span>
+              <span className="text-slate-700">{lead.parentName}</span>
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-slate-700 mb-1">
+              {isMarathi ? 'हटवण्याचे कारण (ऐच्छिक)' : 'Reason for Deletion (Optional)'}
+            </label>
+            <input
+              type="text"
+              value={deleteReason}
+              onChange={(e) => setDeleteReason(e.target.value)}
+              placeholder={isMarathi ? "उदा. चुकीची नोंद, पालकांनी नकार दिला, इ." : "e.g. Duplicate test record, invalid contact, etc."}
+              className="w-full text-xs px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-rose-500 focus:outline-none"
+            />
+          </div>
+
+          <div className="flex justify-end gap-2 pt-2 border-t border-slate-100">
+            <Button variant="outline" size="sm" type="button" disabled={isDeleting} onClick={() => setDeleteModalOpen(false)}>
+              {isMarathi ? 'रद्द करा' : 'Cancel'}
+            </Button>
+            <button
+              type="submit"
+              disabled={isDeleting}
+              className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs flex items-center gap-1.5 transition-colors disabled:opacity-50"
+            >
+              <Trash2 className="w-3.5 h-3.5" />
+              <span>{isDeleting ? (isMarathi ? 'हटवत आहे...' : 'Deleting...') : (isMarathi ? 'नोंद हटवा' : 'Delete Lead')}</span>
+            </button>
+          </div>
+        </form>
       </Modal>
 
     </div>

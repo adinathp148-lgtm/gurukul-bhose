@@ -252,13 +252,13 @@ export const AdmissionEnquiryPage = () => {
     <div className="space-y-16 pb-16">
       <SEO
         title="ऑनलाईन प्रवेश अर्ज व चौकशी (2026-2027) | गुरुकुल भोसे"
-        description="गुरुकुल भोसे निवासी स्कूल व जुनिअर कॉलेज ऑनलाईन प्रवेश नोंदणी. इ. ५ वी ते १२ वी सैनिक पॅटर्न निवासी, स्कॉलरशिप, नवोदय, NEET, JEE, NDA तयारी."
+        description="गुरुकुल भोसे निवासी स्कूल व जुनिअर कॉलेज ऑनलाईन प्रवेश नोंदणी. इ. १ ली ते १२ वी सैनिक पॅटर्न निवासी, स्कॉलरशिप, नवोदय, NEET, JEE, NDA तयारी."
       />
 
       <PageHeader
         badge="चालू शैक्षणिक वर्ष 2026-2027 प्रवेश"
         title="ऑनलाईन प्रवेश नोंदणी व चौकशी अर्ज"
-        subtitle="इ. ५ वी ते १० वी (सैनिक पॅटर्न निवासी) व ११ वी - १२ वी सायन्स / आर्टस् (डिफेन्स तयारी) प्रवेशासाठी थेट अर्ज करा"
+        subtitle="इ. १ ली ते १० वी (सैनिक पॅटर्न निवासी) व ११ वी - १२ वी सायन्स / आर्टस् (डिफेन्स तयारी) प्रवेशासाठी थेट अर्ज करा"
         breadcrumbs={[{ label: 'प्रवेश नोंदणी अर्ज (Admission Enquiry)' }]}
       />
 
@@ -286,7 +286,7 @@ export const AdmissionEnquiryPage = () => {
                 </div>
                 <div className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-gurukul-saffron-500 shrink-0 mt-0.5" />
-                  <span><strong>५ वी ते १० वी:</strong> मराठी व सेमी-इंग्रजी दोन्ही माध्यमे, सर्वसमावेशक सैनिक पॅटर्न शिस्त.</span>
+                  <span><strong>१ ली ते १० वी:</strong> मराठी व सेमी-इंग्रजी दोन्ही माध्यमे, सर्वसमावेशक सैनिक पॅटर्न शिस्त.</span>
                 </div>
                 <div className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-gurukul-saffron-500 shrink-0 mt-0.5" />
@@ -776,7 +776,7 @@ export const AdmissionEnquiryPage = () => {
                           onChange={(e) => setFormData({ ...formData, course: e.target.value, program: e.target.value })}
                           className="w-full text-xs px-3.5 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-gurukul-saffron-500 focus:outline-none bg-white font-medium"
                         >
-                          <option value="गुरुकुल विद्यामंदिर (सैनिक पॅटर्न निवासी)">गुरुकुल विद्यामंदिर (इ. 5 वी ते 10 वी सैनिक पॅटर्न निवासी)</option>
+                          <option value="गुरुकुल विद्यामंदिर (सैनिक पॅटर्न निवासी)">गुरुकुल विद्यामंदिर (इ. 1 ली ते 10 वी सैनिक पॅटर्न निवासी)</option>
                           <option value="गुरुकुल जुनियर कॉलेज (सायन्स + NDA / NEET / JEE)">गुरुकुल जुनियर कॉलेज (11 वी - 12 वी सायन्स + NDA / NEET)</option>
                           <option value="गुरुकुल जुनियर कॉलेज (आर्टस् + डिफेन्स अकॅडमी)">गुरुकुल जुनियर कॉलेज (11 वी - 12 वी आर्टस् + पोलीस/आर्मी भरती)</option>
                           <option value="गुरुकुल टॅलेंट सर्च अकॅडमी (स्कॉलरशिप / नवोदय)">गुरुकुल टॅलेंट सर्च अकॅडमी (स्कॉलरशिप व नवोदय तयारी)</option>

@@ -24,7 +24,8 @@ import {
   generateLocalLeadNumber,
   detectDuplicateLead,
   calculateCRMAnalytics,
-  exportLeadsToCSV
+  exportLeadsToCSV,
+  deleteLead
 } from '../shared/services/firestore/crmService.js';
 
 const projectRoot = process.cwd();
@@ -487,5 +488,43 @@ test('TEST 22: Firestore rules declare Phase 7 Campus Visits and Admission Workf
   assert.match(rulesContent, /admission_stage_history[\s\S]*?allow update, delete: if false;/, 'Admission stage history must be strictly immutable');
   assert.match(rulesContent, /admission_applications[\s\S]*?allow delete: if isSuperAdmin\(\);/, 'Admission applications can only be deleted by Super Admin');
 });
+
+test('TEST 23: Bug BUG_010 Verification - Delete option is available in the Actions menu and allows Admin to delete student leads', async () => {
+  // 1. Verify deleteLead is an exported function in crmService
+  assert.equal(typeof deleteLead, 'function', 'deleteLead must be exported from crmService');
+
+  // 2. Test deleteLead execution
+  const deleteResult = await deleteLead({
+    leadId: 'test-lead-delete-001',
+    caller: mockAdmin,
+    reason: 'Test enquiry removal'
+  });
+  assert.equal(deleteResult.success, true, 'deleteLead must return success: true');
+  assert.equal(deleteResult.leadId, 'test-lead-delete-001', 'deleteLead must return the target leadId');
+
+  // 3. Verify LeadsPage.jsx contains the Delete action icon button in the table
+  const leadsPagePath = path.join(projectRoot, 'shared/pages/admin/LeadsPage.jsx');
+  const leadsPageContent = fs.readFileSync(leadsPagePath, 'utf8');
+
+  assert.match(leadsPageContent, /Trash2/, 'LeadsPage must import and render Trash2 icon');
+  assert.match(leadsPageContent, /setDeleteModalLead\(lead\)/, 'LeadsPage Actions column must allow selecting a lead to delete');
+  assert.match(leadsPageContent, /deleteModalLead/, 'LeadsPage must have a delete confirmation modal');
+  assert.match(leadsPageContent, /deleteLead\(deleteModalLead\.id/, 'LeadsPage must call deleteLead upon confirmation');
+  assert.match(leadsPageContent, /bulkDeleteLeads/, 'LeadsPage must support bulk deleting selected leads');
+
+  // 4. Verify LeadDetailsPage.jsx also contains the Delete option for Admins
+  const leadDetailsPath = path.join(projectRoot, 'shared/pages/admin/LeadDetailsPage.jsx');
+  const leadDetailsContent = fs.readFileSync(leadDetailsPath, 'utf8');
+
+  assert.match(leadDetailsContent, /Trash2/, 'LeadDetailsPage must import and render Trash2 icon');
+  assert.match(leadDetailsContent, /setDeleteModalOpen\(true\)/, 'LeadDetailsPage must trigger delete confirmation modal');
+  assert.match(leadDetailsContent, /deleteLead\(lead\.id/, 'LeadDetailsPage must call deleteLead upon confirmation');
+
+  // 5. Verify Firestore security rules enforce Admin-only delete on enquiries
+  const rulesPath = path.join(projectRoot, 'firestore.rules');
+  const rulesContent = fs.readFileSync(rulesPath, 'utf8');
+  assert.match(rulesContent, /match \/enquiries\/\{leadId\}[\s\S]*?allow delete: if isAdmin\(\);/, 'Firestore rules must permit lead deletion by Admin only');
+});
+
 
 

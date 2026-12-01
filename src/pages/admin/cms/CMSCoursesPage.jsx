@@ -347,7 +347,7 @@ export const CMSCoursesPage = () => {
                 required
                 value={formData.title}
                 onChange={(e) => handleTitleChange(e.target.value)}
-                placeholder={isMarathi ? 'उदा. ५ वी ते १० वी सैनिक पॅटर्न निवासी शाळा' : 'e.g. 5th to 10th Std. Sainik Pattern Residential School'}
+                placeholder={isMarathi ? 'उदा. १ ली ते १० वी सैनिक पॅटर्न निवासी शाळा' : 'e.g. 1st to 10th Std. Sainik Pattern Residential School'}
                 className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white outline-none"
               />
             </div>
@@ -510,7 +510,7 @@ export const CMSCoursesPage = () => {
                     type="text"
                     value={formData.seoTitle || ''}
                     onChange={(e) => setFormData(prev => ({ ...prev, seoTitle: e.target.value }))}
-                    placeholder={isMarathi ? 'उदा. ५ वी ते १० वी सैनिक पॅटर्न निवासी शाळा | गुरुकुल भोसे' : 'e.g. 5th to 10th Sainik Pattern School | Gurukul Bhose'}
+                    placeholder={isMarathi ? 'उदा. १ ली ते १० वी सैनिक पॅटर्न निवासी शाळा | गुरुकुल भोसे' : 'e.g. 1st to 10th Sainik Pattern School | Gurukul Bhose'}
                     className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white outline-none"
                   />
                 </div>

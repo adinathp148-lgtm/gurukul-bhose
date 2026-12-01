@@ -169,7 +169,7 @@ export const ParentCommunicationPage = () => {
                   className="w-full text-xs px-3 py-2 border rounded-lg bg-white"
                 >
                   <option value="All Admitted Students">सर्व प्रवेशित विद्यार्थी ({admissions.length} पालक)</option>
-                  <option value="Vidyamandir 5th to 10th">गुरुकुल विद्यामंदिर (५ वी ते १० वी)</option>
+                  <option value="Vidyamandir 1st to 10th">गुरुकुल विद्यामंदिर (१ ली ते १० वी)</option>
                   <option value="Junior College 11th & 12th">गुरुकुल जुनियर कॉलेज (११ वी व १२ वी)</option>
                 </select>
               </div>

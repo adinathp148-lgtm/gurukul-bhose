@@ -238,8 +238,8 @@ export const HomePage = () => {
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
                   {isMarathi 
-                    ? (homepageData?.welcomeSection?.introText || 'दंडोबा डोंगर पायथ्याशी वसलेले चार एकरचे भव्य निसर्गरम्य संकुल. इयत्ता ५ वी ते १० वी (मराठी व सेमी इंग्रजी) आणि ११ वी १२ वी (आर्टस् व सायन्स PCMB). शाळा, कॉलेज, वसतिगृह, मेस, क्लास, स्पर्धा परीक्षा तयारी आणि क्रीडांगण एकाच सुरक्षित संकुलात उपलब्ध.') 
-                    : 'Lush 4-acre scenic campus nestled at the foothills of Dandoba hills. Classes 5th to 10th (Marathi & Semi-English) and 11th & 12th (Arts & Science PCMB). School, college, hostel, mess, coaching, competitive exam training, and sports grounds all in one secure campus.'}
+                    ? (homepageData?.welcomeSection?.introText || 'दंडोबा डोंगर पायथ्याशी वसलेले चार एकरचे भव्य निसर्गरम्य संकुल. इयत्ता १ ली ते १० वी (मराठी व सेमी इंग्रजी) आणि ११ वी १२ वी (आर्टस् व सायन्स PCMB). शाळा, कॉलेज, वसतिगृह, मेस, क्लास, स्पर्धा परीक्षा तयारी आणि क्रीडांगण एकाच सुरक्षित संकुलात उपलब्ध.') 
+                    : 'Lush 4-acre scenic campus nestled at the foothills of Dandoba hills. Classes 1st to 10th (Marathi & Semi-English) and 11th & 12th (Arts & Science PCMB). School, college, hostel, mess, coaching, competitive exam training, and sports grounds all in one secure campus.'}
                 </p>
               </div>
               <div className="shrink-0 flex flex-col sm:flex-row gap-2.5 sm:gap-3 w-full sm:w-auto pt-1 sm:pt-0">
@@ -757,7 +757,7 @@ export const HomePage = () => {
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <CTASection
             title={homepageData?.admissionCTA?.heading || (isMarathi ? "चालू शैक्षणिक वर्षासाठी प्रवेश सुरू!" : "Admissions Open for Current Academic Session!")}
-            subtitle={homepageData?.admissionCTA?.description || (isMarathi ? "इ. ५ वी ते १० वी मराठी व सेमी आणि ११ वी १२ वी आर्टस् व सायन्स सैनिक पॅटर्न निवासी शाळा व कॉलेज • नो डोनेशन, थेट प्रवेश" : "5th to 12th Std. Sainik Pattern Residential School & College • Direct Admission, No Donation")}
+            subtitle={homepageData?.admissionCTA?.description || (isMarathi ? "इ. १ ली ते १० वी मराठी व सेमी आणि ११ वी १२ वी आर्टस् व सायन्स सैनिक पॅटर्न निवासी शाळा व कॉलेज • नो डोनेशन, थेट प्रवेश" : "1st to 12th Std. Sainik Pattern Residential School & College • Direct Admission, No Donation")}
             brochureUrl={institution.brochureUrl}
             phone={primaryPhone}
           />

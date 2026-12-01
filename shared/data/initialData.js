@@ -28,47 +28,62 @@ export const heroSlides = [
   {
     id: "slide-1",
     title: "गुरुकुल विद्यामंदिर व गुरुकुल जुनियर कॉलेज, भोसे",
+    titleEn: "Gurukul Vidyamandir & Junior College, Bhose",
     subtitle: "इ. 5 वी ते 12 वी सैनिक पॅटर्न निवासी स्कूल व कॉलेज",
+    subtitleEn: "5th to 12th Std. Sainik Pattern Residential School & College",
     badge: "प्रवेश सुरू - चालू शैक्षणिक वर्ष",
+    badgeEn: "Admissions Open - Current Academic Year",
     description: "चार एकर निसर्गरम्य सुरक्षित कॅम्पस, सैनिक शिस्त, दर्जेदार शिक्षण आणि हमखास करिअर यश.",
+    descriptionEn: "4-acre scenic safe campus, military discipline, quality education and assured career success.",
     image: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=960&q=75",
     imageUrl: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=960&q=75",
     ctaText: "प्रवेश अर्ज करा / Apply",
+    ctaTextEn: "Apply for Admission",
     ctaLink: "/admission-enquiry",
     active: true,
     displayOrder: 1,
-    ctaPrimary: { text: "प्रवेश अर्ज करा / Apply", link: "/admission-enquiry" },
-    ctaSecondary: { text: "माहिती पत्रक / Brochure", link: institutionInfo.brochureUrl, external: true }
+    ctaPrimary: { text: "प्रवेश अर्ज करा / Apply", textEn: "Apply for Admission", link: "/admission-enquiry" },
+    ctaSecondary: { text: "माहिती पत्रक / Brochure", textEn: "Download Brochure", link: institutionInfo.brochureUrl, external: true }
   },
   {
     id: "slide-2",
     title: "12 वी नंतर हमखास सरकारी नोकरी व करिअर",
+    titleEn: "Assured Government Jobs & Careers After 12th",
     subtitle: "NDA, Army, Navy, Airforce, Police, MPSC, UPSC",
+    subtitleEn: "NDA, Army, Navy, Airforce, Police, MPSC, UPSC",
     badge: "सैनिक पॅटर्न निवासी तयारी",
+    badgeEn: "Sainik Pattern Residential Training",
     description: "शाळा व कॉलेज अभ्यासासोबत दररोज सकाळ-संध्याकाळ फिजिकल ग्राऊंड, रायफल शूटिंग आणि स्पर्धा परीक्षा वर्ग.",
+    descriptionEn: "Daily morning & evening physical training, rifle shooting and competitive exam coaching alongside regular schooling.",
     image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1600&q=80",
     imageUrl: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1600&q=80",
     ctaText: "कोर्सेस पहा",
+    ctaTextEn: "Explore Courses",
     ctaLink: "/courses",
     active: true,
     displayOrder: 2,
-    ctaPrimary: { text: "कोर्सेस पहा", link: "/courses" },
-    ctaSecondary: { text: "कॅम्पस संपर्क", link: "/contact" }
+    ctaPrimary: { text: "कोर्सेस पहा", textEn: "Explore Courses", link: "/courses" },
+    ctaSecondary: { text: "कॅम्पस संपर्क", textEn: "Campus Contact", link: "/contact" }
   },
   {
     id: "slide-3",
     title: "गुरुकुल निवासी सायन्स व टॅलेंट अकॅडमी",
+    titleEn: "Gurukul Residential Science & Talent Academy",
     subtitle: "NEET, JEE, MHT-CET, स्कॉलरशिप, नवोदय विद्यालय",
+    subtitleEn: "NEET, JEE, MHT-CET, Scholarship, Navodaya School",
     badge: "दर्जेदार निकालांची परंपरा",
+    badgeEn: "Proven Tradition of Academic Excellence",
     description: "प्रत्येक विद्यार्थ्यावर वैयक्तिक लक्ष, वर्गात फक्त ३० विद्यार्थी, डिजिटल लॅब व तज्ज्ञ प्राध्यापक.",
+    descriptionEn: "Personalized mentorship, only 30 students per class, modern digital labs and expert coaching faculty.",
     image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1600&q=80",
     imageUrl: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1600&q=80",
     ctaText: "आमच्याबद्दल जाणून घ्या",
+    ctaTextEn: "About Gurukul Bhose",
     ctaLink: "/about",
     active: true,
     displayOrder: 3,
-    ctaPrimary: { text: "आमच्याबद्दल जाणून घ्या", link: "/about" },
-    ctaSecondary: { text: "व्हिडिओ पहा", link: "/videos" }
+    ctaPrimary: { text: "आमच्याबद्दल जाणून घ्या", textEn: "About Gurukul Bhose", link: "/about" },
+    ctaSecondary: { text: "व्हिडिओ पहा", textEn: "Watch Videos", link: "/videos" }
   }
 ];
 
@@ -185,8 +200,8 @@ export const institutionsList = programsList;
 export const coursesList = [
   {
     id: "c-vidyamandir-5-10",
-    slug: "vidyamandir-5th-10th",
-    title: "इ. ५ वी ते १० वी (मराठी व सेमी-इंग्रजी माध्यम)",
+    slug: "vidyamandir-1st-10th",
+    title: "इ. १ ली ते १० वी (मराठी व सेमी-इंग्रजी माध्यम)",
     programId: "vidyamandir",
     programName: "गुरुकुल विद्यामंदिर",
     pattern: "सैनिक पॅटर्न निवासी",
@@ -303,7 +318,7 @@ export const coursesList = [
     pattern: "संस्थेतच सोय",
     category: "व्यावसायिक कौशल्ये",
     duration: "३ ते ६ महिने",
-    eligibility: "गुरुकुलचे सर्व ५ वी ते १२ वी विद्यार्थी",
+    eligibility: "गुरुकुलचे सर्व १ ली ते १२ वी विद्यार्थी",
     description: "शाळा व कॉलेज शिक्षणासोबत आधुनिक डिजिटल कौशल्ये: MS-CIT, Tally ERP, मराठी व इंग्रजी टायपिंग.",
     features: [
       "प्रशस्त कम्प्युटर लॅब व इंटरनेट सोय",
@@ -396,11 +411,11 @@ export const facilitiesList = [
 ];
 
 export const featuresList = [
-  "नो डोनेशन, टक्केवारीची अट नाही. ५ वी ते १०वी मराठी व सेमी तसेच ११ वी १२ वी आर्ट, सायन्सला थेट प्रवेश.",
+  "नो डोनेशन, टक्केवारीची अट नाही. १ ली ते १० वी मराठी व सेमी तसेच ११ वी १२ वी आर्ट, सायन्सला थेट प्रवेश.",
   "उत्कृष्ट राहणे + नाष्टा + जेवण + कॉलेज + क्लास + अभ्यास + ग्राऊंड + स्पर्धा परीक्षा अभ्यास एकाच ठिकाणी.",
   "१२ वी पास झाल्यानंतर हमखास सरकारी नोकरी पूर्वतयारी.",
-  "५ वी ते १० वी शाळेच्या अभ्यासासोबत स्कॉलरशिप, नवोदय विद्यालय, सैनिक स्कूल, NMMS, NTS, SPI, NDA परीक्षांची तयारी.",
-  "५ वी ते १० वी सोबत JEE, NEET, MPSC, UPSC फौंडेशन कोर्स तयारी.",
+  "१ ली ते १० वी शाळेच्या अभ्यासासोबत स्कॉलरशिप, नवोदय विद्यालय, सैनिक स्कूल, NMMS, NTS, SPI, NDA परीक्षांची तयारी.",
+  "१ ली ते १० वी सोबत JEE, NEET, MPSC, UPSC फौंडेशन कोर्स तयारी.",
   "११ वी १२ वी कॉलेजच्या अभ्यासासोबत आर्मी, पोलीस, नेव्ही, एअरफोर्स, NDA परीक्षांची तयारी.",
   "MHT-CET, JEE, NEET परीक्षेची नियमित टेस्ट सिरीज.",
   "प्रत्येक विद्यार्थ्यावर वैयक्तिक लक्ष – एका वर्गात फक्त ३० विद्यार्थी.",
@@ -417,7 +432,7 @@ export const noticesList = [
     date: "2026-06-01",
     category: "प्रवेश (Admission)",
     isImportant: true,
-    description: "इ. 5 वी ते 10 वी (मराठी व सेमी माध्यम) तसेच 11 वी व 12 वी आर्टस् व सायन्स (सैनिक पॅटर्न निवासी) प्रवेशासाठी त्वरित संपर्क साधा. मर्यादित जागा शिल्लक.",
+    description: "इ. 1 ली ते 10 वी (मराठी व सेमी माध्यम) तसेच 11 वी व 12 वी आर्टस् व सायन्स (सैनिक पॅटर्न निवासी) प्रवेशासाठी त्वरित संपर्क साधा. मर्यादित जागा शिल्लक.",
     downloadLink: institutionInfo.brochureUrl,
     pdfName: "Gurukul_Bhose_Admission_Brochure_2026.pdf"
   },

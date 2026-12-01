@@ -9,7 +9,7 @@ export const ProgramCard = ({ program }) => {
 
   const progMap = {
     vidyamandir: {
-      title: 'Gurukul Vidyamandir (5th to 10th)',
+      title: 'Gurukul Vidyamandir (1st to 10th)',
       shortDesc: 'Sainik Pattern Residential Marathi & Semi-English Medium School',
       category: 'School Education'
     },

@@ -51,8 +51,8 @@ export const translations = {
     downloadBrochurePdf: { mr: 'अधिकृत माहिती पत्रक डाऊनलोड करा (PDF)', en: 'Download Official Information Brochure (PDF)' },
     features: [
       {
-        mr: 'नो डोनेशन, टक्केवारीची अट नाही. ५ वी ते १०वी मराठी व सेमी तसेच ११ वी १२ वी आर्ट, सायन्सला थेट प्रवेश.',
-        en: 'No donation, no percentage cut-off barrier. Direct admission to 5th–10th (Marathi & Semi) and 11th–12th (Arts & Science).'
+        mr: 'नो डोनेशन, टक्केवारीची अट नाही. १ ली ते १० वी मराठी व सेमी तसेच ११ वी १२ वी आर्ट, सायन्सला थेट प्रवेश.',
+        en: 'No donation, no percentage cut-off barrier. Direct admission to 1st–10th (Marathi & Semi) and 11th–12th (Arts & Science).'
       },
       {
         mr: 'उत्कृष्ट राहणे + नाष्टा + जेवण + कॉलेज + क्लास + अभ्यास + ग्राऊंड + स्पर्धा परीक्षा अभ्यास एकाच ठिकाणी.',
@@ -63,12 +63,12 @@ export const translations = {
         en: 'Structured pre-training for guaranteed government job opportunities after passing 12th standard.'
       },
       {
-        mr: '५ वी ते १० वी शाळेच्या अभ्यासासोबत स्कॉलरशिप, नवोदय विद्यालय, सैनिक स्कूल, NMMS, NTS, SPI, NDA परीक्षांची तयारी.',
-        en: '5th–10th schooling integrated with Scholarship, Navodaya, Sainik School, NMMS, NTS, SPI and NDA preparation.'
+        mr: '१ ली ते १० वी शाळेच्या अभ्यासासोबत स्कॉलरशिप, नवोदय विद्यालय, सैनिक स्कूल, NMMS, NTS, SPI, NDA परीक्षांची तयारी.',
+        en: '1st–10th schooling integrated with Scholarship, Navodaya, Sainik School, NMMS, NTS, SPI and NDA preparation.'
       },
       {
-        mr: '५ वी ते १० वी सोबत JEE, NEET, MPSC, UPSC फौंडेशन कोर्स तयारी.',
-        en: 'Integrated JEE, NEET, MPSC and UPSC Foundation course mentoring right from 5th to 10th standard.'
+        mr: '१ ली ते १० वी सोबत JEE, NEET, MPSC, UPSC फौंडेशन कोर्स तयारी.',
+        en: 'Integrated JEE, NEET, MPSC and UPSC Foundation course mentoring right from 1st to 10th standard.'
       },
       {
         mr: '११ वी १२ वी कॉलेजच्या अभ्यासासोबत आर्मी, पोलीस, नेव्ही, एअरफोर्स, NDA परीक्षांची तयारी.',
@@ -106,7 +106,7 @@ export const translations = {
     schoolSection: { mr: 'शाळा व ज्युनिअर कॉलेज', en: 'School & Junior College' },
     academiesSection: { mr: 'विशेष अकॅडमीज', en: 'Specialized Academies' },
     vidyamandir: { mr: 'गुरुकुल विद्यामंदिर', en: 'Gurukul Vidyamandir' },
-    vidyamandirDesc: { mr: 'इ. ५ वी ते १० वी (मराठी व सेमी)', en: 'Std. 5th to 10th (Marathi & Semi)' },
+    vidyamandirDesc: { mr: 'इ. १ ली ते १० वी (मराठी व सेमी)', en: 'Std. 1st to 10th (Marathi & Semi)' },
     juniorCollege: { mr: 'गुरुकुल जुनियर कॉलेज', en: 'Gurukul Junior College' },
     juniorCollegeDesc: { mr: 'इ. ११ वी १२ वी (आर्टस् व सायन्स)', en: 'Std. 11th & 12th (Arts & Science)' },
     talentSearch: { mr: 'टॅलेंट सर्च अकॅडमी', en: 'Talent Search Academy' },

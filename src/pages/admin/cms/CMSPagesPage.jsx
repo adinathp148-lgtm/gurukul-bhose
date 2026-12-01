@@ -512,7 +512,7 @@ export const CMSPagesPage = () => {
                       type="text"
                       value={formData.subtitle || ''}
                       onChange={(e) => setFormData(prev => ({ ...prev, subtitle: e.target.value }))}
-                      placeholder={isMarathi ? 'उदा. इ. ५ वी ते १० वी (मराठी व सेमी इंग्रजी माध्यम)' : 'e.g. Std. 5th to 10th (Marathi & Semi-English Medium)'}
+                      placeholder={isMarathi ? 'उदा. इ. १ ली ते १० वी (मराठी व सेमी इंग्रजी माध्यम)' : 'e.g. Std. 1st to 10th (Marathi & Semi-English Medium)'}
                       className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white outline-none"
                     />
                   </div>

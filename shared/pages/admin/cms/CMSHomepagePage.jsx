@@ -26,6 +26,7 @@ import { heroSlides as initialSlides } from '../../../data/initialData';
 
 // Helper to normalize slide properties across different schema versions
 const normalizeSlide = (slide, index) => ({
+  ...slide,
   id: slide?.id || `slide-${Date.now()}-${index}`,
   title: slide?.title || '',
   subtitle: slide?.subtitle || '',
@@ -35,6 +36,7 @@ const normalizeSlide = (slide, index) => ({
   ctaText: slide?.ctaText || slide?.ctaPrimary?.text || '',
   ctaLink: slide?.ctaLink || slide?.ctaPrimary?.link || '',
   ctaPrimary: {
+    ...(slide?.ctaPrimary || {}),
     text: slide?.ctaText || slide?.ctaPrimary?.text || 'प्रवेश चौकशी करा',
     link: slide?.ctaLink || slide?.ctaPrimary?.link || '/admission-enquiry'
   },

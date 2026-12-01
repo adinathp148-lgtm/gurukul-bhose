@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 
 import {
   validateUploadFile,
@@ -326,4 +328,16 @@ test('22. Audit trail records user identity, action, and module for administrati
   assert.ok(logs[0].userEmail);
   assert.ok(logs[0].timestamp);
   assert.equal(logs[0].userEmail, 'admin@gurukulbhose.com');
+});
+
+test('23. School course and CoursesPage reflect 1st to 10th standards (not 5th to 10th)', async () => {
+  const courses = await getCMSCourses();
+  const schoolCourse = courses.find(c => c.courseId === 'c-vidyamandir-5-10' || c.id === 'c-vidyamandir-5-10');
+  assert.ok(schoolCourse, 'School course must exist');
+  assert.match(schoolCourse.title, /१ ली ते १० वी/);
+  assert.doesNotMatch(schoolCourse.title, /५ वी ते १० वी/);
+
+  const sharedCoursesPage = fs.readFileSync(path.join(process.cwd(), 'shared/pages/CoursesPage.jsx'), 'utf8');
+  assert.match(sharedCoursesPage, /1st to 10th/);
+  assert.doesNotMatch(sharedCoursesPage, /5th to 10th/);
 });

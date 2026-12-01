@@ -39,7 +39,7 @@ export const CoursesPage = () => {
 
   const categories = [
     { id: 'ALL', label: isMarathi ? 'सर्व अभ्यासक्रम (All Courses)' : 'All Courses' },
-    { id: 'शालेय शिक्षण', label: isMarathi ? 'शालेय शिक्षण (5th to 10th)' : 'Schooling (5th to 10th)' },
+    { id: 'शालेय शिक्षण', label: isMarathi ? 'शालेय शिक्षण (1st to 10th)' : 'Schooling (1st to 10th)' },
     { id: 'उच्च माध्यमिक', label: isMarathi ? 'उच्च माध्यमिक (11th & 12th)' : 'Junior College (11th & 12th)' },
     { id: 'स्पर्धा परीक्षा', label: isMarathi ? 'स्पर्धा परीक्षा (Talent Search)' : 'Competitive Exams' },
     { id: 'व्यावसायिक कौशल्ये', label: isMarathi ? 'कम्प्युटर व टायपिंग' : 'Computers & Vocational' },
@@ -59,7 +59,7 @@ export const CoursesPage = () => {
     <div className="space-y-16 pb-16">
       <SEO
         title="कोर्सेस व अभ्यासक्रम | गुरुकुल भोसे"
-        description="गुरुकुल भोसे निवासी अभ्यासक्रम: ५ वी ते १० वी सैनिक पॅटर्न, ११ वी १२ वी सायन्स व आर्टस्, स्पर्धा परीक्षा, MS-CIT, Tally, टायपिंग व डिफेन्स ट्रेनिंग."
+        description="गुरुकुल भोसे निवासी अभ्यासक्रम: १ ली ते १० वी सैनिक पॅटर्न, ११ वी १२ वी सायन्स व आर्टस्, स्पर्धा परीक्षा, MS-CIT, Tally, टायपिंग व डिफेन्स ट्रेनिंग."
       />
 
       <PageHeader

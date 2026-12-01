@@ -127,7 +127,7 @@ export const getHomepageCMSData = async () => {
     featuredPrograms: ['vidyamandir', 'junior-college', 'talent-search', 'science-academy'],
     admissionCTA: {
       heading: 'चालू शैक्षणिक वर्षामध्ये प्रवेश सुरू आहेत',
-      description: 'इयत्ता ५ वी ते १० वी आणि ११ वी - १२ वी सायन्स / आर्टस् निवासी वर्गांसाठी प्रवेश मर्यादित जागांवर सुरू.',
+      description: 'इयत्ता १ ली ते १० वी आणि ११ वी - १२ वी सायन्स / आर्टस् निवासी वर्गांसाठी प्रवेश मर्यादित जागांवर सुरू.',
       buttonText: 'ऑनलाईन प्रवेश नोंदणी करा',
       buttonLink: '/admission-enquiry'
     },
@@ -210,7 +210,7 @@ export const initialPagesList = [
   },
   {
     pageId: 'vidyamandir',
-    title: 'गुरुकुल विद्यामंदिर (५ वी ते १० वी)',
+    title: 'गुरुकुल विद्यामंदिर (१ ली ते १० वी)',
     slug: '/vidyamandir',
     status: 'published',
     updatedAt: '2026-03-01',
@@ -497,18 +497,48 @@ export const deleteCMSProgram = async (programId, user) => {
 // ----------------------------------------------------
 // 4. Courses Management
 // ----------------------------------------------------
+const normalizeCMSCourseRecord = (course) => {
+  if (!course) return course;
+  const fallback = coursesList.find(c => c.id === course.id || c.id === course.courseId);
+  const upgradeText = (str = '') => (typeof str === 'string'
+    ? str
+      .replace(/५\s*वी\s*ते\s*१०\s*वी/g, '१ ली ते १० वी')
+      .replace(/5\s*वी\s*ते\s*10\s*वी/g, '1 ली ते 10 वी')
+      .replace(/5th\s*to\s*10th/gi, '1st to 10th')
+      .replace(/५\s*वी\s*ते\s*१२\s*वी\s*विद्यार्थी/g, '१ ली ते १२ वी विद्यार्थी')
+    : str);
+
+  const title = upgradeText(course.title || course.name || fallback?.title || '');
+  return {
+    ...fallback,
+    ...course,
+    courseId: course.courseId || course.id || fallback?.id,
+    title,
+    name: upgradeText(course.name || title),
+    slug: (course.slug === 'vidyamandir-5th-10th' || course.slug === '/courses/vidyamandir-5th-10th')
+      ? (fallback?.slug || 'vidyamandir-1st-10th')
+      : (course.slug || fallback?.slug || ''),
+    eligibility: upgradeText(course.eligibility || fallback?.eligibility || ''),
+    description: upgradeText(course.description || fallback?.description || ''),
+    imageUrl: course.imageUrl || course.image || fallback?.imageUrl || '',
+    image: course.image || course.imageUrl || fallback?.imageUrl || '',
+    features: Array.isArray(course.features) && course.features.length > 0 ? course.features : (fallback?.features || [])
+  };
+};
+
 export const getCMSCourses = async () => {
   if (isConfigured && db) {
     try {
       const snap = await getDocs(query(collection(db, 'courses'), orderBy('displayOrder', 'asc')));
       if (!snap.empty) {
-        return snap.docs.map(d => ({ courseId: d.id, ...d.data() }));
+        return snap.docs.map(d => normalizeCMSCourseRecord({ courseId: d.id, ...d.data() }));
       }
     } catch (e) {
       console.warn('[CMSService] getCourses error:', e);
     }
   }
-  return getLocal('courses', coursesList.map(c => ({ courseId: c.id, ...c, status: 'published' })));
+  const localCourses = getLocal('courses', coursesList.map(c => ({ courseId: c.id, ...c, status: 'published' })));
+  return Array.isArray(localCourses) ? localCourses.map(normalizeCMSCourseRecord) : [];
 };
 
 export const saveCMSCourse = async (courseData, user) => {

@@ -585,6 +585,51 @@ export const reviewDuplicate = async ({ leadId, duplicateId, action, notes, call
   return { success: true, message: `Duplicate reviewed: ${action}.` };
 };
 
+/**
+ * Delete Lead / Enquiry (Admin / SuperAdmin only)
+ */
+export const deleteLead = async ({ leadId, caller, reason = '' }) => {
+  if (isConfigured && functions) {
+    try {
+      const fn = httpsCallable(functions, 'deleteLead');
+      const res = await fn({ leadId, reason });
+      return res.data;
+    } catch (err) {
+      console.warn('[CRM] deleteLead Cloud Function error, using direct Firestore:', err);
+    }
+  }
+
+  const now = new Date().toISOString();
+  if (isConfigured && db) {
+    try {
+      await deleteDoc(doc(db, 'enquiries', leadId));
+    } catch (e) {
+      console.warn('[CRM] deleteDoc enquiries error:', e);
+    }
+    try {
+      await deleteDoc(doc(db, 'leads', leadId));
+    } catch (e) {
+      console.warn('[CRM] deleteDoc leads error:', e);
+    }
+    try {
+      await addDoc(collection(db, 'lead_activities'), {
+        leadId,
+        activityType: 'Lead Deleted',
+        description: `Lead deleted by ${caller?.fullName || caller?.email || 'Admin'}${reason ? `: ${reason}` : ''}`,
+        previousValue: 'Active',
+        newValue: 'Deleted',
+        performedBy: caller?.uid || 'ADMIN',
+        performedByRole: caller?.role || 'admin',
+        createdAt: now
+      });
+    } catch (e) {
+      console.warn('[CRM] lead_activities log error:', e);
+    }
+  }
+
+  return { success: true, leadId, message: 'Lead deleted successfully.' };
+};
+
 // ===============================================================
 // 5. CRM ANALYTICS & AGGREGATIONS
 // ===============================================================
