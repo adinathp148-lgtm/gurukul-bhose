@@ -29,7 +29,7 @@ export const TelecallerRegisterPage = () => {
     email: '',
     mobileNumber: '',
     whatsappNumber: '',
-    department: 'शालेय प्रवेश (5th - 10th)',
+    department: '',
     password: '',
     confirmPassword: ''
   });
@@ -68,6 +68,11 @@ export const TelecallerRegisterPage = () => {
 
     if (formData.mobileNumber.length < 10) {
       setError(isMarathi ? 'कृपया १० अंकी वैध मोबाईल नंबर प्रविष्ट करा.' : 'Please enter a valid 10-digit mobile number.');
+      return;
+    }
+
+    if (!formData.department) {
+      setError(isMarathi ? 'कृपया प्रवेश विभाग निवडा.' : 'Please select a department.');
       return;
     }
 
@@ -271,15 +276,17 @@ export const TelecallerRegisterPage = () => {
                 <Briefcase className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
                 <select
                   name="department"
+                  required
                   value={formData.department}
                   onChange={handleChange}
-                  className="w-full text-xs pl-9 pr-3 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none bg-white font-medium"
+                  className={`w-full text-xs pl-9 pr-3 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none bg-white font-medium ${!formData.department ? 'text-slate-400' : 'text-slate-900'}`}
                 >
-                  <option value="शालेय प्रवेश (5th - 10th)">{isMarathi ? 'शालेय प्रवेश (5th - 10th)' : 'School Admissions (5th - 10th)'}</option>
-                  <option value="कॉलेज प्रवेश (11th - 12th Science & Arts)">{isMarathi ? 'कॉलेज प्रवेश (11th - 12th Science & Arts)' : 'College Admissions (11th - 12th)'}</option>
-                  <option value="टॅलेंट सर्च व स्कॉलरशिप">{isMarathi ? 'टॅलेंट सर्च व स्कॉलरशिप' : 'Talent Search & Scholarship'}</option>
-                  <option value="स्पोर्ट्स व डिफेन्स अकॅडमी">{isMarathi ? 'स्पोर्ट्स व डिफेन्स अकॅडमी' : 'Sports & Defense Academy'}</option>
-                  <option value="सर्वसाधारण प्रवेश चौकशी">{isMarathi ? 'सर्वसाधारण प्रवेश चौकशी' : 'General Admission Enquiries'}</option>
+                  <option value="" disabled>{isMarathi ? 'प्रवेश विभाग निवडा...' : 'Select Department...'}</option>
+                  <option value="शालेय प्रवेश (5th - 10th)" className="text-slate-900">{isMarathi ? 'शालेय प्रवेश (5th - 10th)' : 'School Admissions (5th - 10th)'}</option>
+                  <option value="कॉलेज प्रवेश (11th - 12th Science & Arts)" className="text-slate-900">{isMarathi ? 'कॉलेज प्रवेश (11th - 12th Science & Arts)' : 'College Admissions (11th - 12th)'}</option>
+                  <option value="टॅलेंट सर्च व स्कॉलरशिप" className="text-slate-900">{isMarathi ? 'टॅलेंट सर्च व स्कॉलरशिप' : 'Talent Search & Scholarship'}</option>
+                  <option value="स्पोर्ट्स व डिफेन्स अकॅडमी" className="text-slate-900">{isMarathi ? 'स्पोर्ट्स व डिफेन्स अकॅडमी' : 'Sports & Defense Academy'}</option>
+                  <option value="सर्वसाधारण प्रवेश चौकशी" className="text-slate-900">{isMarathi ? 'सर्वसाधारण प्रवेश चौकशी' : 'General Admission Enquiries'}</option>
                 </select>
               </div>
             </div>

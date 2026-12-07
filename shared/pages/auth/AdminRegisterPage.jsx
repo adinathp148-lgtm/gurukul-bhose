@@ -26,7 +26,7 @@ export const AdminRegisterPage = () => {
     fullName: '',
     email: '',
     mobileNumber: '',
-    designation: 'प्राचार्य / प्रशासकीय संचालक (Principal & Director)',
+    designation: '',
     password: '',
     confirmPassword: ''
   });
@@ -56,6 +56,11 @@ export const AdminRegisterPage = () => {
 
     if (!formData.email.trim() || !formData.email.includes('@')) {
       setError(isMarathi ? 'कृपया अधिकृत वैध ईमेल पत्ता प्रविष्ट करा.' : 'Please enter a valid official email address.');
+      return;
+    }
+
+    if (!formData.designation) {
+      setError(isMarathi ? 'कृपया प्रशासकीय पद निवडा.' : 'Please select your designation.');
       return;
     }
 
@@ -225,14 +230,16 @@ export const AdminRegisterPage = () => {
                 <Briefcase className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
                 <select
                   name="designation"
+                  required
                   value={formData.designation}
                   onChange={handleChange}
-                  className="w-full text-xs pl-9 pr-3 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-gurukul-saffron-500 focus:outline-none bg-white"
+                  className={`w-full text-xs pl-9 pr-3 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-gurukul-saffron-500 focus:outline-none bg-white ${!formData.designation ? 'text-slate-400' : 'text-slate-900'}`}
                 >
-                  <option value="प्राचार्य / संचालक (Principal & Director)">प्राचार्य / संचालक (Principal & Director)</option>
-                  <option value="प्रशासकीय अधिकारी (Administrative Officer)">प्रशासकीय अधिकारी (Administrative Officer)</option>
-                  <option value="प्रवेश विभाग प्रमुख (Admission Dean & HOD)">प्रवेश विभाग प्रमुख (Admission Dean & HOD)</option>
-                  <option value="सिस्टम प्रशासक (System Administrator)">सिस्टम प्रशासक (System Administrator)</option>
+                  <option value="" disabled>{isMarathi ? 'प्रशासकीय पद निवडा...' : 'Select Designation...'}</option>
+                  <option value="प्राचार्य / संचालक (Principal & Director)" className="text-slate-900">प्राचार्य / संचालक (Principal & Director)</option>
+                  <option value="प्रशासकीय अधिकारी (Administrative Officer)" className="text-slate-900">प्रशासकीय अधिकारी (Administrative Officer)</option>
+                  <option value="प्रवेश विभाग प्रमुख (Admission Dean & HOD)" className="text-slate-900">प्रवेश विभाग प्रमुख (Admission Dean & HOD)</option>
+                  <option value="सिस्टम प्रशासक (System Administrator)" className="text-slate-900">सिस्टम प्रशासक (System Administrator)</option>
                 </select>
               </div>
             </div>
