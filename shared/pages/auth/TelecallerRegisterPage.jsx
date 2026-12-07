@@ -17,6 +17,7 @@ import {
 import { useAuth } from '../../contexts/AuthContext';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { Button } from '../../components/common/Button';
+import { getPublicWebsiteUrl } from '../../services/navigation/navigationUrls';
 
 export const TelecallerRegisterPage = () => {
   const { registerTelecaller } = useAuth();
@@ -120,7 +121,7 @@ export const TelecallerRegisterPage = () => {
         <div className="text-center mb-6">
           <div className="relative inline-block mb-3">
             <img 
-              src="/gurukul-logo.png" 
+              src={`${import.meta.env.BASE_URL}gurukul-logo.png`} 
               alt="गुरुकुल भोसे" 
               className="w-16 h-16 object-contain mx-auto drop-shadow-md" 
             />
@@ -363,9 +364,9 @@ export const TelecallerRegisterPage = () => {
             <span>{isMarathi ? 'आधीच खाते आहे? लॉगिन करा' : 'Already have an account? Sign In'}</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
-          <Link to="/" className="hover:text-emerald-600 font-semibold">
+          <a href={getPublicWebsiteUrl()} className="hover:text-emerald-600 font-semibold">
             {isMarathi ? 'मुख्य वेबसाईट' : 'Main Website'}
-          </Link>
+          </a>
         </div>
 
       </div>

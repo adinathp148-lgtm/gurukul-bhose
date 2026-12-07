@@ -247,7 +247,7 @@ export const Footer = ({ showStaffLink = true }) => {
         <div className="mt-12 pt-6 border-t border-slate-800/80 flex flex-col md:flex-row items-center justify-between text-xs text-slate-400 gap-4 text-center md:text-left">
           <p>{copyrightText}</p>
           
-          <div className="flex flex-wrap items-center justify-center md:justify-end gap-3 sm:gap-4 relative md:pr-16 xl:pr-0">
+          <div className="flex flex-wrap items-center justify-center md:justify-end gap-3 sm:gap-4 relative md:pr-16 2xl:pr-0">
             {/* Backdrop overlay when Admin Menu is open to prevent background buttons/text bleed */}
             {crmMenuOpen && (
               <div 

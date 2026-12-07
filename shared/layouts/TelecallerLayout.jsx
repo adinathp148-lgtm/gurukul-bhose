@@ -165,7 +165,7 @@ export const TelecallerLayout = () => {
           <Link to={prefix ? `${prefix}/dashboard` : '/dashboard'} className="flex items-center gap-3 group min-w-0">
             <div className="w-12 h-12 rounded-xl bg-white p-1.5 shadow-md ring-1 ring-white/20 shrink-0 flex items-center justify-center group-hover:scale-105 transition-transform">
               <img 
-                src="/gurukul-logo.png" 
+                src={`${import.meta.env.BASE_URL}gurukul-logo.png`} 
                 alt="गुरुकुल भोसे" 
                 className="w-full h-full object-contain" 
               />
@@ -300,7 +300,7 @@ export const TelecallerLayout = () => {
 
             <Link to="/" className="flex items-center gap-2.5 sm:gap-3 group text-left min-w-0">
               <img 
-                src="/gurukul-logo.png" 
+                src={`${import.meta.env.BASE_URL}gurukul-logo.png`} 
                 alt="गुरुकुल भोसे" 
                 className="w-9 h-9 sm:w-10 sm:h-10 object-contain drop-shadow-xs shrink-0 group-hover:scale-105 transition-transform" 
               />

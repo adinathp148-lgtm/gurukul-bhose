@@ -92,7 +92,7 @@ export const TelecallerLoginPage = () => {
         <div className="text-center mb-5 sm:mb-7">
           <div className="relative inline-block mb-2 sm:mb-2.5">
             <img 
-              src="/gurukul-logo.png" 
+              src={`${import.meta.env.BASE_URL}gurukul-logo.png`} 
               alt="गुरुकुल भोसे" 
               className="w-13 h-13 sm:w-15 sm:h-15 object-contain mx-auto drop-shadow-md"
             />
