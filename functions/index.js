@@ -282,21 +282,25 @@ exports.updateTelecallerStatus = onCall(async (request) => {
 
     const now = admin.firestore.FieldValue.serverTimestamp();
 
-    // 3. Update Firestore documents
-    await db.collection("users").doc(userId).update({
+    // 3. Update Firestore documents (ensure role & approvedByAdmin are restored on activation)
+    const isApproved = status === "active";
+    const statusPayload = {
       status,
+      ...(isApproved ? { role: "telecaller", approvedByAdmin: true } : { approvedByAdmin: false }),
       updatedAt: now,
       updatedBy: callerUid
-    });
+    };
+
+    if (isApproved) {
+      await admin.auth().setCustomUserClaims(userId, { role: "telecaller" });
+    }
+
+    await db.collection("users").doc(userId).set(statusPayload, { merge: true });
 
     const profileRef = db.collection("telecaller_profiles").doc(userId);
     const profileSnap = await profileRef.get();
     if (profileSnap.exists) {
-      await profileRef.update({
-        status,
-        updatedAt: now,
-        updatedBy: callerUid
-      });
+      await profileRef.set(statusPayload, { merge: true });
     }
 
     // 4. Record Audit Log

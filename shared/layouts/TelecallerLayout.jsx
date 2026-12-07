@@ -29,7 +29,7 @@ import { NotificationCenter } from '../components/common/NotificationCenter';
 import { getPublicWebsiteUrl } from '../services/navigation/navigationUrls';
 
 export const TelecallerLayout = () => {
-  const { currentUser, userProfile, logout, isTelecaller } = useAuth();
+  const { currentUser, userProfile, logout, isTelecaller, isAdmin, isSuperAdmin } = useAuth();
   const { leads, getMetrics } = useCRM();
   const { isMarathi } = useLanguage();
   const location = useLocation();

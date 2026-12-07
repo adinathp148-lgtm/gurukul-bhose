@@ -270,6 +270,7 @@ export const loginWithEmail = async (email, password, portalHint = null) => {
         address: profile?.address || '',
         designation: profile?.designation || (role.includes('admin') ? 'Principal & Executive Director' : 'Admission Counselor'),
         profileImage: profile?.profileImage || null,
+        status: profile?.status || 'active',
         isActive: profile?.status ? profile.status === 'active' : true,
         claims: tokenResult.claims
       };
@@ -741,54 +742,77 @@ export const updateTelecallerStatus = async (userId, newStatus) => {
   const isApproved = newStatus === 'active';
   const role = isApproved ? 'telecaller' : (newStatus === 'pending' ? 'pending_applicant' : 'telecaller');
 
+  const syncLocalTelecallerStatus = () => {
+    try {
+      const stored = JSON.parse(localStorage.getItem('gurukul_stored_telecallers') || '[]');
+      const updated = stored.map(t => (t.uid === userId || t.userId === userId || t.id === userId) ? { 
+        ...t, 
+        status: newStatus,
+        role,
+        approvedByAdmin: isApproved
+      } : t);
+      localStorage.setItem('gurukul_stored_telecallers', JSON.stringify(updated));
+    } catch (e) {}
+
+    try {
+      const registered = JSON.parse(localStorage.getItem('gurukul_registered_telecallers') || '[]');
+      const regUpdated = registered.map(t => (t.uid === userId || t.userId === userId || t.id === userId) ? { 
+        ...t, 
+        status: newStatus,
+        role,
+        approvedByAdmin: isApproved
+      } : t);
+      localStorage.setItem('gurukul_registered_telecallers', JSON.stringify(regUpdated));
+    } catch (e) {}
+
+    try {
+      const activeUser = JSON.parse(localStorage.getItem('gurukul_active_user') || 'null');
+      if (activeUser && (activeUser.uid === userId || activeUser.id === userId)) {
+        localStorage.setItem('gurukul_active_user', JSON.stringify({
+          ...activeUser,
+          status: newStatus,
+          role,
+          approvedByAdmin: isApproved,
+          isActive: isApproved
+        }));
+      }
+    } catch (e) {}
+  };
+
   if (isConfigured && db) {
+    let cloudRes = null;
     try {
       if (functions && typeof httpsCallable === 'function') {
         const statusFn = httpsCallable(functions, 'updateTelecallerStatus');
         const res = await statusFn({ userId, status: newStatus, role, approvedByAdmin: isApproved });
-        return res.data;
+        cloudRes = res.data;
       }
     } catch (err) {
       console.warn('Cloud Function status update fallback:', err);
-      await updateDoc(doc(db, 'users', userId), { 
-        status: newStatus, 
+    }
+
+    // Always ensure Firestore users & telecaller_profiles have consistent status, role & approvedByAdmin
+    try {
+      const payload = {
+        status: newStatus,
         role,
         approvedByAdmin: isApproved,
-        updatedAt: serverTimestamp() 
-      });
-      try {
-        await updateDoc(doc(db, 'telecaller_profiles', userId), { 
-          status: newStatus, 
-          role,
-          approvedByAdmin: isApproved,
-          updatedAt: serverTimestamp() 
-        });
-      } catch (e) {}
-      return { success: true };
+        updatedAt: serverTimestamp()
+      };
+      await Promise.all([
+        setDoc(doc(db, 'users', userId), payload, { merge: true }).catch(() => {}),
+        setDoc(doc(db, 'telecaller_profiles', userId), payload, { merge: true }).catch(() => {})
+      ]);
+    } catch (syncErr) {
+      console.warn('Firestore status sync warning:', syncErr);
     }
+
+    syncLocalTelecallerStatus();
+    return cloudRes || { success: true };
   }
 
   // Local fallback
-  const stored = JSON.parse(localStorage.getItem('gurukul_stored_telecallers') || '[]');
-  const updated = stored.map(t => (t.uid === userId || t.userId === userId || t.id === userId) ? { 
-    ...t, 
-    status: newStatus,
-    role,
-    approvedByAdmin: isApproved
-  } : t);
-  localStorage.setItem('gurukul_stored_telecallers', JSON.stringify(updated));
-
-  try {
-    const registered = JSON.parse(localStorage.getItem('gurukul_registered_telecallers') || '[]');
-    const regUpdated = registered.map(t => (t.uid === userId || t.userId === userId || t.id === userId) ? { 
-      ...t, 
-      status: newStatus,
-      role,
-      approvedByAdmin: isApproved
-    } : t);
-    localStorage.setItem('gurukul_registered_telecallers', JSON.stringify(regUpdated));
-  } catch (e) {}
-
+  syncLocalTelecallerStatus();
   return { success: true };
 };
 
