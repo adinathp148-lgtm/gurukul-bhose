@@ -45,14 +45,20 @@ export const ProgramCard = ({ program }) => {
   const displayShortDesc = isMarathi ? program.shortDesc : (enInfo?.shortDesc || program.shortDesc);
   const displayCategory = isMarathi ? program.category : (enInfo?.category || program.category);
 
+  const rawImage = program.image || program.imageUrl || '';
+  const displayImage = (!rawImage || rawImage.includes('photo-1544717305-2782549b5136'))
+    ? '/images/gallery/campus-slide-1.jpg'
+    : rawImage;
+
   return (
     <div className="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-soft hover:shadow-elevated hover:-translate-y-1 transition-all duration-300 flex flex-col group">
-      <div className="h-48 overflow-hidden relative bg-slate-100">
+      <div className="h-48 sm:h-52 overflow-hidden relative bg-slate-100">
         <img
-          src={program.image || program.imageUrl}
+          src={displayImage}
           alt={displayTitle}
           loading="lazy"
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          onError={(e) => { e.currentTarget.src = '/images/gallery/campus-slide-1.jpg'; }}
+          className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
         {displayCategory && (

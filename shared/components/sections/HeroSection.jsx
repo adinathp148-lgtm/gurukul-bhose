@@ -184,15 +184,15 @@ export const HeroSection = ({ slides = [], institution = {} }) => {
             </div>
 
             {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 pt-2">
               <Button 
                 to={primaryLink}
                 variant="primary" 
                 size="md" 
-                className="w-full sm:w-auto shadow-lg shadow-orange-600/30 hover:shadow-orange-500/40 hover:-translate-y-0.5 transition-all !py-3 !px-6 text-xs sm:text-sm font-bold"
+                className="w-full sm:w-auto shadow-lg shadow-orange-600/30 hover:shadow-orange-500/40 hover:-translate-y-0.5 transition-all !py-3 !px-5 sm:!px-6 text-xs sm:text-sm font-bold"
               >
                 <span>{currentText.ctaPrimaryText}</span>
-                <ArrowRight className="w-4 h-4 ml-1.5" />
+                <ArrowRight className="w-4 h-4 ml-1.5 shrink-0" />
               </Button>
 
               <Button 
@@ -203,9 +203,43 @@ export const HeroSection = ({ slides = [], institution = {} }) => {
                 size="md" 
                 className="w-full sm:w-auto bg-white/10 text-white border-white/25 hover:bg-white/20 hover:text-white backdrop-blur-md !py-3 !px-5 text-xs sm:text-sm font-bold"
               >
-                <Download className="w-4 h-4 mr-1.5 text-gurukul-saffron-400" />
+                <Download className="w-4 h-4 mr-1.5 text-gurukul-saffron-400 shrink-0" />
                 <span>{currentText.ctaSecondaryText}</span>
               </Button>
+            </div>
+
+            {/* Compact Mobile & Tablet Trust Strip (visible below lg) */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-3 lg:hidden">
+              <div className="px-3 py-2.5 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 text-center">
+                <p className="text-base sm:text-lg font-black text-gurukul-gold-400 leading-none">
+                  {institution?.counters?.yearsOfExcellence || 15}+
+                </p>
+                <p className="text-[10px] sm:text-[11px] font-semibold text-slate-200 mt-1 leading-tight">
+                  {isMarathi ? 'वर्षे परंपरा' : 'Years Legacy'}
+                </p>
+              </div>
+              <div className="px-3 py-2.5 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 text-center">
+                <p className="text-base sm:text-lg font-black text-gurukul-saffron-400 leading-none">
+                  {institution?.counters?.happyStudents || 5000}+
+                </p>
+                <p className="text-[10px] sm:text-[11px] font-semibold text-slate-200 mt-1 leading-tight">
+                  {isMarathi ? 'यशस्वी विद्यार्थी' : 'Alumni'}
+                </p>
+              </div>
+              <div className="px-3 py-2.5 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 text-center">
+                <p className="text-base sm:text-lg font-black text-emerald-400 leading-none">
+                  {institution?.counters?.campusAcres || 4} {isMarathi ? 'एकर' : 'Ac.'}
+                </p>
+                <p className="text-[10px] sm:text-[11px] font-semibold text-slate-200 mt-1 leading-tight">
+                  {isMarathi ? 'CCTV कॅम्पस' : 'Safe Campus'}
+                </p>
+              </div>
+              <div className="px-3 py-2.5 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 text-center">
+                <p className="text-base sm:text-lg font-black text-sky-400 leading-none">1 : 30</p>
+                <p className="text-[10px] sm:text-[11px] font-semibold text-slate-200 mt-1 leading-tight">
+                  {isMarathi ? 'वैयक्तिक लक्ष' : 'Class Ratio'}
+                </p>
+              </div>
             </div>
           </div>
 

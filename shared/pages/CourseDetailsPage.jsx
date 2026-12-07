@@ -104,9 +104,14 @@ export const CourseDetailsPage = () => {
             {/* Image banner */}
             <div className="rounded-3xl overflow-hidden shadow-lg border border-slate-200 aspect-[16/9] bg-slate-100">
               <img
-                src={course.imageUrl || course.image}
+                src={
+                  !(course.imageUrl || course.image) || (course.imageUrl || course.image).includes('photo-1544717305-2782549b5136')
+                    ? '/images/gallery/campus-slide-1.jpg'
+                    : (course.imageUrl || course.image)
+                }
                 alt={course.title}
-                className="w-full h-full object-cover"
+                onError={(e) => { e.currentTarget.src = '/images/gallery/campus-slide-1.jpg'; }}
+                className="w-full h-full object-cover object-center"
               />
             </div>
 

@@ -4,15 +4,21 @@ import { ArrowRight, CheckCircle2, Clock, Award } from 'lucide-react';
 import { Button } from '../common/Button';
 
 export const CourseCard = ({ course }) => {
+  const rawImg = course.imageUrl || course.image || '';
+  const displayImg = (!rawImg || rawImg.includes('photo-1544717305-2782549b5136'))
+    ? '/images/gallery/campus-slide-1.jpg'
+    : rawImg;
+
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+    <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-soft hover:shadow-elevated hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
       <div>
-        <div className="h-44 overflow-hidden relative bg-slate-100">
+        <div className="h-44 sm:h-48 overflow-hidden relative bg-slate-100">
           <img
-            src={course.imageUrl}
+            src={displayImg}
             alt={course.title}
             loading="lazy"
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            onError={(e) => { e.currentTarget.src = '/images/gallery/campus-slide-1.jpg'; }}
+            className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
           <span className="absolute bottom-3 left-4 text-[10px] font-bold uppercase tracking-wider bg-gurukul-saffron-500 text-white px-2 py-0.5 rounded shadow">

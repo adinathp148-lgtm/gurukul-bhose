@@ -105,7 +105,7 @@ export const programsList = [
       "शालेय अभ्यासक्रमासोबत स्कॉलरशिप, नवोदय, सैनिक स्कूल, NMMS, NTS, SPI तयारी",
       "४ एकरमध्ये सुरक्षित, प्रदूषण विरहित, CCTV युक्त निसर्गरम्य परिसर"
     ],
-    image: "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=800&q=80"
+    image: "/images/gallery/campus-slide-1.jpg"
   },
   {
     id: "junior-college",
@@ -224,7 +224,7 @@ export const coursesList = [
       "कम्प्युटर साक्षरता व टायपिंग"
     ],
     careerScope: "१० वी मध्ये उत्तुंग यश, सैनिक स्कूल व NDA साठी मजबूत पाया, उत्तम संस्कार व स्वावलंबन.",
-    imageUrl: "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=800&q=80"
+    imageUrl: "/images/gallery/campus-slide-1.jpg"
   },
   {
     id: "c-college-science",

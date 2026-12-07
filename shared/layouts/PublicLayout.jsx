@@ -55,12 +55,12 @@ export const PublicLayout = () => {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 relative">
+    <div className="min-h-screen flex flex-col bg-slate-50 relative pb-20 md:pb-0">
       {/* Main Top Navigation */}
       <Navbar />
 
-      {/* Main Page Body (with bottom padding on mobile for sticky bar) */}
-      <main className="flex-1 pb-20 md:pb-0">
+      {/* Main Page Body */}
+      <main className="flex-1">
         <Outlet />
       </main>
 
@@ -91,10 +91,10 @@ export const PublicLayout = () => {
 
       {/* Mobile Bottom Sticky Quick Action Bar (Mobile View Navigation) */}
       <nav 
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/90 shadow-[0_-4px_16px_rgba(0,0,0,0.08)] px-2 py-1.5 safe-bottom"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/90 shadow-[0_-4px_16px_rgba(0,0,0,0.08)] px-1.5 py-1.5 safe-bottom"
         aria-label="Mobile Quick Navigation"
       >
-        <div className="grid grid-cols-5 items-center gap-1 max-w-md mx-auto text-center">
+        <div className="grid grid-cols-5 items-center gap-0.5 max-w-md mx-auto text-center">
           
           {/* 1. Home */}
           <Link

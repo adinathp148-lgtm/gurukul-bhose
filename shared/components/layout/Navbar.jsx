@@ -103,19 +103,19 @@ export const Navbar = ({ showAdminLink = true }) => {
 
       {/* Main Navigation Bar */}
       <div className="w-full px-3 sm:px-4 lg:px-5 2xl:px-8">
-        <div className="flex items-center justify-between h-15 sm:h-16 lg:h-16 xl:h-16 2xl:h-17 gap-1.5 xl:gap-2 2xl:gap-6">
+        <div className="flex items-center justify-between h-14 sm:h-16 gap-1.5 xl:gap-2 2xl:gap-6">
           
           {/* Logo & Identity */}
-          <Link to="/" className="flex items-center gap-2 sm:gap-2.5 group shrink-0 py-1 text-left">
+          <Link to="/" className="flex items-center gap-2 sm:gap-2.5 group shrink-0 py-1 text-left min-w-0">
             <img 
               src={websiteSettings?.logoUrl && websiteSettings.logoUrl !== '/favicon.svg' ? websiteSettings.logoUrl : '/gurukul-logo.png'} 
               alt="गुरुकुल भोसे Logo" 
               width="40"
               height="40"
               decoding="async"
-              className="w-9 h-9 sm:w-10 sm:h-10 lg:w-10.5 lg:h-10.5 2xl:w-11 2xl:h-11 object-contain group-hover:scale-105 transition-transform shrink-0 drop-shadow-xs" 
+              className="w-8 h-8 sm:w-10 sm:h-10 2xl:w-11 2xl:h-11 object-contain group-hover:scale-105 transition-transform shrink-0 drop-shadow-xs" 
             />
-            <div className="shrink-0 flex flex-col justify-center text-left">
+            <div className="shrink-0 flex flex-col justify-center text-left min-w-0">
               <span className="block font-black text-sm sm:text-base lg:text-[17px] 2xl:text-lg text-gurukul-navy-950 leading-tight tracking-tight whitespace-nowrap text-left">
                 {isMarathi ? 'गुरुकुल भोसे' : 'Gurukul Bhose'}
               </span>
@@ -417,7 +417,7 @@ export const Navbar = ({ showAdminLink = true }) => {
             {/* Apply Action Button */}
             <Link 
               to="/admission-enquiry" 
-              className="h-8.5 inline-flex items-center justify-center px-3.5 xl:px-4 text-xs font-bold text-white bg-gradient-to-r from-gurukul-saffron-600 to-gurukul-saffron-500 hover:from-gurukul-saffron-700 hover:to-gurukul-saffron-600 rounded-lg shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all whitespace-nowrap shrink-0"
+              className="h-8 sm:h-8.5 inline-flex items-center justify-center px-3.5 xl:px-4 text-xs font-bold text-white bg-gradient-to-r from-gurukul-saffron-600 to-gurukul-saffron-500 hover:from-gurukul-saffron-700 hover:to-gurukul-saffron-600 rounded-lg shadow-xs hover:shadow transition-all whitespace-nowrap shrink-0"
             >
               <span>
                 {isMarathi ? 'प्रवेश अर्ज' : 'Apply Now'}
@@ -426,11 +426,11 @@ export const Navbar = ({ showAdminLink = true }) => {
           </div>
 
           {/* Mobile menu toggle button */}
-          <div className="flex lg:hidden items-center gap-1.5 sm:gap-2 shrink-0">
+          <div className="flex lg:hidden items-center gap-1 sm:gap-2 shrink-0">
             <LanguageSwitcher compact />
             <Link 
               to="/admission-enquiry" 
-              className="hidden sm:inline-flex h-8.5 sm:h-9 items-center justify-center px-2.5 sm:px-3 text-xs sm:text-sm font-bold text-white bg-gurukul-saffron-500 hover:bg-gurukul-saffron-600 rounded-lg whitespace-nowrap shrink-0 shadow-sm"
+              className="hidden sm:inline-flex h-8 sm:h-9 items-center justify-center px-2.5 sm:px-3 text-xs sm:text-sm font-bold text-white bg-gurukul-saffron-500 hover:bg-gurukul-saffron-600 rounded-lg whitespace-nowrap shrink-0 shadow-sm"
             >
               <span>{isMarathi ? 'प्रवेश अर्ज' : 'Apply'}</span>
             </Link>
