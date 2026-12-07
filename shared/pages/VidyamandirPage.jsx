@@ -82,9 +82,9 @@ export const VidyamandirPage = () => {
           <div className="lg:col-span-5">
             <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
               <img
-                src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=1000&q=80"
+                src="/images/gallery/campus-slide-1.jpg"
                 alt="गुरुकुल विद्यामंदिर विद्यार्थी"
-                className="w-full h-80 sm:h-96 object-cover"
+                className="w-full h-80 sm:h-96 object-cover object-center"
               />
             </div>
           </div>
