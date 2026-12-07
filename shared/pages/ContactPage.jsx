@@ -5,8 +5,10 @@ import { PageHeader } from '../components/common/PageHeader';
 import { Button } from '../components/common/Button';
 import { ContactInfoSection } from '../components/sections/ContactInfoSection';
 import { getWebsiteContent } from '../services/firestore/contentService';
+import { useLanguage } from '../contexts/LanguageContext';
 
 export const ContactPage = () => {
+  const { isMarathi } = useLanguage();
   const [institution, setInstitution] = useState({});
   const [form, setForm] = useState({
     name: '',
@@ -25,26 +27,57 @@ export const ContactPage = () => {
 
   const validate = () => {
     const errs = {};
-    if (!form.name.trim()) errs.name = 'नाव आवश्यक आहे.';
+    if (!form.name.trim()) errs.name = isMarathi ? 'नाव आवश्यक आहे.' : 'Full name is required.';
     const cleanMobile = form.mobile.replace(/\D/g, '');
-    if (!cleanMobile || cleanMobile.length < 10) errs.mobile = 'वैध १० अंकी मोबाईल नंबर आवश्यक आहे.';
-    if (!form.message.trim()) errs.message = 'संदेश आवश्यक आहे.';
+    if (!cleanMobile || cleanMobile.length < 10) {
+      errs.mobile = isMarathi ? 'वैध १० अंकी मोबाईल नंबर आवश्यक आहे.' : 'Valid 10-digit mobile number is required.';
+    }
+    if (form.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+      errs.email = isMarathi ? 'वैध ईमेल पत्ता प्रविष्ट करा.' : 'Please enter a valid email address.';
+    }
+    if (!form.message.trim()) errs.message = isMarathi ? 'संदेश आवश्यक आहे.' : 'Message is required.';
     setErrors(errs);
     return Object.keys(errs).length === 0;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!validate()) return;
 
     setStatus({ loading: true, success: false, error: null });
 
-    // Client-side confirmation structure for Phase 2
-    setTimeout(() => {
-      setStatus({ loading: false, success: true, error: null });
-      setForm({ name: '', mobile: '', email: '', subject: '', message: '' });
-      setErrors({});
-    }, 800);
+    try {
+      const { submitPublicAdmissionEnquiry } = await import('../services/firestore/crmService');
+      const res = await submitPublicAdmissionEnquiry({
+        parentName: form.name.trim(),
+        studentName: form.subject.trim() || form.name.trim(),
+        mobileNumber: form.mobile.replace(/\D/g, '').slice(-10),
+        email: form.email.trim().toLowerCase(),
+        admissionClass: 'संपर्क चौकशी (Contact Enquiry)',
+        course: 'सामान्य संपर्क (Contact Page)',
+        message: form.subject.trim() ? `[${form.subject.trim()}] ${form.message.trim()}` : form.message.trim(),
+        leadSource: 'Website (Contact Page Form)',
+        consent: true
+      });
+
+      if (res?.success) {
+        setStatus({ loading: false, success: true, error: null });
+        setForm({ name: '', mobile: '', email: '', subject: '', message: '' });
+        setErrors({});
+      } else {
+        setStatus({
+          loading: false,
+          success: false,
+          error: res?.message || (isMarathi ? 'संदेश पाठवताना त्रुटी आली. कृपया पुन्हा प्रयत्न करा.' : 'Unable to send message. Please try again.')
+        });
+      }
+    } catch (err) {
+      setStatus({
+        loading: false,
+        success: false,
+        error: err?.message || (isMarathi ? 'सर्व्हरशी संपर्क होऊ शकला नाही. कृपया हेल्पलाइनवर कॉल करा.' : 'Could not reach server. Please call our helpline.')
+      });
+    }
   };
 
   return (
@@ -96,7 +129,13 @@ export const ContactPage = () => {
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+              {status.error && (
+                <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 flex items-start gap-2.5 text-xs text-red-700">
+                  <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+                  <span>{status.error}</span>
+                </div>
+              )}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1">

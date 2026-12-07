@@ -48,18 +48,18 @@ export const FacilitiesSection = ({ facilities = [] }) => {
           return (
             <div
               key={facKey}
-              className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col group"
+              className="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-soft hover:shadow-elevated hover:-translate-y-1 transition-all duration-300 flex flex-col group"
             >
               {imageSrc && (
-                <div className="h-44 overflow-hidden relative bg-slate-100">
+                <div className="h-48 overflow-hidden relative bg-slate-100">
                   <img
                     src={imageSrc}
                     alt={displayTitle}
                     loading="lazy"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-                  <div className="absolute bottom-3 left-3 w-9 h-9 rounded-xl bg-gurukul-saffron-500 text-white flex items-center justify-center shadow">
+                  <div className="absolute inset-0 bg-gradient-to-t from-gurukul-navy-950/70 via-black/15 to-transparent"></div>
+                  <div className="absolute bottom-3 left-3 w-10 h-10 rounded-xl bg-gradient-to-br from-gurukul-saffron-500 to-gurukul-saffron-600 text-white flex items-center justify-center shadow-lg ring-2 ring-white/30">
                     <Icon className="w-5 h-5" />
                   </div>
                 </div>

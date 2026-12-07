@@ -184,7 +184,10 @@ export const GalleryPage = () => {
       {/* Full-Screen Modal Lightbox with Controls */}
       {selectedImage && (
         <div 
-          className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex items-center justify-center p-3 sm:p-6"
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedImage.title || 'Photo Lightbox'}
+          className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 animate-fadeIn"
           onClick={() => setSelectedImage(null)}
         >
           {/* Close Button */}

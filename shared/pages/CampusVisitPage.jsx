@@ -162,6 +162,8 @@ export const CampusVisitPage = () => {
   };
 
   const classOptions = [
+    'Nursery / LKG / UKG (प्री-प्रायमरी)',
+    'इ. 1 ली ते 4 थी (1st to 4th Standard)',
     'इ. 5 वी (5th Standard)',
     'इ. 6 वी (6th Standard)',
     'इ. 7 वी (7th Standard)',

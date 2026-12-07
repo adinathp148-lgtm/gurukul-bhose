@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { 
   Menu, 
@@ -61,18 +61,31 @@ export const Navbar = ({ showAdminLink = true }) => {
     setCrmOpen(false);
   };
 
+  const navRef = useRef(null);
+
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') closeMenu();
     };
-    if (mobileMenuOpen) {
-      window.addEventListener('keydown', handleKeyDown);
-    }
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [mobileMenuOpen]);
+    const handleClickOutside = (e) => {
+      if (navRef.current && !navRef.current.contains(e.target)) {
+        setAcademicsOpen(false);
+        setGalleryOpen(false);
+        setCrmOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-white shadow-sm transition-all">
+    <header ref={navRef} className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200/80 transition-all">
+      {/* Subtle top saffron-gold institutional accent bar */}
+      <div className="h-1 w-full bg-gradient-to-r from-gurukul-navy-950 via-gurukul-saffron-500 to-gurukul-gold-400" />
       {/* 0. Dynamic Website Announcement Bar */}
       {websiteSettings?.announcementBar?.enabled && websiteSettings?.announcementBar?.text && (
         <div className="bg-gradient-to-r from-gurukul-saffron-600 to-gurukul-saffron-500 text-white text-xs sm:text-sm py-2 px-4 font-semibold shadow-xs flex items-center justify-center text-center gap-2 flex-wrap">
@@ -113,7 +126,7 @@ export const Navbar = ({ showAdminLink = true }) => {
           </Link>
 
           {/* Desktop Nav Links */}
-          <nav className="hidden xl:flex items-center gap-0.5 xl:gap-1 2xl:gap-1.5 text-xs xl:text-[12.5px] 2xl:text-sm font-semibold text-slate-700">
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 2xl:gap-1.5 text-xs xl:text-[13px] 2xl:text-sm font-semibold text-slate-700" aria-label="Main Navigation">
             <Link 
               to="/" 
               className={`h-8 sm:h-8.5 inline-flex items-center justify-center px-2 xl:px-2.5 2xl:px-3 rounded-lg whitespace-nowrap transition-all ${
@@ -137,16 +150,21 @@ export const Navbar = ({ showAdminLink = true }) => {
             </Link>
 
             {/* Academics Dropdown */}
-            <div className="relative">
+            <div
+              className="relative"
+              onMouseEnter={() => {
+                setAcademicsOpen(true);
+                setGalleryOpen(false);
+                setCrmOpen(false);
+              }}
+              onMouseLeave={() => setAcademicsOpen(false)}
+            >
               <button
                 type="button"
+                aria-expanded={academicsOpen}
+                aria-haspopup="true"
                 onClick={() => {
-                  setAcademicsOpen(!academicsOpen);
-                  setGalleryOpen(false);
-                  setCrmOpen(false);
-                }}
-                onMouseEnter={() => {
-                  setAcademicsOpen(true);
+                  setAcademicsOpen(prev => !prev);
                   setGalleryOpen(false);
                   setCrmOpen(false);
                 }}
@@ -161,10 +179,8 @@ export const Navbar = ({ showAdminLink = true }) => {
               </button>
 
               {academicsOpen && (
-                <div 
-                  onMouseLeave={() => setAcademicsOpen(false)}
-                  className="absolute left-0 mt-1 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-100 py-2.5 z-50 animate-in fade-in slide-in-from-top-2 text-left"
-                >
+                <div className="absolute left-0 pt-1.5 z-50">
+                  <div className="w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-200/80 py-2.5 animate-fadeIn text-left">
                   <Link
                     to="/vidyamandir"
                     onClick={closeMenu}
@@ -276,6 +292,7 @@ export const Navbar = ({ showAdminLink = true }) => {
                       </span>
                     </div>
                   </Link>
+                  </div>
                 </div>
               )}
             </div>
@@ -303,16 +320,21 @@ export const Navbar = ({ showAdminLink = true }) => {
             </Link>
 
             {/* Gallery Dropdown */}
-            <div className="relative">
+            <div
+              className="relative"
+              onMouseEnter={() => {
+                setGalleryOpen(true);
+                setAcademicsOpen(false);
+                setCrmOpen(false);
+              }}
+              onMouseLeave={() => setGalleryOpen(false)}
+            >
               <button
                 type="button"
+                aria-expanded={galleryOpen}
+                aria-haspopup="true"
                 onClick={() => {
-                  setGalleryOpen(!galleryOpen);
-                  setAcademicsOpen(false);
-                  setCrmOpen(false);
-                }}
-                onMouseEnter={() => {
-                  setGalleryOpen(true);
+                  setGalleryOpen(prev => !prev);
                   setAcademicsOpen(false);
                   setCrmOpen(false);
                 }}
@@ -327,10 +349,8 @@ export const Navbar = ({ showAdminLink = true }) => {
               </button>
 
               {galleryOpen && (
-                <div 
-                  onMouseLeave={() => setGalleryOpen(false)}
-                  className="absolute left-0 mt-1 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-100 py-2.5 z-50 animate-in fade-in slide-in-from-top-2 text-left"
-                >
+                <div className="absolute left-0 pt-1.5 z-50">
+                  <div className="w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-200/80 py-2.5 animate-fadeIn text-left">
                   <Link
                     to="/gallery"
                     onClick={closeMenu}
@@ -361,6 +381,7 @@ export const Navbar = ({ showAdminLink = true }) => {
                       </span>
                     </div>
                   </Link>
+                  </div>
                 </div>
               )}
             </div>
@@ -389,14 +410,14 @@ export const Navbar = ({ showAdminLink = true }) => {
           </nav>
 
           {/* Action CTAs (Right-aligned, cleanly centered buttons) */}
-          <div className="hidden xl:flex items-center gap-2 xl:gap-2.5 shrink-0">
+          <div className="hidden lg:flex items-center gap-2 xl:gap-2.5 shrink-0">
             {/* Language Switcher */}
             <LanguageSwitcher />
 
             {/* Apply Action Button */}
             <Link 
               to="/admission-enquiry" 
-              className="h-8 sm:h-8.5 inline-flex items-center justify-center px-3.5 xl:px-4 text-xs font-bold text-white bg-gradient-to-r from-gurukul-saffron-600 to-gurukul-saffron-500 hover:from-gurukul-saffron-700 hover:to-gurukul-saffron-600 rounded-lg shadow-xs hover:shadow transition-all whitespace-nowrap shrink-0"
+              className="h-8.5 inline-flex items-center justify-center px-3.5 xl:px-4 text-xs font-bold text-white bg-gradient-to-r from-gurukul-saffron-600 to-gurukul-saffron-500 hover:from-gurukul-saffron-700 hover:to-gurukul-saffron-600 rounded-lg shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all whitespace-nowrap shrink-0"
             >
               <span>
                 {isMarathi ? 'प्रवेश अर्ज' : 'Apply Now'}
@@ -405,7 +426,7 @@ export const Navbar = ({ showAdminLink = true }) => {
           </div>
 
           {/* Mobile menu toggle button */}
-          <div className="flex xl:hidden items-center gap-1.5 sm:gap-2 shrink-0">
+          <div className="flex lg:hidden items-center gap-1.5 sm:gap-2 shrink-0">
             <LanguageSwitcher compact />
             <Link 
               to="/admission-enquiry" 
@@ -428,7 +449,7 @@ export const Navbar = ({ showAdminLink = true }) => {
       {/* Mobile Backdrop Overlay */}
       {mobileMenuOpen && (
         <div 
-          className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-40 xl:hidden animate-fadeIn"
+          className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-40 lg:hidden animate-fadeIn"
           onClick={closeMenu}
           aria-hidden="true"
         />
@@ -437,7 +458,7 @@ export const Navbar = ({ showAdminLink = true }) => {
       {/* Mobile Drawer Navigation */}
       {mobileMenuOpen && (
         <div 
-          className="relative z-50 xl:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-8 space-y-2 max-h-[85vh] overflow-y-auto shadow-2xl text-left"
+          className="relative z-50 lg:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-8 space-y-2 max-h-[85vh] overflow-y-auto shadow-2xl text-left"
           role="dialog"
           aria-modal="true"
           aria-label="Mobile Navigation Menu"

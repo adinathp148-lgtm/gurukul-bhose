@@ -23,8 +23,9 @@ export const CTASection = ({
   const displaySubtitle = subtitle || defaultSubtitle;
 
   return (
-    <section className="bg-gradient-to-r from-gurukul-saffron-600 via-orange-600 to-gurukul-saffron-700 text-white rounded-3xl p-8 sm:p-12 shadow-xl relative overflow-hidden">
-      <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-white/5 transform skew-x-12 pointer-events-none"></div>
+    <section className="bg-gradient-to-r from-gurukul-saffron-700 via-gurukul-saffron-600 to-orange-600 text-white rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden">
+      <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-white/10 transform skew-x-12 pointer-events-none" />
+      <div className="absolute -left-20 -bottom-20 w-64 h-64 rounded-full bg-gurukul-gold-400/20 blur-3xl pointer-events-none" />
 
       <div className="relative z-10 max-w-4xl mx-auto text-center space-y-6">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/20 text-yellow-300 text-xs font-bold uppercase tracking-wider backdrop-blur-sm">

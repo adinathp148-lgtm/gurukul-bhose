@@ -8,7 +8,7 @@ export const VideoCard = ({ video }) => {
   const thumbnailUrl = ytId ? `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg` : '';
 
   return (
-    <div className="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group">
+    <div className="bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-soft hover:shadow-elevated hover:-translate-y-1 transition-all duration-300 flex flex-col group">
       <div className="aspect-video w-full bg-slate-900 relative overflow-hidden">
         {embedUrl && isPlaying ? (
           <iframe
@@ -23,7 +23,7 @@ export const VideoCard = ({ video }) => {
             type="button"
             onClick={() => setIsPlaying(true)}
             aria-label={`Play video: ${video.title}`}
-            className="w-full h-full relative flex items-center justify-center group/play cursor-pointer bg-slate-900"
+            className="w-full h-full relative flex items-center justify-center group/play cursor-pointer bg-slate-900 overflow-hidden"
           >
             {thumbnailUrl && (
               <img
@@ -33,12 +33,12 @@ export const VideoCard = ({ video }) => {
                 decoding="async"
                 width="480"
                 height="360"
-                className="w-full h-full object-cover opacity-85 group-hover/play:opacity-100 group-hover/play:scale-105 transition-all duration-300"
+                className="absolute inset-0 w-full h-full object-cover opacity-90 group-hover/play:opacity-100 group-hover/play:scale-105 transition-all duration-500"
               />
             )}
-            <span className="absolute inset-0 bg-black/25 group-hover/play:bg-black/15 transition-colors" />
-            <span className="relative z-10 w-14 h-14 rounded-full bg-gurukul-saffron-600/95 group-hover/play:bg-gurukul-saffron-700 text-white flex items-center justify-center shadow-xl transition-transform group-hover/play:scale-110">
-              <Play className="w-6 h-6 fill-white ml-0.5" />
+            <span className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-black/20 to-black/10 group-hover/play:bg-black/20 transition-colors" />
+            <span className="relative z-10 w-16 h-16 rounded-full bg-gurukul-saffron-600/95 group-hover/play:bg-gurukul-saffron-500 text-white flex items-center justify-center shadow-2xl ring-4 ring-white/25 group-hover/play:ring-white/40 transition-all duration-300 group-hover/play:scale-110">
+              <Play className="w-7 h-7 fill-white ml-1" />
             </span>
           </button>
         ) : (

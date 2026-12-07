@@ -355,12 +355,10 @@ export const StaffPage = () => {
 
             {/* Quick Action Buttons */}
             <div className="flex flex-wrap items-center gap-3 pt-3">
-              <Link to="/admission-enquiry">
-                <Button variant="primary" size="md" className="shadow-lg shadow-orange-500/25">
-                  <span>{isMarathi ? 'प्रवेश अर्ज करा' : 'Apply for Admission'}</span>
-                  <ArrowRight className="w-4 h-4 ml-1.5" />
-                </Button>
-              </Link>
+              <Button to="/admission-enquiry" variant="primary" size="md" className="shadow-lg shadow-orange-500/25">
+                <span>{isMarathi ? 'प्रवेश अर्ज करा' : 'Apply for Admission'}</span>
+                <ArrowRight className="w-4 h-4 ml-1.5" />
+              </Button>
               <a 
                 href={crmUrls.login} 
                 target="_blank" 

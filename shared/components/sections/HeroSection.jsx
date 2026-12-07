@@ -1,12 +1,19 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Sparkles, Download, ArrowRight, ChevronLeft, ChevronRight, Phone } from 'lucide-react';
+import { Sparkles, Download, ArrowRight, ChevronLeft, ChevronRight, Phone, ShieldCheck, Award, Users, Compass, CheckCircle2 } from 'lucide-react';
 import { Button } from '../common/Button';
 import { useLanguage } from '../../contexts/LanguageContext';
+
+const LOCAL_FALLBACK_SLIDES = [
+  '/images/gallery/campus-slide-1.jpg',
+  '/images/gallery/campus-slide-2.jpg',
+  '/images/gallery/campus-slide-3.jpg'
+];
 
 export const HeroSection = ({ slides = [], institution = {} }) => {
   const { isMarathi } = useLanguage();
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
+  const [failedImages, setFailedImages] = useState({});
 
   const activeSlides = (slides || [])
     .filter(s => s.active !== false)
@@ -17,17 +24,24 @@ export const HeroSection = ({ slides = [], institution = {} }) => {
     if (effectiveSlides.length <= 1) return;
     const interval = setInterval(() => {
       setCurrentSlideIndex((prev) => (prev + 1) % effectiveSlides.length);
-    }, 6000);
+    }, 6500);
     return () => clearInterval(interval);
   }, [effectiveSlides.length]);
 
   const slide = effectiveSlides[currentSlideIndex] || effectiveSlides[0] || {};
 
+  // Resolve reliable hero image (prefer local fallback if external image fails or is blocked)
+  const rawImg = slide.imageUrl || slide.image || '';
+  const fallbackImg = LOCAL_FALLBACK_SLIDES[currentSlideIndex % LOCAL_FALLBACK_SLIDES.length];
+  const resolvedImage = (!rawImg || failedImages[rawImg] || rawImg.includes('photo-1523050854058'))
+    ? fallbackImg
+    : rawImg;
+
   const DEFAULT_EN_SLIDES = {
     'slide-1': {
-      badge: 'Admissions Open - Current Academic Year',
+      badge: 'Admissions Open - 2026–2027',
       title: 'Gurukul Vidyamandir & Junior College, Bhose',
-      subtitle: '5th to 12th Std. Sainik Pattern Residential School & College',
+      subtitle: '1st to 12th Std. Sainik Pattern Residential School & College',
       description: '4-acre scenic safe campus, military discipline, quality education and assured career success.',
       ctaPrimaryText: 'Apply for Admission',
       ctaSecondaryText: 'Download Brochure'
@@ -100,92 +114,171 @@ export const HeroSection = ({ slides = [], institution = {} }) => {
     return link;
   };
   const primaryLink = getPrimaryLink();
+  const primaryPhone = institution?.phones?.[0] || '9850449800';
 
   return (
-    <section className="relative bg-gradient-to-br from-gurukul-navy-950 via-slate-900 to-gurukul-navy-900 text-white min-h-[440px] sm:min-h-[480px] lg:min-h-[460px] xl:min-h-[520px] 2xl:min-h-[600px] flex flex-col justify-center overflow-hidden">
-      {/* Background slide image with overlay (uses <img> with fetchPriority="high" for fast LCP) */}
-      {(slide.imageUrl || slide.image) && (
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <img
-            src={slide.imageUrl || slide.image}
-            srcSet={
-              (slide.imageUrl || slide.image || '').includes('images.unsplash.com')
-                ? `${(slide.imageUrl || slide.image).replace(/w=\d+/, 'w=640').replace(/q=\d+/, 'q=70')} 640w, ${(slide.imageUrl || slide.image).replace(/w=\d+/, 'w=960').replace(/q=\d+/, 'q=75')} 960w, ${(slide.imageUrl || slide.image).replace(/w=\d+/, 'w=1400').replace(/q=\d+/, 'q=80')} 1400w`
-                : undefined
+    <section className="relative bg-gurukul-navy-950 text-white min-h-[480px] sm:min-h-[520px] lg:min-h-[540px] xl:min-h-[580px] flex flex-col justify-center overflow-hidden">
+      {/* Background slide image with cinematic overlay */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <img
+          key={resolvedImage}
+          src={resolvedImage}
+          alt=""
+          aria-hidden="true"
+          loading="eager"
+          decoding="async"
+          onError={() => {
+            if (rawImg && !failedImages[rawImg]) {
+              setFailedImages(prev => ({ ...prev, [rawImg]: true }));
             }
-            sizes="100vw"
-            alt=""
-            aria-hidden="true"
-            fetchPriority="high"
-            loading="eager"
-            decoding="async"
-            className="w-full h-full object-cover object-center transition-all duration-1000 transform scale-105"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-gurukul-navy-950/95 via-gurukul-navy-950/85 to-gurukul-navy-900/75"></div>
-        </div>
-      )}
+          }}
+          className="w-full h-full object-cover object-center animate-subtleZoom"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-gurukul-navy-950/95 via-gurukul-navy-950/82 to-gurukul-navy-900/65" />
+        <div className="absolute inset-0 bg-gradient-to-t from-gurukul-navy-950/90 via-transparent to-gurukul-navy-950/40" />
+      </div>
 
-      {/* Decorative dot matrix */}
-      <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#f97316_1px,transparent_1px)] [background-size:20px_20px] pointer-events-none"></div>
+      {/* Subtle decorative glow accents */}
+      <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-gurukul-saffron-500/15 blur-3xl pointer-events-none" />
+      <div className="absolute -bottom-24 left-1/3 w-80 h-80 rounded-full bg-gurukul-gold-500/10 blur-3xl pointer-events-none" />
+      <div className="absolute inset-0 opacity-[0.07] bg-[radial-gradient(#f97316_1px,transparent_1px)] [background-size:22px_22px] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 md:py-10 lg:py-7 xl:py-10 2xl:py-16 relative z-10 w-full flex-1 flex items-center">
-        <div className="max-w-3xl space-y-2.5 sm:space-y-3.5 lg:space-y-3 xl:space-y-4 2xl:space-y-5">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14 sm:py-12 lg:py-14 relative z-10 w-full flex-1 flex items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center w-full">
           
-          {currentText.badge && (
-            <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full bg-gurukul-saffron-500/20 border border-gurukul-saffron-500/40 text-gurukul-saffron-400 text-[10px] sm:text-xs font-bold uppercase tracking-wider backdrop-blur-sm">
-              <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-              <span>{currentText.badge}</span>
+          {/* Left Column: Primary Hero Narrative & CTAs */}
+          <div key={currentSlideIndex} className="lg:col-span-7 space-y-3.5 sm:space-y-4 animate-slideUpFade">
+            {currentText.badge && (
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gurukul-saffron-500/20 border border-gurukul-saffron-400/40 text-gurukul-saffron-300 text-[11px] sm:text-xs font-bold uppercase tracking-wider backdrop-blur-md shadow-sm">
+                <Sparkles className="w-3.5 h-3.5 text-gurukul-gold-400" />
+                <span>{currentText.badge}</span>
+              </div>
+            )}
+
+            <h1 className="text-2xl sm:text-4xl lg:text-[2.45rem] xl:text-[2.85rem] font-black tracking-tight leading-[1.18] text-white text-shadow">
+              {currentText.title}
+            </h1>
+
+            <p className="text-sm sm:text-lg xl:text-xl text-gurukul-gold-400 font-extrabold tracking-tight">
+              {currentText.subtitle}
+            </p>
+
+            <p className="text-xs sm:text-sm xl:text-base text-slate-200 leading-relaxed font-medium max-w-2xl">
+              {currentText.description}
+            </p>
+
+            {/* Quick highlights badges */}
+            <div className="flex flex-wrap gap-2 pt-1">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/10 hover:bg-white/15 rounded-full text-[11px] sm:text-xs font-semibold backdrop-blur-md border border-white/15 transition-colors">
+                <CheckCircle2 className="w-3.5 h-3.5 text-gurukul-saffron-400 shrink-0" />
+                {isMarathi ? 'नो डोनेशन, थेट प्रवेश' : 'No Donation, Direct Admission'}
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/10 hover:bg-white/15 rounded-full text-[11px] sm:text-xs font-semibold backdrop-blur-md border border-white/15 transition-colors">
+                <CheckCircle2 className="w-3.5 h-3.5 text-gurukul-saffron-400 shrink-0" />
+                {isMarathi ? 'रोज सकाळ-संध्याकाळ मैदानी सराव' : 'Daily Morning & Evening Ground Drills'}
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/10 hover:bg-white/15 rounded-full text-[11px] sm:text-xs font-semibold backdrop-blur-md border border-white/15 transition-colors">
+                <CheckCircle2 className="w-3.5 h-3.5 text-gurukul-saffron-400 shrink-0" />
+                {isMarathi ? 'NDA, Army, Police भरती पूर्वतयारी' : 'NDA, Army & Police Recruitment Prep'}
+              </span>
             </div>
-          )}
 
-          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[2rem] xl:text-[2.65rem] 2xl:text-5xl font-black tracking-tight leading-tight sm:leading-snug lg:leading-tight">
-            {currentText.title}
-          </h1>
+            {/* Action Buttons */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+              <Button 
+                to={primaryLink}
+                variant="primary" 
+                size="md" 
+                className="w-full sm:w-auto shadow-lg shadow-orange-600/30 hover:shadow-orange-500/40 hover:-translate-y-0.5 transition-all !py-3 !px-6 text-xs sm:text-sm font-bold"
+              >
+                <span>{currentText.ctaPrimaryText}</span>
+                <ArrowRight className="w-4 h-4 ml-1.5" />
+              </Button>
 
-          <p className="text-sm sm:text-base lg:text-sm xl:text-lg 2xl:text-xl text-yellow-400 font-bold">
-            {currentText.subtitle}
-          </p>
-
-          <p className="text-xs sm:text-sm lg:text-xs xl:text-sm 2xl:text-base text-slate-300 leading-relaxed font-medium max-w-2xl line-clamp-2 sm:line-clamp-none">
-            {currentText.description}
-          </p>
-
-          {/* Quick highlights badges */}
-          <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-0.5 sm:pt-1">
-            <span className="px-2 sm:px-2.5 py-0.5 sm:py-1 bg-white/10 rounded-full text-[10px] sm:text-xs font-semibold backdrop-blur-sm border border-white/15">
-              {isMarathi ? '✓ नो डोनेशन, थेट प्रवेश' : '✓ No Donation, Direct Admission'}
-            </span>
-            <span className="px-2 sm:px-2.5 py-0.5 sm:py-1 bg-white/10 rounded-full text-[10px] sm:text-xs font-semibold backdrop-blur-sm border border-white/15">
-              {isMarathi ? '✓ रोज सकाळ-संध्याकाळ मैदानी सराव' : '✓ Daily Morning & Evening Ground Drills'}
-            </span>
-            <span className="px-2 sm:px-2.5 py-0.5 sm:py-1 bg-white/10 rounded-full text-[10px] sm:text-xs font-semibold backdrop-blur-sm border border-white/15">
-              {isMarathi ? '✓ NDA, Army, Police भरती पूर्वतयारी' : '✓ NDA, Army & Police Recruitment Prep'}
-            </span>
+              <Button 
+                href={slide.ctaSecondary?.link || institution.brochureUrl || "https://bit.ly/3mUeaH6"} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                variant="outline" 
+                size="md" 
+                className="w-full sm:w-auto bg-white/10 text-white border-white/25 hover:bg-white/20 hover:text-white backdrop-blur-md !py-3 !px-5 text-xs sm:text-sm font-bold"
+              >
+                <Download className="w-4 h-4 mr-1.5 text-gurukul-saffron-400" />
+                <span>{currentText.ctaSecondaryText}</span>
+              </Button>
+            </div>
           </div>
 
-          {/* Action Buttons */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3.5 pt-1.5 sm:pt-2.5">
-            <Button 
-              to={primaryLink}
-              variant="primary" 
-              size="md" 
-              className="w-full sm:w-auto shadow-lg shadow-orange-500/25 sm:!py-2 sm:!px-4 lg:!py-2 lg:!px-4.5 xl:!py-2.5 xl:!px-5 text-xs sm:text-sm font-bold"
-            >
-              <span>{currentText.ctaPrimaryText}</span>
-              <ArrowRight className="w-4 h-4 ml-1.5" />
-            </Button>
+          {/* Right Column: Glassmorphic Institutional Trust Card (Desktop) */}
+          <div className="hidden lg:block lg:col-span-5">
+            <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-6 shadow-2xl space-y-5 relative overflow-hidden">
+              <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-gurukul-saffron-500 via-gurukul-gold-400 to-gurukul-saffron-500" />
 
-            <Button 
-              href={slide.ctaSecondary?.link || institution.brochureUrl || "https://bit.ly/3mUeaH6"} 
-              target="_blank" 
-              rel="noopener noreferrer"
-              variant="outline" 
-              size="md" 
-              className="w-full sm:w-auto bg-white/10 text-white border-white/20 hover:bg-white/20 hover:text-white sm:!py-2 sm:!px-4 lg:!py-2 lg:!px-4.5 xl:!py-2.5 xl:!px-5 text-xs sm:text-sm font-bold"
-            >
-              <Download className="w-4 h-4 mr-1.5 text-gurukul-saffron-400" />
-              <span>{currentText.ctaSecondaryText}</span>
-            </Button>
+              <div className="flex items-center justify-between gap-3">
+                <div>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-gurukul-gold-400">
+                    {isMarathi ? 'गुरुकुल भोसे वैशिष्ट्ये' : 'Gurukul Bhose At a Glance'}
+                  </span>
+                  <h2 className="text-lg font-black text-white mt-0.5">
+                    {isMarathi ? 'सैनिक पॅटर्न निवासी परंपरा' : 'Sainik Pattern Residential Legacy'}
+                  </h2>
+                </div>
+                <div className="w-11 h-11 rounded-2xl bg-gurukul-saffron-500/20 border border-gurukul-saffron-400/40 flex items-center justify-center shrink-0">
+                  <ShieldCheck className="w-6 h-6 text-gurukul-saffron-400" />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div className="p-3.5 rounded-2xl bg-slate-950/45 border border-white/10">
+                  <p className="text-2xl font-black text-gurukul-gold-400 leading-none">
+                    {institution?.counters?.yearsOfExcellence || 15}+
+                  </p>
+                  <p className="text-[11px] font-semibold text-slate-200 mt-1.5">
+                    {isMarathi ? 'वर्षे शैक्षणिक परंपरा' : 'Years of Excellence'}
+                  </p>
+                </div>
+                <div className="p-3.5 rounded-2xl bg-slate-950/45 border border-white/10">
+                  <p className="text-2xl font-black text-gurukul-saffron-400 leading-none">
+                    {institution?.counters?.happyStudents || 5000}+
+                  </p>
+                  <p className="text-[11px] font-semibold text-slate-200 mt-1.5">
+                    {isMarathi ? 'यशस्वी विद्यार्थी व माजी सैनिक' : 'Successful Alumni'}
+                  </p>
+                </div>
+                <div className="p-3.5 rounded-2xl bg-slate-950/45 border border-white/10">
+                  <p className="text-2xl font-black text-emerald-400 leading-none">
+                    {institution?.counters?.campusAcres || 4} {isMarathi ? 'एकर' : 'Acres'}
+                  </p>
+                  <p className="text-[11px] font-semibold text-slate-200 mt-1.5">
+                    {isMarathi ? 'सुरक्षित CCTV कॅम्पस' : 'Safe CCTV Campus'}
+                  </p>
+                </div>
+                <div className="p-3.5 rounded-2xl bg-slate-950/45 border border-white/10">
+                  <p className="text-2xl font-black text-sky-400 leading-none">1 : 30</p>
+                  <p className="text-[11px] font-semibold text-slate-200 mt-1.5">
+                    {isMarathi ? 'वर्गात वैयक्तिक लक्ष' : 'Personal Attention'}
+                  </p>
+                </div>
+              </div>
+
+              <div className="pt-2 border-t border-white/15 flex items-center justify-between gap-3">
+                <Link
+                  to="/campus-visit"
+                  className="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-gurukul-gold-400 transition-colors"
+                >
+                  <Compass className="w-4 h-4 text-gurukul-saffron-400" />
+                  <span>{isMarathi ? 'प्रत्यक्ष कॅम्पस भेट बुक करा' : 'Book a Campus Visit'}</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+                <a
+                  href={`tel:${primaryPhone}`}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition-colors"
+                >
+                  <Phone className="w-3.5 h-3.5 text-gurukul-gold-400" />
+                  <span>{primaryPhone}</span>
+                </a>
+              </div>
+            </div>
           </div>
 
         </div>
@@ -193,7 +286,7 @@ export const HeroSection = ({ slides = [], institution = {} }) => {
 
       {/* Mobile Slide Dots (24x24px accessible touch targets) */}
       {effectiveSlides.length > 1 && (
-        <div className="sm:hidden flex items-center justify-center gap-1 pb-3 relative z-20">
+        <div className="sm:hidden flex items-center justify-center gap-1 pb-4 relative z-20">
           {effectiveSlides.map((_, idx) => (
             <button
               key={idx}
@@ -204,8 +297,8 @@ export const HeroSection = ({ slides = [], institution = {} }) => {
               aria-label={`Slide ${idx + 1}`}
             >
               <span
-                className={`block h-2 rounded-full transition-all ${
-                  idx === currentSlideIndex ? 'w-6 bg-gurukul-saffron-500' : 'w-2 bg-white/50'
+                className={`block h-2 rounded-full transition-all duration-300 ${
+                  idx === currentSlideIndex ? 'w-7 bg-gurukul-saffron-500' : 'w-2 bg-white/50'
                 }`}
               />
             </button>
@@ -213,19 +306,19 @@ export const HeroSection = ({ slides = [], institution = {} }) => {
         </div>
       )}
 
-      {/* Slide Navigation Controls positioned cleanly on the left so they never clash with floating Phone/WhatsApp buttons */}
+      {/* Slide Navigation Controls */}
       {effectiveSlides.length > 1 && (
-        <div className="absolute bottom-4 sm:bottom-5 left-4 sm:left-6 lg:left-8 z-20 hidden sm:flex items-center gap-2">
+        <div className="absolute bottom-4 sm:bottom-5 left-4 sm:left-6 lg:left-8 z-20 hidden sm:flex items-center gap-2 bg-slate-950/40 backdrop-blur-md px-2.5 py-1.5 rounded-full border border-white/15">
           <button
             type="button"
             onClick={() => setCurrentSlideIndex((prev) => (prev - 1 + effectiveSlides.length) % effectiveSlides.length)}
-            className="p-1.5 sm:p-2 rounded-full bg-white/10 hover:bg-white/25 text-white backdrop-blur-sm transition-colors"
+            className="p-1.5 rounded-full bg-white/10 hover:bg-gurukul-saffron-500 text-white transition-colors"
             title="Previous slide"
             aria-label="Previous slide"
           >
-            <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
+            <ChevronLeft className="w-4 h-4" />
           </button>
-          <div className="flex items-center gap-0.5 px-1 sm:px-2">
+          <div className="flex items-center gap-0.5 px-1">
             {effectiveSlides.map((_, idx) => (
               <button
                 key={idx}
@@ -236,8 +329,8 @@ export const HeroSection = ({ slides = [], institution = {} }) => {
                 aria-label={`Slide ${idx + 1}`}
               >
                 <span
-                  className={`block h-1.5 sm:h-2 rounded-full transition-all ${
-                    idx === currentSlideIndex ? 'w-5 sm:w-6 bg-gurukul-saffron-500' : 'w-1.5 sm:w-2 bg-white/50'
+                  className={`block h-1.5 sm:h-2 rounded-full transition-all duration-300 ${
+                    idx === currentSlideIndex ? 'w-6 bg-gurukul-saffron-500' : 'w-2 bg-white/50 hover:bg-white/80'
                   }`}
                 />
               </button>
@@ -246,11 +339,11 @@ export const HeroSection = ({ slides = [], institution = {} }) => {
           <button
             type="button"
             onClick={() => setCurrentSlideIndex((prev) => (prev + 1) % effectiveSlides.length)}
-            className="p-1.5 sm:p-2 rounded-full bg-white/10 hover:bg-white/25 text-white backdrop-blur-sm transition-colors"
+            className="p-1.5 rounded-full bg-white/10 hover:bg-gurukul-saffron-500 text-white transition-colors"
             title="Next slide"
             aria-label="Next slide"
           >
-            <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
+            <ChevronRight className="w-4 h-4" />
           </button>
         </div>
       )}

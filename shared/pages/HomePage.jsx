@@ -53,6 +53,7 @@ export const HomePage = () => {
   const [gallery, setGallery] = useState(() => ((cmsGallery?.length ? cmsGallery : galleryList) || []).slice(0, 6));
   const [videos, setVideos] = useState(() => ((cmsVideos?.length ? cmsVideos : videosList) || []).slice(0, 3));
   const [selectedNotice, setSelectedNotice] = useState(null);
+  const [selectedPhoto, setSelectedPhoto] = useState(null);
 
   // Quick admission form state
   const [quickForm, setQuickForm] = useState({
@@ -225,8 +226,9 @@ export const HomePage = () => {
       {/* 4. Welcome to Gurukul Bhose Banner & Key Highlights */}
       {homepageData?.enabledSections?.welcome !== false && (
         <section className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
-          <div className="bg-gradient-to-br from-orange-50 via-amber-50/50 to-orange-50/30 border border-orange-200/90 border-l-4 border-l-gurukul-saffron-500 rounded-2xl p-4.5 sm:p-7 lg:p-8 shadow-xs">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6">
+          <div className="relative overflow-hidden bg-gradient-to-br from-orange-50 via-white to-amber-50/70 border border-orange-200/90 border-l-4 border-l-gurukul-saffron-500 rounded-3xl p-5 sm:p-8 lg:p-9 shadow-card">
+            <div className="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-gurukul-saffron-500/10 blur-2xl pointer-events-none" />
+            <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6">
               <div className="space-y-2 max-w-3xl min-w-0 flex-1">
                 <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-gurukul-saffron-600 block">
                   {isMarathi ? 'स्वागतम् • गुरुकुल शिक्षण संकुल, भोसे (ता. मिरज, जि. सांगली)' : 'Welcome • Gurukul Educational Campus, Bhose (Miraj, Sangli)'}
@@ -275,13 +277,14 @@ export const HomePage = () => {
             <div className="lg:col-span-7 space-y-6">
               <div className="relative rounded-2xl overflow-hidden shadow-2xl">
                 <img
-                  src={homepageData?.aboutSection?.imageUrl || "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=800&q=75"}
+                  src={homepageData?.aboutSection?.imageUrl || "/images/gallery/campus-features.jpeg"}
                   alt={isMarathi ? "गुरुकुल भोसे कॅम्पस" : "Gurukul Bhose Campus"}
                   loading="lazy"
                   decoding="async"
                   width="800"
                   height="400"
-                  className="w-full h-[360px] sm:h-[400px] object-cover"
+                  onError={(e) => { e.currentTarget.src = '/images/gallery/campus-slide-1.jpg'; }}
+                  className="w-full h-[360px] sm:h-[400px] object-cover hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-gurukul-navy-950/80 via-transparent to-transparent"></div>
                 <div className="absolute bottom-4 left-4 right-4 text-white flex items-center justify-between">
@@ -332,20 +335,22 @@ export const HomePage = () => {
 
             {/* Right Column: Quick Admission Form */}
             <div className="lg:col-span-5">
-              <div className="bg-slate-50 text-slate-900 rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-200">
-                <div className="mb-5">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-gurukul-saffron-600 block">
-                    {isMarathi ? 'त्वरित प्रवेश चौकशी' : 'Quick Admission Enquiry'}
+              <div className="bg-white text-slate-900 rounded-3xl shadow-elevated border border-slate-200/90 overflow-hidden">
+                <div className="bg-gradient-to-r from-gurukul-navy-950 via-gurukul-navy-900 to-slate-900 px-6 sm:px-8 py-5 text-white border-b-2 border-gurukul-saffron-500">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-gurukul-gold-400">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    {isMarathi ? 'त्वरित प्रवेश चौकशी • 2026-27' : 'Quick Admission Enquiry • 2026-27'}
                   </span>
-                  <h3 className="text-xl font-bold text-gurukul-navy-900 mt-1">
+                  <h3 className="text-xl font-black text-white mt-1">
                     {isMarathi ? 'मोफत प्रवेश माहिती व समुपदेशन' : 'Free Admission Info & Counseling'}
                   </h3>
-                  <p className="text-xs text-slate-500 mt-1">
+                  <p className="text-xs text-slate-300 mt-1">
                     {isMarathi 
                       ? 'आपला तपशील भरा, आमचे प्रतिनिधी त्वरित फोनवर मार्गदर्शन करतील.' 
                       : 'Fill your details and our admission counselor will guide you promptly.'}
                   </p>
                 </div>
+                <div className="p-6 sm:p-8 bg-slate-50/70">
 
                 {formStatus.success ? (
                   <div className="p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-center space-y-2">
@@ -427,6 +432,8 @@ export const HomePage = () => {
                           onChange={(e) => setQuickForm({ ...quickForm, admissionClass: e.target.value })}
                           className="w-full text-sm sm:text-xs px-3.5 py-3 sm:py-2.5 bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-gurukul-saffron-500 focus:outline-none"
                         >
+                          <option value="Nursery / LKG / UKG">{isMarathi ? 'प्री-प्रायमरी (Nursery/LKG/UKG)' : 'Pre-Primary (Nursery/LKG/UKG)'}</option>
+                          <option value="इ. 1 ली ते 4 थी">{isMarathi ? 'इ. 1 ली ते 4 थी (1st–4th Std)' : 'Class 1st to 4th'}</option>
                           <option value="इ. 5 वी">{isMarathi ? 'इ. 5 वी (5th Std)' : 'Class 5th'}</option>
                           <option value="इ. 6 वी">{isMarathi ? 'इ. 6 वी (6th Std)' : 'Class 6th'}</option>
                           <option value="इ. 7 वी">{isMarathi ? 'इ. 7 वी (7th Std)' : 'Class 7th'}</option>
@@ -458,12 +465,13 @@ export const HomePage = () => {
                       type="submit"
                       variant="primary"
                       isLoading={formStatus.loading}
-                      className="w-full text-xs py-3 font-bold uppercase tracking-wider mt-2"
+                      className="w-full text-xs py-3 font-bold uppercase tracking-wider mt-2 shadow-md shadow-orange-500/20"
                     >
                       {isMarathi ? 'प्रवेश माहिती पाठवा / Submit' : 'Submit Admission Enquiry'}
                     </Button>
                   </form>
                 )}
+                </div>
               </div>
             </div>
 
@@ -495,13 +503,15 @@ export const HomePage = () => {
       </section>
 
       {/* 7. Our Specialized Academies Highlight */}
-      <section className="bg-gradient-to-br from-slate-900 to-gurukul-navy-950 text-white py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-gurukul-navy-950 to-slate-950 text-white py-16 sm:py-20">
+        <div className="absolute -top-24 right-1/4 w-96 h-96 rounded-full bg-gurukul-saffron-500/10 blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-24 left-1/4 w-80 h-80 rounded-full bg-blue-500/10 blur-3xl pointer-events-none" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <span className="text-xs font-bold uppercase tracking-wider text-gurukul-saffron-400 block">
+            <span className="inline-flex items-center px-3 py-1 rounded-full bg-gurukul-saffron-500/15 border border-gurukul-saffron-400/30 text-xs font-bold uppercase tracking-wider text-gurukul-saffron-300">
               {isMarathi ? 'विशेष निवासी अकॅडमी (Our Academies)' : 'Specialized Residential Academies'}
             </span>
-            <h2 className="text-2xl sm:text-3xl font-black mt-2">
+            <h2 className="text-2xl sm:text-3xl font-black mt-3">
               {isMarathi 
                 ? 'शालेय शिक्षणासोबत हमखास करिअर घडवणाऱ्या विशेष संस्था' 
                 : 'Specialized Academies Building Assured Careers Alongside Schooling'}
@@ -514,57 +524,73 @@ export const HomePage = () => {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="bg-white/5 border border-white/10 p-6 rounded-2xl hover:bg-white/10 transition-colors">
-              <Award className="w-8 h-8 text-gurukul-saffron-400 mb-3" />
-              <h3 className="font-bold text-base">{isMarathi ? 'टॅलेंट सर्च अकॅडमी' : 'Talent Search Academy'}</h3>
-              <p className="text-xs text-slate-300 mt-2 leading-relaxed">
-                {isMarathi 
-                  ? 'स्कॉलरशिप, नवोदय विद्यालय, सैनिक स्कूल (AISSEE), NMMS व NTS परीक्षांची परिपूर्ण निवासी तयारी.' 
-                  : 'Comprehensive residential preparation for Scholarship, Navodaya, Sainik School (AISSEE), NMMS & NTS exams.'}
-              </p>
-              <Link to="/talent-search-academy" className="inline-flex items-center gap-1 text-xs font-bold text-gurukul-saffron-400 hover:underline mt-4">
+            <div className="bg-white/[0.06] border border-white/10 border-t-2 border-t-gurukul-saffron-500 p-6 rounded-2xl hover:bg-white/[0.11] hover:-translate-y-1.5 transition-all duration-300 shadow-lg flex flex-col justify-between">
+              <div>
+                <div className="w-12 h-12 rounded-2xl bg-gurukul-saffron-500/15 border border-gurukul-saffron-400/30 flex items-center justify-center mb-4">
+                  <Award className="w-6 h-6 text-gurukul-saffron-400" />
+                </div>
+                <h3 className="font-bold text-base">{isMarathi ? 'टॅलेंट सर्च अकॅडमी' : 'Talent Search Academy'}</h3>
+                <p className="text-xs text-slate-300 mt-2 leading-relaxed">
+                  {isMarathi 
+                    ? 'स्कॉलरशिप, नवोदय विद्यालय, सैनिक स्कूल (AISSEE), NMMS व NTS परीक्षांची परिपूर्ण निवासी तयारी.' 
+                    : 'Comprehensive residential preparation for Scholarship, Navodaya, Sainik School (AISSEE), NMMS & NTS exams.'}
+                </p>
+              </div>
+              <Link to="/talent-search-academy" className="inline-flex items-center gap-1 text-xs font-bold text-gurukul-saffron-400 hover:underline mt-5">
                 <span>{isMarathi ? 'माहिती पहा' : 'Learn More'}</span>
                 <ChevronRight className="w-3.5 h-3.5" />
               </Link>
             </div>
 
-            <div className="bg-white/5 border border-white/10 p-6 rounded-2xl hover:bg-white/10 transition-colors">
-              <Sparkles className="w-8 h-8 text-yellow-400 mb-3" />
-              <h3 className="font-bold text-base">{isMarathi ? 'सायन्स अकॅडमी' : 'Science Academy'}</h3>
-              <p className="text-xs text-slate-300 mt-2 leading-relaxed">
-                {isMarathi 
-                  ? 'PCMB, NEET, JEE Mains, MHT-CET आणि NDA प्रवेश परीक्षांचे निवासी मार्गदर्शन व प्रॅक्टिकल लॅब.' 
-                  : 'Residential mentorship and practical laboratories for PCMB, NEET, JEE Mains, MHT-CET and NDA exams.'}
-              </p>
-              <Link to="/science-academy" className="inline-flex items-center gap-1 text-xs font-bold text-yellow-400 hover:underline mt-4">
+            <div className="bg-white/[0.06] border border-white/10 border-t-2 border-t-yellow-400 p-6 rounded-2xl hover:bg-white/[0.11] hover:-translate-y-1.5 transition-all duration-300 shadow-lg flex flex-col justify-between">
+              <div>
+                <div className="w-12 h-12 rounded-2xl bg-yellow-400/15 border border-yellow-400/30 flex items-center justify-center mb-4">
+                  <Sparkles className="w-6 h-6 text-yellow-400" />
+                </div>
+                <h3 className="font-bold text-base">{isMarathi ? 'सायन्स अकॅडमी' : 'Science Academy'}</h3>
+                <p className="text-xs text-slate-300 mt-2 leading-relaxed">
+                  {isMarathi 
+                    ? 'PCMB, NEET, JEE Mains, MHT-CET आणि NDA प्रवेश परीक्षांचे निवासी मार्गदर्शन व प्रॅक्टिकल लॅब.' 
+                    : 'Residential mentorship and practical laboratories for PCMB, NEET, JEE Mains, MHT-CET and NDA exams.'}
+                </p>
+              </div>
+              <Link to="/science-academy" className="inline-flex items-center gap-1 text-xs font-bold text-yellow-400 hover:underline mt-5">
                 <span>{isMarathi ? 'माहिती पहा' : 'Learn More'}</span>
                 <ChevronRight className="w-3.5 h-3.5" />
               </Link>
             </div>
 
-            <div className="bg-white/5 border border-white/10 p-6 rounded-2xl hover:bg-white/10 transition-colors">
-              <BookOpen className="w-8 h-8 text-blue-400 mb-3" />
-              <h3 className="font-bold text-base">{isMarathi ? 'कम्प्युटर इन्स्टिट्यूट' : 'Computer Institute'}</h3>
-              <p className="text-xs text-slate-300 mt-2 leading-relaxed">
-                {isMarathi 
-                  ? 'शासकीय मान्यताप्राप्त MS-CIT, Tally ERP, इंग्रजी व मराठी टायपिंगचे प्रत्यक्ष संगणकावर प्रशिक्षण.' 
-                  : 'Government-recognized MS-CIT, Tally Prime ERP, English & Marathi typing with practical training.'}
-              </p>
-              <Link to="/computer-institute" className="inline-flex items-center gap-1 text-xs font-bold text-blue-400 hover:underline mt-4">
+            <div className="bg-white/[0.06] border border-white/10 border-t-2 border-t-blue-400 p-6 rounded-2xl hover:bg-white/[0.11] hover:-translate-y-1.5 transition-all duration-300 shadow-lg flex flex-col justify-between">
+              <div>
+                <div className="w-12 h-12 rounded-2xl bg-blue-400/15 border border-blue-400/30 flex items-center justify-center mb-4">
+                  <BookOpen className="w-6 h-6 text-blue-400" />
+                </div>
+                <h3 className="font-bold text-base">{isMarathi ? 'कम्प्युटर इन्स्टिट्यूट' : 'Computer Institute'}</h3>
+                <p className="text-xs text-slate-300 mt-2 leading-relaxed">
+                  {isMarathi 
+                    ? 'शासकीय मान्यताप्राप्त MS-CIT, Tally ERP, इंग्रजी व मराठी टायपिंगचे प्रत्यक्ष संगणकावर प्रशिक्षण.' 
+                    : 'Government-recognized MS-CIT, Tally Prime ERP, English & Marathi typing with practical training.'}
+                </p>
+              </div>
+              <Link to="/computer-institute" className="inline-flex items-center gap-1 text-xs font-bold text-blue-400 hover:underline mt-5">
                 <span>{isMarathi ? 'माहिती पहा' : 'Learn More'}</span>
                 <ChevronRight className="w-3.5 h-3.5" />
               </Link>
             </div>
 
-            <div className="bg-white/5 border border-white/10 p-6 rounded-2xl hover:bg-white/10 transition-colors">
-              <Activity className="w-8 h-8 text-emerald-400 mb-3" />
-              <h3 className="font-bold text-base">{isMarathi ? 'स्पोर्ट्स & डिफेन्स' : 'Sports & Defence Academy'}</h3>
-              <p className="text-xs text-slate-300 mt-2 leading-relaxed">
-                {isMarathi 
-                  ? '४०० मी. रनिंग ट्रॅक, लांबउडी, गोळाफेक, रोप क्लायम्बिंग, रायफल शूटिंग आणि कराटेचे दररोज प्रशिक्षण.' 
-                  : 'Daily training on 400m track, long jump, shot put, obstacle rope climbing, rifle shooting and karate.'}
-              </p>
-              <Link to="/sports-academy" className="inline-flex items-center gap-1 text-xs font-bold text-emerald-400 hover:underline mt-4">
+            <div className="bg-white/[0.06] border border-white/10 border-t-2 border-t-emerald-400 p-6 rounded-2xl hover:bg-white/[0.11] hover:-translate-y-1.5 transition-all duration-300 shadow-lg flex flex-col justify-between">
+              <div>
+                <div className="w-12 h-12 rounded-2xl bg-emerald-400/15 border border-emerald-400/30 flex items-center justify-center mb-4">
+                  <Activity className="w-6 h-6 text-emerald-400" />
+                </div>
+                <h3 className="font-bold text-base">{isMarathi ? 'स्पोर्ट्स & डिफेन्स' : 'Sports & Defence Academy'}</h3>
+                <p className="text-xs text-slate-300 mt-2 leading-relaxed">
+                  {isMarathi 
+                    ? '४०० मी. रनिंग ट्रॅक, लांबउडी, गोळाफेक, रोप क्लायम्बिंग, रायफल शूटिंग आणि कराटेचे दररोज प्रशिक्षण.' 
+                    : 'Daily training on 400m track, long jump, shot put, obstacle rope climbing, rifle shooting and karate.'}
+                </p>
+              </div>
+              <Link to="/sports-academy" className="inline-flex items-center gap-1 text-xs font-bold text-emerald-400 hover:underline mt-5">
                 <span>{isMarathi ? 'माहिती पहा' : 'Learn More'}</span>
                 <ChevronRight className="w-3.5 h-3.5" />
               </Link>
@@ -585,35 +611,43 @@ export const HomePage = () => {
 
       {/* Verified Statistics Counters */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-          <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
-            <GraduationCap className="w-8 h-8 text-gurukul-saffron-500 mx-auto mb-2" />
-            <h4 className="text-3xl font-black text-gurukul-navy-900">{institution.counters?.professionals || 30}+</h4>
-            <p className="text-xs font-semibold text-slate-500 mt-1">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-5 sm:gap-6 text-center">
+          <div className="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-soft hover:shadow-card hover:-translate-y-1 transition-all duration-300 group">
+            <div className="w-14 h-14 rounded-2xl bg-orange-50 text-gurukul-saffron-600 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
+              <GraduationCap className="w-7 h-7" />
+            </div>
+            <h4 className="text-3xl sm:text-4xl font-black text-gurukul-navy-900 tabular-nums">{institution.counters?.professionals || 30}+</h4>
+            <p className="text-xs font-semibold text-slate-600 mt-1.5">
               {isMarathi ? 'तज्ज्ञ प्राध्यापक व प्रशिक्षक' : 'Expert Teachers & Coaches'}
             </p>
           </div>
 
-          <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
-            <Users className="w-8 h-8 text-gurukul-navy-700 mx-auto mb-2" />
-            <h4 className="text-3xl font-black text-gurukul-navy-900">{institution.counters?.happyParents || 4000}+</h4>
-            <p className="text-xs font-semibold text-slate-500 mt-1">
+          <div className="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-soft hover:shadow-card hover:-translate-y-1 transition-all duration-300 group">
+            <div className="w-14 h-14 rounded-2xl bg-blue-50 text-gurukul-navy-800 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
+              <Users className="w-7 h-7" />
+            </div>
+            <h4 className="text-3xl sm:text-4xl font-black text-gurukul-navy-900 tabular-nums">{institution.counters?.happyParents || 4000}+</h4>
+            <p className="text-xs font-semibold text-slate-600 mt-1.5">
               {isMarathi ? 'समाधानी पालक (Happy Parents)' : 'Happy Parents'}
             </p>
           </div>
 
-          <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
-            <Activity className="w-8 h-8 text-emerald-600 mx-auto mb-2" />
-            <h4 className="text-3xl font-black text-gurukul-navy-900">{institution.counters?.activities || 30}+</h4>
-            <p className="text-xs font-semibold text-slate-500 mt-1">
+          <div className="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-soft hover:shadow-card hover:-translate-y-1 transition-all duration-300 group">
+            <div className="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
+              <Activity className="w-7 h-7" />
+            </div>
+            <h4 className="text-3xl sm:text-4xl font-black text-gurukul-navy-900 tabular-nums">{institution.counters?.activities || 30}+</h4>
+            <p className="text-xs font-semibold text-slate-600 mt-1.5">
               {isMarathi ? 'क्रीडा व सर्वांगीण उपक्रम' : 'Sports & Co-Curricular Activities'}
             </p>
           </div>
 
-          <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
-            <Award className="w-8 h-8 text-amber-500 mx-auto mb-2" />
-            <h4 className="text-3xl font-black text-gurukul-navy-900">{institution.counters?.happyStudents || 5000}+</h4>
-            <p className="text-xs font-semibold text-slate-500 mt-1">
+          <div className="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-soft hover:shadow-card hover:-translate-y-1 transition-all duration-300 group">
+            <div className="w-14 h-14 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
+              <Award className="w-7 h-7" />
+            </div>
+            <h4 className="text-3xl sm:text-4xl font-black text-gurukul-navy-900 tabular-nums">{institution.counters?.happyStudents || 5000}+</h4>
+            <p className="text-xs font-semibold text-slate-600 mt-1.5">
               {isMarathi ? 'यशस्वी विद्यार्थी व माजी सैनिक' : 'Successful Students & Alumni'}
             </p>
           </div>
@@ -702,14 +736,19 @@ export const HomePage = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
             {gallery.map((item) => (
-              <div key={item.id} className="group relative rounded-2xl overflow-hidden shadow-sm aspect-video bg-slate-200">
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setSelectedPhoto(item)}
+                className="group relative rounded-2xl overflow-hidden shadow-soft hover:shadow-elevated hover:-translate-y-1 transition-all duration-300 aspect-video bg-slate-200 text-left cursor-pointer"
+              >
                 <img
                   src={item.imageUrl}
                   alt={item.title}
                   loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-90 group-hover:opacity-100 transition-opacity"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-gurukul-navy-950/85 via-black/20 to-transparent opacity-90 group-hover:opacity-100 transition-opacity" />
                 <div className="absolute bottom-3 left-4 right-4">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-gurukul-saffron-400 block">
                     {item.category}
@@ -718,9 +757,33 @@ export const HomePage = () => {
                     {item.title}
                   </p>
                 </div>
-              </div>
+              </button>
             ))}
           </div>
+
+          {/* Homepage Photo Lightbox Modal */}
+          <Modal
+            isOpen={!!selectedPhoto}
+            onClose={() => setSelectedPhoto(null)}
+            title={selectedPhoto?.title || (isMarathi ? 'कॅम्पस छायाचित्र' : 'Campus Photo')}
+            subtitle={selectedPhoto?.category}
+            maxWidth="max-w-3xl"
+          >
+            {selectedPhoto && (
+              <div className="space-y-3">
+                <div className="rounded-xl overflow-hidden bg-slate-950 flex items-center justify-center">
+                  <img
+                    src={selectedPhoto.imageUrl}
+                    alt={selectedPhoto.title}
+                    className="max-h-[65vh] w-auto object-contain"
+                  />
+                </div>
+                {selectedPhoto.caption && (
+                  <p className="text-xs sm:text-sm text-slate-600">{selectedPhoto.caption}</p>
+                )}
+              </div>
+            )}
+          </Modal>
         </section>
       )}
 

@@ -46,7 +46,7 @@ export const ProgramCard = ({ program }) => {
   const displayCategory = isMarathi ? program.category : (enInfo?.category || program.category);
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group">
+    <div className="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-soft hover:shadow-elevated hover:-translate-y-1 transition-all duration-300 flex flex-col group">
       <div className="h-48 overflow-hidden relative bg-slate-100">
         <img
           src={program.image || program.imageUrl}
