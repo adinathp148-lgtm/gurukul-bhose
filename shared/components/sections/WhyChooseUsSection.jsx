@@ -14,7 +14,7 @@ export const WhyChooseUsSection = ({ features = [], brochureUrl = 'https://bit.l
 
       <div className="relative z-10 text-center max-w-3xl mx-auto mb-10">
         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gurukul-saffron-500/15 border border-gurukul-saffron-400/30 text-xs font-bold uppercase tracking-wider text-gurukul-saffron-300">
-          {isMarathi ? 'आमची वैशिष्ट्ये (Why Choose Gurukul Bhose)' : 'Key Highlights (Why Choose Gurukul Bhose)'}
+          {isMarathi ? 'आमची वैशिष्ट्ये' : 'Why Choose Gurukul Bhose'}
         </span>
         <h2 className="text-2xl sm:text-3xl font-black mt-3">
           {isMarathi ? 'सैनिक पॅटर्न निवासी शिक्षणाची प्रमुख वैशिष्ट्ये' : 'Key Pillars of Sainik Pattern Residential Education'}
@@ -55,7 +55,7 @@ export const WhyChooseUsSection = ({ features = [], brochureUrl = 'https://bit.l
           className="w-full sm:w-auto shadow-lg shadow-orange-600/25 hover:-translate-y-0.5 transition-all text-center"
         >
           <Download className="w-4 h-4 mr-2" />
-          <span>{isMarathi ? 'अधिकृत माहिती पत्रक डाऊनलोड करा (PDF)' : 'Download Official Information Brochure (PDF)'}</span>
+          <span>{isMarathi ? 'अधिकृत माहिती पत्रक डाऊनलोड करा' : 'Download Official Information Brochure (PDF)'}</span>
         </Button>
       </div>
     </section>

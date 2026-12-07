@@ -380,7 +380,7 @@ export const HomePage = () => {
 
                     <div>
                       <label className="block text-xs font-semibold text-slate-700 mb-1">
-                        {isMarathi ? 'पालकांचे नाव (Parent Name) *' : 'Parent Name *'}
+                        {isMarathi ? 'पालकांचे नाव *' : 'Parent Name *'}
                       </label>
                       <input
                         type="text"
@@ -394,7 +394,7 @@ export const HomePage = () => {
 
                     <div>
                       <label className="block text-xs font-semibold text-slate-700 mb-1">
-                        {isMarathi ? 'विद्यार्थ्याचे नाव (Student Name) *' : 'Student Name *'}
+                        {isMarathi ? 'विद्यार्थ्याचे नाव *' : 'Student Name *'}
                       </label>
                       <input
                         type="text"
@@ -423,23 +423,23 @@ export const HomePage = () => {
 
                       <div>
                         <label htmlFor="quick-admission-class" className="block text-xs font-semibold text-slate-700 mb-1">
-                          {isMarathi ? 'प्रवेश इयत्ता (Class) *' : 'Admission Class *'}
+                          {isMarathi ? 'प्रवेश इयत्ता *' : 'Admission Class *'}
                         </label>
                         <select
                           id="quick-admission-class"
-                          aria-label={isMarathi ? 'प्रवेश इयत्ता (Class)' : 'Admission Class'}
+                          aria-label={isMarathi ? 'प्रवेश इयत्ता' : 'Admission Class'}
                           value={quickForm.admissionClass}
                           onChange={(e) => setQuickForm({ ...quickForm, admissionClass: e.target.value })}
                           className="w-full text-sm sm:text-xs px-3.5 py-3 sm:py-2.5 bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-gurukul-saffron-500 focus:outline-none"
                         >
-                          <option value="Nursery / LKG / UKG">{isMarathi ? 'प्री-प्रायमरी (Nursery/LKG/UKG)' : 'Pre-Primary (Nursery/LKG/UKG)'}</option>
-                          <option value="इ. 1 ली ते 4 थी">{isMarathi ? 'इ. 1 ली ते 4 थी (1st–4th Std)' : 'Class 1st to 4th'}</option>
-                          <option value="इ. 5 वी">{isMarathi ? 'इ. 5 वी (5th Std)' : 'Class 5th'}</option>
-                          <option value="इ. 6 वी">{isMarathi ? 'इ. 6 वी (6th Std)' : 'Class 6th'}</option>
-                          <option value="इ. 7 वी">{isMarathi ? 'इ. 7 वी (7th Std)' : 'Class 7th'}</option>
-                          <option value="इ. 8 वी">{isMarathi ? 'इ. 8 वी (8th Std)' : 'Class 8th'}</option>
-                          <option value="इ. 9 वी">{isMarathi ? 'इ. 9 वी (9th Std)' : 'Class 9th'}</option>
-                          <option value="इ. 10 वी">{isMarathi ? 'इ. 10 वी (10th Std)' : 'Class 10th'}</option>
+                          <option value="Nursery / LKG / UKG">{isMarathi ? 'प्री-प्रायमरी (नर्सरी / LKG / UKG)' : 'Pre-Primary (Nursery / LKG / UKG)'}</option>
+                          <option value="इ. 1 ली ते 4 थी">{isMarathi ? 'इ. १ ली ते ४ थी' : 'Class 1st to 4th'}</option>
+                          <option value="इ. 5 वी">{isMarathi ? 'इ. ५ वी' : 'Class 5th'}</option>
+                          <option value="इ. 6 वी">{isMarathi ? 'इ. ६ वी' : 'Class 6th'}</option>
+                          <option value="इ. 7 वी">{isMarathi ? 'इ. ७ वी' : 'Class 7th'}</option>
+                          <option value="इ. 8 वी">{isMarathi ? 'इ. ८ वी' : 'Class 8th'}</option>
+                          <option value="इ. 9 वी">{isMarathi ? 'इ. ९ वी' : 'Class 9th'}</option>
+                          <option value="इ. 10 वी">{isMarathi ? 'इ. १० वी' : 'Class 10th'}</option>
                           <option value="इ. 11 वी सायन्स">{isMarathi ? 'इ. 11 वी सायन्स' : 'Class 11th Science'}</option>
                           <option value="इ. 11 वी आर्टस्">{isMarathi ? 'इ. 11 वी आर्टस्' : 'Class 11th Arts'}</option>
                           <option value="इ. 12 वी सायन्स">{isMarathi ? 'इ. 12 वी सायन्स' : 'Class 12th Science'}</option>
@@ -467,7 +467,7 @@ export const HomePage = () => {
                       isLoading={formStatus.loading}
                       className="w-full text-xs py-3 font-bold uppercase tracking-wider mt-2 shadow-md shadow-orange-500/20"
                     >
-                      {isMarathi ? 'प्रवेश माहिती पाठवा / Submit' : 'Submit Admission Enquiry'}
+                      {isMarathi ? 'प्रवेश माहिती पाठवा' : 'Submit Admission Enquiry'}
                     </Button>
                   </form>
                 )}
@@ -483,7 +483,7 @@ export const HomePage = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-10">
           <span className="text-xs font-bold uppercase tracking-wider text-gurukul-saffron-600 block">
-            {isMarathi ? 'शैक्षणिक शाखा व विभाग (Educational Programs)' : 'Educational Wings & Academies'}
+            {isMarathi ? 'शैक्षणिक शाखा व विभाग' : 'Educational Wings & Academies'}
           </span>
           <h2 className="text-2xl sm:text-3xl font-black text-gurukul-navy-900 mt-1">
             {isMarathi ? 'गुरुकुल भोसे शिक्षण संकुलाचे शैक्षणिक उपक्रम' : 'Academic Programs at Gurukul Bhose'}
@@ -509,7 +509,7 @@ export const HomePage = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center max-w-3xl mx-auto mb-12">
             <span className="inline-flex items-center px-3 py-1 rounded-full bg-gurukul-saffron-500/15 border border-gurukul-saffron-400/30 text-xs font-bold uppercase tracking-wider text-gurukul-saffron-300">
-              {isMarathi ? 'विशेष निवासी अकॅडमी (Our Academies)' : 'Specialized Residential Academies'}
+              {isMarathi ? 'विशेष निवासी अकॅडमी' : 'Specialized Residential Academies'}
             </span>
             <h2 className="text-2xl sm:text-3xl font-black mt-3">
               {isMarathi 
@@ -628,7 +628,7 @@ export const HomePage = () => {
             </div>
             <h4 className="text-3xl sm:text-4xl font-black text-gurukul-navy-900 tabular-nums">{institution.counters?.happyParents || 4000}+</h4>
             <p className="text-xs font-semibold text-slate-600 mt-1.5">
-              {isMarathi ? 'समाधानी पालक (Happy Parents)' : 'Happy Parents'}
+              {isMarathi ? 'समाधानी पालक' : 'Happy Parents'}
             </p>
           </div>
 
@@ -660,7 +660,7 @@ export const HomePage = () => {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-gurukul-saffron-600 block">
-                {isMarathi ? 'ताज्या सूचना व परिपत्रके (Latest Notices)' : 'Latest Notices & Circulars'}
+                {isMarathi ? 'ताज्या सूचना व परिपत्रके' : 'Latest Notices & Circulars'}
               </span>
               <h2 className="text-2xl sm:text-3xl font-black text-gurukul-navy-900 mt-1">
                 {isMarathi ? 'पालक व विद्यार्थ्यांसाठी महत्त्वाच्या सूचना' : 'Important Notices for Parents & Students'}
@@ -722,7 +722,7 @@ export const HomePage = () => {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-gurukul-saffron-600 block">
-                {isMarathi ? 'कॅम्पस फोटो गॅलरी (Photo Gallery)' : 'Campus Photo Gallery'}
+                {isMarathi ? 'कॅम्पस फोटो गॅलरी' : 'Campus Photo Gallery'}
               </span>
               <h2 className="text-2xl sm:text-3xl font-black text-gurukul-navy-900 mt-1">
                 {isMarathi ? 'आमच्या सुविधा, क्रीडांगण व दैनंदिन उपक्रम' : 'Our Facilities, Sports Grounds & Daily Activities'}
@@ -794,7 +794,7 @@ export const HomePage = () => {
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-gurukul-saffron-600 block">
-                  {isMarathi ? 'शालेय उपक्रम व्हिडिओ (Videos)' : 'School Activities Videos'}
+                  {isMarathi ? 'शालेय उपक्रम व्हिडिओ' : 'School Activities Videos'}
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-black text-gurukul-navy-900 mt-1">
                   {isMarathi ? 'कॅम्पस दिनचर्या, मैदानी सराव व प्रात्यक्षिके' : 'Campus Routine, Ground Drills & Demonstrations'}

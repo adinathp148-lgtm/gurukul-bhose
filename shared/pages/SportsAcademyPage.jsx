@@ -6,8 +6,10 @@ import { PageHeader } from '../components/common/PageHeader';
 import { Button } from '../components/common/Button';
 import { CTASection } from '../components/sections/CTASection';
 import { getWebsiteContent } from '../services/firestore/contentService';
+import { useLanguage } from '../contexts/LanguageContext';
 
 export const SportsAcademyPage = () => {
+  const { isMarathi } = useLanguage();
   const [institution, setInstitution] = useState({});
 
   useEffect(() => {
@@ -49,10 +51,15 @@ export const SportsAcademyPage = () => {
       />
 
       <PageHeader
-        badge="सैनिक पॅटर्न शारीरिक तंदुरुस्ती"
-        title="गुरुकुल निवासी स्पोर्ट्स व डिफेन्स अकॅडमी"
-        subtitle="योगा, मैदानी खेळ, धावणे, लांबउडी, गोळाफेक, रोप क्लायम्बिंग, रायफल शूटिंग व डिफेन्स ट्रेनिंग"
-        breadcrumbs={[{ label: 'Academies', link: '/' }, { label: 'स्पोर्ट्स अकॅडमी' }]}
+        badge={isMarathi ? 'सैनिक पॅटर्न शारीरिक तंदुरुस्ती' : 'Sainik Pattern Physical Fitness'}
+        title={isMarathi ? 'गुरुकुल निवासी स्पोर्ट्स व डिफेन्स अकॅडमी' : 'Gurukul Residential Sports & Defence Academy'}
+        subtitle={isMarathi
+          ? 'योगा, मैदानी खेळ, धावणे, लांबउडी, गोळाफेक, रोप क्लायम्बिंग, रायफल शूटिंग व डिफेन्स ट्रेनिंग'
+          : 'Yoga, athletics, running track, long jump, shot put, rope climbing, rifle shooting & defence training'}
+        breadcrumbs={[
+          { label: isMarathi ? 'शैक्षणिक विभाग' : 'Academies', link: '/' },
+          { label: isMarathi ? 'स्पोर्ट्स व डिफेन्स अकॅडमी' : 'Sports & Defence Academy' }
+        ]}
       />
 
       {/* Main Overview */}

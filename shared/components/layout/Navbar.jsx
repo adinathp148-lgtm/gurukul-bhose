@@ -359,7 +359,7 @@ export const Navbar = ({ showAdminLink = true }) => {
                     <ImageIcon className="w-5 h-5 text-gurukul-saffron-500 shrink-0 mt-0.5 group-hover:scale-110 transition-transform" />
                     <div className="text-left flex-1 min-w-0">
                       <span className="block font-bold text-sm text-slate-900 group-hover:text-gurukul-saffron-600 transition-colors whitespace-nowrap">
-                        {isMarathi ? 'फोटो गॅलरी (Photos)' : 'Photo Gallery (Photos)'}
+                        {isMarathi ? 'फोटो गॅलरी' : 'Photo Gallery'}
                       </span>
                       <span className="block text-xs text-slate-500 font-medium mt-0.5 whitespace-nowrap">
                         {isMarathi ? 'कॅम्पस, स्नेहसंमेलन व उपक्रम क्षणचित्रे' : 'Campus, Gatherings & Activities Photos'}
@@ -374,7 +374,7 @@ export const Navbar = ({ showAdminLink = true }) => {
                     <Video className="w-5 h-5 text-red-500 shrink-0 mt-0.5 group-hover:scale-110 transition-transform" />
                     <div className="text-left flex-1 min-w-0">
                       <span className="block font-bold text-sm text-slate-900 group-hover:text-gurukul-saffron-600 transition-colors whitespace-nowrap">
-                        {isMarathi ? 'व्हिडिओ गॅलरी (Videos)' : 'Video Gallery (Videos)'}
+                        {isMarathi ? 'व्हिडिओ गॅलरी' : 'Video Gallery'}
                       </span>
                       <span className="block text-xs text-slate-500 font-medium mt-0.5 whitespace-nowrap">
                         {isMarathi ? 'कॅम्पस टूअर, वृत्त व सांस्कृतिक व्हिडिओ' : 'Campus Tour, News & Cultural Videos'}
@@ -465,7 +465,7 @@ export const Navbar = ({ showAdminLink = true }) => {
         >
           {/* Mobile Language Switcher Bar */}
           <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
-            <span className="text-sm font-bold text-slate-700 text-left">भाषा निवडा / Select Language:</span>
+            <span className="text-sm font-bold text-slate-700 text-left">{isMarathi ? 'भाषा निवडा:' : 'Select Language:'}</span>
             <LanguageSwitcher />
           </div>
 
@@ -490,7 +490,7 @@ export const Navbar = ({ showAdminLink = true }) => {
 
           {/* Mobile Academics Group */}
           <div className="pt-2 pb-1 px-3 text-xs font-bold uppercase tracking-wider text-slate-400 text-left">
-            {isMarathi ? 'Academics (शाळा व अकॅडमीज)' : 'Academics (School & Academies)'}
+            {isMarathi ? 'शैक्षणिक विभाग व अकॅडमीज' : 'Academics & Academies'}
           </div>
           <Link 
             to="/vidyamandir" 
@@ -571,7 +571,7 @@ export const Navbar = ({ showAdminLink = true }) => {
 
           {/* Mobile Gallery Group */}
           <div className="pt-2 pb-1 px-3 text-xs font-bold uppercase tracking-wider text-slate-400 text-left">
-            {isMarathi ? 'गॅलरी (Gallery & Videos)' : 'Media (Gallery & Videos)'}
+            {isMarathi ? 'गॅलरी व व्हिडिओ' : 'Gallery & Videos'}
           </div>
           <Link 
             to="/gallery" 
@@ -579,7 +579,7 @@ export const Navbar = ({ showAdminLink = true }) => {
             className="flex items-center gap-2.5 pl-6 pr-3 py-2 text-sm font-semibold text-slate-700 hover:text-gurukul-saffron-600 hover:bg-orange-50/50 rounded-lg transition-colors text-left"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-gurukul-saffron-500 shrink-0" />
-            <span className="text-left">{isMarathi ? 'फोटो गॅलरी (Photos)' : 'Photo Gallery (Photos)'}</span>
+            <span className="text-left">{isMarathi ? 'फोटो गॅलरी' : 'Photo Gallery'}</span>
           </Link>
           <Link 
             to="/videos" 
@@ -587,7 +587,7 @@ export const Navbar = ({ showAdminLink = true }) => {
             className="flex items-center gap-2.5 pl-6 pr-3 py-2 text-sm font-semibold text-slate-700 hover:text-gurukul-saffron-600 hover:bg-orange-50/50 rounded-lg transition-colors text-left"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-gurukul-saffron-500 shrink-0" />
-            <span className="text-left">{isMarathi ? 'व्हिडिओ गॅलरी (Videos)' : 'Video Gallery (Videos)'}</span>
+            <span className="text-left">{isMarathi ? 'व्हिडिओ गॅलरी' : 'Video Gallery'}</span>
           </Link>
           <Link 
             to="/notices" 
@@ -612,7 +612,7 @@ export const Navbar = ({ showAdminLink = true }) => {
             onClick={closeMenu}
             className="flex items-center justify-center px-3 py-3 rounded-lg text-base font-bold bg-gurukul-saffron-500 hover:bg-gurukul-saffron-600 text-white text-center shadow-md transition-colors"
           >
-            <span className="text-center">{isMarathi ? 'ऑनलाईन प्रवेश अर्ज करा (Apply Now)' : 'Apply Online for Admission'}</span>
+            <span className="text-center">{isMarathi ? 'ऑनलाईन प्रवेश अर्ज करा' : 'Apply Online for Admission'}</span>
           </Link>
         </div>
       )}

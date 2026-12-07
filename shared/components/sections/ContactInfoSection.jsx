@@ -48,7 +48,7 @@ export const ContactInfoSection = ({ institution = institutionInfo }) => {
                 <MapPin className="w-4 h-4" />
               </div>
               <div className="leading-relaxed">
-                <strong className="block text-slate-900">{isMarathi ? 'पत्ता (Address):' : 'Campus Address:'}</strong>
+                <strong className="block text-slate-900">{isMarathi ? 'पत्ता:' : 'Campus Address:'}</strong>
                 {formattedAddress}
               </div>
             </div>
@@ -58,7 +58,7 @@ export const ContactInfoSection = ({ institution = institutionInfo }) => {
                 <Phone className="w-4 h-4" />
               </div>
               <div>
-                <strong className="block text-slate-900">{isMarathi ? 'संपर्क क्रमांक (Phones):' : 'Admission Helpline:'}</strong>
+                <strong className="block text-slate-900">{isMarathi ? 'संपर्क क्रमांक:' : 'Admission Helpline:'}</strong>
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mt-0.5">
                   {phoneList.map((num, idx) => (
                     <React.Fragment key={num}>
@@ -77,7 +77,7 @@ export const ContactInfoSection = ({ institution = institutionInfo }) => {
                 <Mail className="w-4 h-4" />
               </div>
               <div>
-                <strong className="block text-slate-900">{isMarathi ? 'ईमेल (Email):' : 'Official Email:'}</strong>
+                <strong className="block text-slate-900">{isMarathi ? 'ईमेल:' : 'Official Email:'}</strong>
                 <a href={`mailto:${institution?.email || 'contact@gurukulbhose.com'}`} className="text-gurukul-saffron-600 hover:underline font-semibold">
                   {institution?.email || 'contact@gurukulbhose.com'}
                 </a>
@@ -89,7 +89,7 @@ export const ContactInfoSection = ({ institution = institutionInfo }) => {
                 <Clock className="w-4 h-4" />
               </div>
               <div>
-                <strong className="block text-slate-900">{isMarathi ? 'कार्यालयीन वेळ (Working Hours):' : 'Office Hours:'}</strong>
+                <strong className="block text-slate-900">{isMarathi ? 'कार्यालयीन वेळ:' : 'Office Hours:'}</strong>
                 <span>{workingHours}</span>
               </div>
             </div>
@@ -102,7 +102,7 @@ export const ContactInfoSection = ({ institution = institutionInfo }) => {
             className="text-xs font-bold text-white bg-gurukul-navy-900 hover:bg-gurukul-navy-950 px-5 py-3 rounded-xl shadow-sm hover:shadow transition-all text-center inline-flex items-center justify-center gap-2"
           >
             <Phone className="w-3.5 h-3.5 text-gurukul-saffron-400" />
-            <span>{isMarathi ? 'आत्ताच कॉल करा (Call Now)' : 'Call Campus Now'}</span>
+            <span>{isMarathi ? 'आत्ताच कॉल करा' : 'Call Campus Now'}</span>
           </a>
           <a
             href={mapUrl}

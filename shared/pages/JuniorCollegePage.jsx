@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 
 import { useCMS } from '../contexts/CMSContext';
+import { useLanguage } from '../contexts/LanguageContext';
 import { SEO } from '../components/common/SEO';
 import { PageHeader } from '../components/common/PageHeader';
 import { Button } from '../components/common/Button';
@@ -24,6 +25,7 @@ import { CTASection } from '../components/sections/CTASection';
 
 export const JuniorCollegePage = () => {
   const { institution, gallery } = useCMS();
+  const { isMarathi } = useLanguage();
   const primaryPhone = institution.phones?.[0] || '9850449800';
 
   const collegePhotos = gallery.slice(0, 3);
@@ -38,11 +40,13 @@ export const JuniorCollegePage = () => {
 
       {/* Page Header */}
       <PageHeader
-        badge="इयत्ता ११ वी व १२ वी निवासी जुनिअर कॉलेज"
-        title="गुरुकुल जुनियर कॉलेज, भोसे"
-        subtitle="सैनिक पॅटर्न निवासी आर्टस् व सायन्स • बारावी पास नंतर हमखास सरकारी नोकरी व उच्च करिअर"
+        badge={isMarathi ? 'इयत्ता ११ वी व १२ वी निवासी जुनिअर कॉलेज' : 'Classes 11th & 12th Residential Junior College'}
+        title={isMarathi ? 'गुरुकुल जुनियर कॉलेज, भोसे' : 'Gurukul Junior College, Bhose'}
+        subtitle={isMarathi
+          ? 'सैनिक पॅटर्न निवासी आर्टस् व सायन्स • बारावी पास नंतर हमखास सरकारी नोकरी व उच्च करिअर'
+          : 'Sainik Pattern Residential Arts & Science • Assured Government Job Preparation & Higher Career'}
         breadcrumbs={[
-          { label: 'गुरुकुल जुनियर कॉलेज' }
+          { label: isMarathi ? 'गुरुकुल जुनियर कॉलेज' : 'Gurukul Junior College' }
         ]}
       />
 

@@ -6,8 +6,10 @@ import { PageHeader } from '../components/common/PageHeader';
 import { Button } from '../components/common/Button';
 import { CTASection } from '../components/sections/CTASection';
 import { getWebsiteContent } from '../services/firestore/contentService';
+import { useLanguage } from '../contexts/LanguageContext';
 
 export const ComputerInstitutePage = () => {
+  const { isMarathi } = useLanguage();
   const [institution, setInstitution] = useState({});
 
   useEffect(() => {
@@ -43,10 +45,15 @@ export const ComputerInstitutePage = () => {
       />
 
       <PageHeader
-        badge="डिजिटल कौशल्ये व संगणक साक्षरता"
-        title="गुरुकुल कम्प्युटर इन्स्टिट्यूट, भोसे"
-        subtitle="शाळा व कॉलेज शिक्षणासोबत आधुनिक संगणक प्रशिक्षण, MS-CIT, Tally व टायपिंग"
-        breadcrumbs={[{ label: 'Academies', link: '/' }, { label: 'कम्प्युटर इन्स्टिट्यूट' }]}
+        badge={isMarathi ? 'डिजिटल कौशल्ये व संगणक साक्षरता' : 'Digital Skills & Computer Literacy'}
+        title={isMarathi ? 'गुरुकुल कम्प्युटर इन्स्टिट्यूट, भोसे' : 'Gurukul Computer Institute, Bhose'}
+        subtitle={isMarathi
+          ? 'शाळा व कॉलेज शिक्षणासोबत आधुनिक संगणक प्रशिक्षण, MS-CIT, Tally व टायपिंग'
+          : 'Modern computer training alongside schooling & college: MS-CIT, Tally Prime ERP & Typing'}
+        breadcrumbs={[
+          { label: isMarathi ? 'शैक्षणिक विभाग' : 'Academies', link: '/' },
+          { label: isMarathi ? 'कम्प्युटर इन्स्टिट्यूट' : 'Computer Institute' }
+        ]}
       />
 
       {/* Main Overview */}

@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 
 import { useCMS } from '../contexts/CMSContext';
+import { useLanguage } from '../contexts/LanguageContext';
 import { SEO } from '../components/common/SEO';
 import { PageHeader } from '../components/common/PageHeader';
 import { Button } from '../components/common/Button';
@@ -22,6 +23,7 @@ import { CTASection } from '../components/sections/CTASection';
 
 export const TalentSearchPage = () => {
   const { institution, gallery } = useCMS();
+  const { isMarathi } = useLanguage();
   const primaryPhone = institution.phones?.[0] || '9850449800';
 
   const talentPhotos = gallery.slice(0, 3);
@@ -75,11 +77,13 @@ export const TalentSearchPage = () => {
 
       {/* Page Header */}
       <PageHeader
-        badge="विशेष निवासी स्पर्धा परीक्षा केंद्र"
-        title="गुरुकुल निवासी टॅलेंट सर्च अकॅडमी"
-        subtitle="स्कॉलरशिप, नवोदय विद्यालय, सैनिक स्कूल प्रवेश परीक्षा, BDS, NMMS, NTS व SPI विशेष निवासी बॅचेस"
+        badge={isMarathi ? 'विशेष निवासी स्पर्धा परीक्षा केंद्र' : 'Residential Competitive Exam Center'}
+        title={isMarathi ? 'गुरुकुल निवासी टॅलेंट सर्च अकॅडमी' : 'Gurukul Residential Talent Search Academy'}
+        subtitle={isMarathi
+          ? 'स्कॉलरशिप, नवोदय विद्यालय, सैनिक स्कूल प्रवेश परीक्षा, BDS, NMMS, NTS व SPI विशेष निवासी बॅचेस'
+          : 'Specialized residential batches for Scholarship, Navodaya, Sainik School (AISSEE), BDS, NMMS, NTS & SPI'}
         breadcrumbs={[
-          { label: 'टॅलेंट सर्च अकॅडमी' }
+          { label: isMarathi ? 'टॅलेंट सर्च अकॅडमी' : 'Talent Search Academy' }
         ]}
       />
 

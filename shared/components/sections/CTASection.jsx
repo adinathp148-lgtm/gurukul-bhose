@@ -30,7 +30,7 @@ export const CTASection = ({
       <div className="relative z-10 max-w-4xl mx-auto text-center space-y-6">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/20 text-yellow-300 text-xs font-bold uppercase tracking-wider backdrop-blur-sm">
           <ShieldCheck className="w-4 h-4" />
-          <span>{isMarathi ? 'मर्यादित जागा शिल्लक (Limited Seats Available)' : 'Limited Seats Available - Apply Today'}</span>
+          <span>{isMarathi ? 'मर्यादित जागा शिल्लक' : 'Limited Seats Available - Apply Today'}</span>
         </div>
 
         <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight leading-tight">
@@ -48,7 +48,7 @@ export const CTASection = ({
             size="lg"
             className="w-full sm:w-auto bg-gurukul-navy-950 hover:bg-black text-white shadow-xl"
           >
-            <span>{isMarathi ? 'ऑनलाईन प्रवेश नोंदणी / Apply Online' : 'Apply Online for Admission'}</span>
+            <span>{isMarathi ? 'ऑनलाईन प्रवेश नोंदणी' : 'Apply Online for Admission'}</span>
             <ArrowRight className="w-4 h-4 ml-1.5" />
           </Button>
 
@@ -61,7 +61,7 @@ export const CTASection = ({
             className="w-full sm:w-auto bg-white text-slate-900 border-white hover:bg-slate-100"
           >
             <Download className="w-4 h-4 mr-1.5 text-gurukul-saffron-600" />
-            <span>{isMarathi ? 'माहिती पत्रक (Brochure)' : 'Download Brochure'}</span>
+            <span>{isMarathi ? 'माहिती पत्रक' : 'Download Brochure'}</span>
           </Button>
 
           <a

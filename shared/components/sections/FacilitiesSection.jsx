@@ -22,7 +22,7 @@ export const FacilitiesSection = ({ facilities = [] }) => {
     <section className="space-y-10">
       <div className="text-center max-w-2xl mx-auto">
         <span className="text-xs font-bold uppercase tracking-wider text-gurukul-saffron-600 block">
-          {isMarathi ? 'कॅम्पस सुविधा (Our Facilities)' : 'Campus Infrastructure & Facilities'}
+          {isMarathi ? 'कॅम्पस सुविधा' : 'Campus Infrastructure & Facilities'}
         </span>
         <h2 className="text-2xl sm:text-3xl font-black text-gurukul-navy-900 mt-1">
           {isMarathi 

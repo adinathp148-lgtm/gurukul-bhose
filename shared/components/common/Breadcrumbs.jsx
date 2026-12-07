@@ -31,7 +31,7 @@ export const Breadcrumbs = ({ items = [] }) => {
             className="flex items-center gap-1 hover:text-white transition-colors"
           >
             <Home className="w-3.5 h-3.5" />
-            <span>{isMarathi ? 'मुख्यपृष्ठ (Home)' : 'Home'}</span>
+            <span>{isMarathi ? 'मुख्यपृष्ठ' : 'Home'}</span>
           </Link>
         </li>
 

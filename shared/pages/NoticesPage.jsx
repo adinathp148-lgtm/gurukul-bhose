@@ -9,8 +9,10 @@ import { Modal } from '../components/common/Modal';
 import { Button } from '../components/common/Button';
 import { CTASection } from '../components/sections/CTASection';
 import { getNotices, getWebsiteContent } from '../services/firestore/contentService';
+import { useLanguage } from '../contexts/LanguageContext';
 
 export const NoticesPage = () => {
+  const { isMarathi } = useLanguage();
   const [notices, setNotices] = useState([]);
   const [institution, setInstitution] = useState({});
   const [loading, setLoading] = useState(true);
@@ -55,15 +57,19 @@ export const NoticesPage = () => {
   return (
     <div className="space-y-16 pb-16">
       <SEO
-        title="सूचना पत्रक व अधिकृत परिपत्रके | गुरुकुल भोसे"
-        description="गुरुकुल भोसे अधिकृत सूचना पत्रक: चालू शैक्षणिक वर्ष प्रवेश, परीक्षा वेळापत्रक, पालक-शिक्षक सभा व महत्त्वाच्या घोषणा."
+        title={isMarathi ? 'सूचना पत्रक व अधिकृत परिपत्रके | गुरुकुल भोसे' : 'School Notices & Official Circulars | Gurukul Bhose'}
+        description={isMarathi
+          ? 'गुरुकुल भोसे अधिकृत सूचना पत्रक: चालू शैक्षणिक वर्ष प्रवेश, परीक्षा वेळापत्रक, पालक-शिक्षक सभा व महत्त्वाच्या घोषणा.'
+          : 'Official school notices, admission circulars, exam timetables, parent-teacher meetings, and announcements at Gurukul Bhose.'}
       />
 
       <PageHeader
-        badge="अधिकृत परिपत्रके व घोषणा"
-        title="सूचना पत्रक (School Notices & Bulletins)"
-        subtitle="चालू शैक्षणिक वर्षातील प्रवेश परिपत्रके, परीक्षा वेळापत्रक व महत्त्वाच्या शालेय घोषणा"
-        breadcrumbs={[{ label: 'सूचना पत्रक (Notices)' }]}
+        badge={isMarathi ? 'अधिकृत परिपत्रके व घोषणा' : 'Official Circulars & Announcements'}
+        title={isMarathi ? 'सूचना पत्रक' : 'School Notices & Bulletins'}
+        subtitle={isMarathi
+          ? 'चालू शैक्षणिक वर्षातील प्रवेश परिपत्रके, परीक्षा वेळापत्रक व महत्त्वाच्या शालेय घोषणा'
+          : 'Admission circulars, examination schedules, and important institutional announcements for the academic session'}
+        breadcrumbs={[{ label: isMarathi ? 'सूचना पत्रक' : 'Notices' }]}
       />
 
       <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">

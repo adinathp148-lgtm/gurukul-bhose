@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 
 import { useCMS } from '../contexts/CMSContext';
+import { useLanguage } from '../contexts/LanguageContext';
 import { SEO } from '../components/common/SEO';
 import { PageHeader } from '../components/common/PageHeader';
 import { Button } from '../components/common/Button';
@@ -23,6 +24,7 @@ import { CTASection } from '../components/sections/CTASection';
 
 export const VidyamandirPage = () => {
   const { institution, gallery } = useCMS();
+  const { isMarathi } = useLanguage();
   const primaryPhone = institution.phones?.[0] || '9850449800';
 
   // Filter school-related gallery images or fallback
@@ -38,11 +40,13 @@ export const VidyamandirPage = () => {
 
       {/* Page Header */}
       <PageHeader
-        badge="इयत्ता १ ली ते १० वी निवासी शाळा • प्री-प्रायमरी (Nursery, LKG, UKG)"
-        title="गुरुकुल विद्यामंदिर, भोसे"
-        subtitle="सैनिक पॅटर्न निवासी मराठी व सेमी माध्यम स्कूल • विद्यार्थ्यांच्या शिक्षणाचा व जीवनाचा भक्कम पाया"
+        badge={isMarathi ? 'इयत्ता १ ली ते १० वी निवासी शाळा • प्री-प्रायमरी' : 'Classes 1st to 10th Residential School • Pre-Primary'}
+        title={isMarathi ? 'गुरुकुल विद्यामंदिर, भोसे' : 'Gurukul Vidyamandir, Bhose'}
+        subtitle={isMarathi
+          ? 'सैनिक पॅटर्न निवासी मराठी व सेमी माध्यम स्कूल • विद्यार्थ्यांच्या शिक्षणाचा व जीवनाचा भक्कम पाया'
+          : 'Sainik Pattern Residential Marathi & Semi-English School • Building a Strong Foundation for Education & Life'}
         breadcrumbs={[
-          { label: 'गुरुकुल विद्यामंदिर' }
+          { label: isMarathi ? 'गुरुकुल विद्यामंदिर' : 'Gurukul Vidyamandir' }
         ]}
       />
 

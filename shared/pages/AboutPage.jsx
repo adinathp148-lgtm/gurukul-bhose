@@ -33,7 +33,7 @@ export const AboutPage = () => {
   return (
     <div className="space-y-16 pb-16">
       <SEO
-        title={isMarathi ? "आमच्याबद्दल (About Us) | गुरुकुल विद्यामंदिर व ज्युनिअर कॉलेज, भोसे" : "About Us | Gurukul Vidyamandir & Junior College, Bhose"}
+        title={isMarathi ? "आमच्याबद्दल | गुरुकुल विद्यामंदिर व ज्युनिअर कॉलेज, भोसे" : "About Us | Gurukul Vidyamandir & Junior College, Bhose"}
         description={isMarathi 
           ? "गुरुकुल भोसे निवासी शिक्षण संकुलाचा १५ वर्षांचा गौरवशाली इतिहास, ध्येय, शैक्षणिक तत्त्वज्ञान, पायाभूत सुविधा व यशोगाथा."
           : "15-year glorious legacy, vision, mission, educational philosophy, campus infrastructure and achievements of Gurukul Bhose Sainik Pattern Residential Campus."}
@@ -43,12 +43,12 @@ export const AboutPage = () => {
       {/* Page Header */}
       <PageHeader
         badge={isMarathi ? 'गुरुकुल भोसे संस्था परिचय' : 'Institution Overview'}
-        title={isMarathi ? 'आमच्याबद्दल (About Gurukul Bhose)' : 'About Us (Gurukul Bhose)'}
+        title={isMarathi ? 'आमच्याबद्दल' : 'About Gurukul Bhose'}
         subtitle={isMarathi 
           ? '१५ वर्षांची गौरवशाली शैक्षणिक व क्रीडा परंपरा • सैनिक पॅटर्न निवासी शिक्षण • सर्वांगीण व्यक्तिमत्त्व विकास' 
           : '15 Years of Academic & Sports Excellence • Sainik Pattern Residential School • Holistic Development'}
         breadcrumbs={[
-          { label: isMarathi ? 'आमच्याबद्दल (About Us)' : 'About Us' }
+          { label: isMarathi ? 'आमच्याबद्दल' : 'About Us' }
         ]}
       />
 
@@ -57,7 +57,7 @@ export const AboutPage = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7 space-y-5">
             <span className="text-xs font-bold uppercase tracking-wider text-gurukul-saffron-600 block">
-              {isMarathi ? 'संस्था परिचय (Introduction)' : 'Institution Overview (Introduction)'}
+              {isMarathi ? 'संस्था परिचय' : 'Institution Overview'}
             </span>
             <h2 className="text-2xl sm:text-3xl font-black text-gurukul-navy-900 leading-tight">
               {isMarathi 

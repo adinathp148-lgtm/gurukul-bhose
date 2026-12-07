@@ -72,8 +72,8 @@ export const HeroSection = ({ slides = [], institution = {} }) => {
         title: slide.title,
         subtitle: slide.subtitle,
         description: slide.description,
-        ctaPrimaryText: slide.ctaText || slide.ctaPrimary?.text || 'प्रवेश अर्ज करा / Apply',
-        ctaSecondaryText: slide.ctaSecondary?.text || 'माहिती पत्रक (Brochure)'
+        ctaPrimaryText: (slide.ctaText || slide.ctaPrimary?.text || 'प्रवेश अर्ज करा').replace(/\s*\/\s*Apply$/i, ''),
+        ctaSecondaryText: (slide.ctaSecondary?.text || 'माहिती पत्रक').replace(/\s*[\(\/]\s*Brochure\)?$/i, '')
       };
     }
 

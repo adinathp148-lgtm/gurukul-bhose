@@ -17,8 +17,10 @@ import { Button } from '../components/common/Button';
 import { LoadingSkeleton, CardSkeleton } from '../components/common/LoadingSkeleton';
 import { ErrorState } from '../components/common/ErrorState';
 import { getCourseBySlug, getCourses, getWebsiteContent } from '../services/firestore/contentService';
+import { useLanguage } from '../contexts/LanguageContext';
 
 export const CourseDetailsPage = () => {
+  const { isMarathi } = useLanguage();
   const { slug } = useParams();
   const navigate = useNavigate();
 
@@ -89,7 +91,7 @@ export const CourseDetailsPage = () => {
         title={course.title}
         subtitle={`${course.pattern || 'सैनिक पॅटर्न'} • ${course.duration} • ${course.programName || 'गुरुकुल भोसे'}`}
         breadcrumbs={[
-          { label: 'कोर्सेस (Courses)', link: '/courses' },
+          { label: isMarathi ? 'अभ्यासक्रम' : 'Courses', link: '/courses' },
           { label: course.title }
         ]}
       />

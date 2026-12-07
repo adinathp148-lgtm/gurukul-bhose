@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 
 import { useCMS } from '../contexts/CMSContext';
+import { useLanguage } from '../contexts/LanguageContext';
 import { SEO } from '../components/common/SEO';
 import { PageHeader } from '../components/common/PageHeader';
 import { Button } from '../components/common/Button';
@@ -23,6 +24,7 @@ import { CTASection } from '../components/sections/CTASection';
 
 export const ScienceAcademyPage = () => {
   const { institution, gallery } = useCMS();
+  const { isMarathi } = useLanguage();
   const primaryPhone = institution.phones?.[0] || '9850449800';
 
   const sciencePhotos = gallery.slice(0, 3);
@@ -69,10 +71,12 @@ export const ScienceAcademyPage = () => {
       {/* Page Header */}
       <PageHeader
         badge="NEET • JEE • PCMB • NDA • MHT-CET"
-        title="गुरुकुल निवासी सायन्स अकॅडमी"
-        subtitle="तज्ज्ञ फॅकल्टी, अद्ययावत प्रयोगशाळा, टेस्ट सिरीज आणि वैयक्तिक डाऊट सोल्युशन"
+        title={isMarathi ? 'गुरुकुल निवासी सायन्स अकॅडमी' : 'Gurukul Residential Science Academy'}
+        subtitle={isMarathi
+          ? 'तज्ज्ञ फॅकल्टी, अद्ययावत प्रयोगशाळा, टेस्ट सिरीज आणि वैयक्तिक डाऊट सोल्युशन'
+          : 'Expert faculty, modern laboratories, regular test series, and personalized doubt-solving'}
         breadcrumbs={[
-          { label: 'सायन्स अकॅडमी' }
+          { label: isMarathi ? 'सायन्स अकॅडमी' : 'Science Academy' }
         ]}
       />
 

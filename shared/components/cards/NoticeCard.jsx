@@ -18,7 +18,7 @@ export const NoticeCard = ({ notice, onOpenModal }) => {
         <div className="flex items-center gap-2">
           {notice.isImportant && (
             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-red-700 text-white tracking-wider">
-              <AlertCircle className="w-3 h-3" /> {isMarathi ? 'महत्त्वाचे (Important)' : 'Important'}
+              <AlertCircle className="w-3 h-3" /> {isMarathi ? 'महत्त्वाचे' : 'Important'}
             </span>
           )}
           <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">
@@ -46,7 +46,7 @@ export const NoticeCard = ({ notice, onOpenModal }) => {
             className="text-xs font-bold text-gurukul-navy-900 hover:text-gurukul-saffron-600 flex items-center gap-1"
           >
             <FileText className="w-3.5 h-3.5 text-gurukul-saffron-500" />
-            <span>{isMarathi ? 'संपूर्ण सूचना वाचा (Read More)' : 'Read Full Notice'}</span>
+            <span>{isMarathi ? 'संपूर्ण सूचना वाचा' : 'Read Full Notice'}</span>
           </button>
         ) : (
           <div></div>
@@ -60,7 +60,7 @@ export const NoticeCard = ({ notice, onOpenModal }) => {
             className="inline-flex items-center gap-1.5 text-xs font-bold text-gurukul-saffron-600 hover:text-gurukul-saffron-700 hover:underline"
           >
             <Download className="w-3.5 h-3.5" />
-            <span>{notice.pdfName || notice.fileName || (isMarathi ? 'परिपत्रक डाऊनलोड करा (PDF)' : 'Download Circular (PDF)')}</span>
+            <span>{notice.pdfName || notice.fileName || (isMarathi ? 'परिपत्रक डाऊनलोड करा' : 'Download Circular (PDF)')}</span>
           </a>
         )}
       </div>

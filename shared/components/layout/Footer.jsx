@@ -127,57 +127,57 @@ export const Footer = ({ showStaffLink = true }) => {
           {/* Column 2: Quick Links */}
           <div>
             <h2 className="font-bold text-white text-sm mb-4 border-l-2 border-gurukul-saffron-500 pl-2.5">
-              {isMarathi ? 'महत्त्वाचे दुवे (Quick Links)' : 'Quick Links'}
+              {isMarathi ? 'महत्त्वाचे दुवे' : 'Quick Links'}
             </h2>
             <ul className="space-y-2 text-xs">
               <li>
                 <Link to="/" className="hover:text-gurukul-saffron-400 transition-colors flex items-center gap-1.5">
-                  <ChevronRight className="w-3 h-3 text-gurukul-saffron-500" /> {isMarathi ? 'मुख्यपृष्ठ (Home)' : 'Home'}
+                  <ChevronRight className="w-3 h-3 text-gurukul-saffron-500" /> {isMarathi ? 'मुख्यपृष्ठ' : 'Home'}
                 </Link>
               </li>
               <li>
                 <Link to="/about" className="hover:text-gurukul-saffron-400 transition-colors flex items-center gap-1.5">
-                  <ChevronRight className="w-3 h-3 text-gurukul-saffron-500" /> {isMarathi ? 'आमच्याबद्दल (About Us)' : 'About Us'}
+                  <ChevronRight className="w-3 h-3 text-gurukul-saffron-500" /> {isMarathi ? 'आमच्याबद्दल' : 'About Us'}
                 </Link>
               </li>
               <li>
                 <Link to="/staff" className="hover:text-gurukul-saffron-400 transition-colors flex items-center gap-1.5">
-                  <ChevronRight className="w-3 h-3 text-gurukul-saffron-500" /> {isMarathi ? 'शिक्षक व कर्मचारी (Staff)' : 'Faculty & Staff'}
+                  <ChevronRight className="w-3 h-3 text-gurukul-saffron-500" /> {isMarathi ? 'शिक्षक व कर्मचारी' : 'Faculty & Staff'}
                 </Link>
               </li>
               <li>
                 <Link to="/vidyamandir" className="hover:text-gurukul-saffron-400 transition-colors flex items-center gap-1.5">
-                  <ChevronRight className="w-3 h-3 text-gurukul-saffron-500" /> {isMarathi ? 'गुरुकुल प्री-प्रायमरी (Nursery, LKG, UKG)' : 'Gurukul Pre-Primary (Nursery, LKG, UKG)'}
+                  <ChevronRight className="w-3 h-3 text-gurukul-saffron-500" /> {isMarathi ? 'गुरुकुल प्री-प्रायमरी' : 'Gurukul Pre-Primary'}
                 </Link>
               </li>
               <li>
                 <Link to="/gurukul-vidyamandir" className="hover:text-gurukul-saffron-400 transition-colors flex items-center gap-1.5">
-                  <ChevronRight className="w-3 h-3 text-gurukul-saffron-500" /> {isMarathi ? 'गुरुकुल विद्यामंदिर (1 ली ते 10 वी)' : 'Gurukul Vidyamandir (1st–10th)'}
+                  <ChevronRight className="w-3 h-3 text-gurukul-saffron-500" /> {isMarathi ? 'गुरुकुल विद्यामंदिर (१ ली ते १० वी)' : 'Gurukul Vidyamandir (1st–10th)'}
                 </Link>
               </li>
               <li>
                 <Link to="/gurukul-junior-college" className="hover:text-gurukul-saffron-400 transition-colors flex items-center gap-1.5">
-                  <ChevronRight className="w-3 h-3 text-gurukul-saffron-500" /> {isMarathi ? 'गुरुकुल जुनियर कॉलेज (11 वी 12 वी)' : 'Gurukul Junior College (11th & 12th)'}
+                  <ChevronRight className="w-3 h-3 text-gurukul-saffron-500" /> {isMarathi ? 'गुरुकुल जुनियर कॉलेज (११ वी १२ वी)' : 'Gurukul Junior College (11th & 12th)'}
                 </Link>
               </li>
               <li>
                 <Link to="/talent-search-academy" className="hover:text-gurukul-saffron-400 transition-colors flex items-center gap-1.5">
-                  <ChevronRight className="w-3 h-3 text-gurukul-saffron-500" /> {isMarathi ? 'टॅलेंट सर्च अकॅडमी (Talent Search)' : 'Talent Search Academy'}
+                  <ChevronRight className="w-3 h-3 text-gurukul-saffron-500" /> {isMarathi ? 'टॅलेंट सर्च अकॅडमी' : 'Talent Search Academy'}
                 </Link>
               </li>
               <li>
                 <Link to="/science-academy" className="hover:text-gurukul-saffron-400 transition-colors flex items-center gap-1.5">
-                  <ChevronRight className="w-3 h-3 text-gurukul-saffron-500" /> {isMarathi ? 'सायन्स अकॅडमी (NEET / JEE / NDA)' : 'Science Academy (NEET/JEE)'}
+                  <ChevronRight className="w-3 h-3 text-gurukul-saffron-500" /> {isMarathi ? 'सायन्स अकॅडमी' : 'Science Academy'}
                 </Link>
               </li>
               <li>
                 <Link to="/computer-institute" className="hover:text-gurukul-saffron-400 transition-colors flex items-center gap-1.5">
-                  <ChevronRight className="w-3 h-3 text-gurukul-saffron-500" /> {isMarathi ? 'कम्प्युटर कोर्सेस (MSCIT, Tally, टायपिंग)' : 'Computer Courses (MSCIT, Tally, Typing)'}
+                  <ChevronRight className="w-3 h-3 text-gurukul-saffron-500" /> {isMarathi ? 'कम्प्युटर इन्स्टिट्यूट' : 'Computer Institute'}
                 </Link>
               </li>
               <li>
                 <Link to="/notices" className="hover:text-gurukul-saffron-400 transition-colors flex items-center gap-1.5">
-                  <ChevronRight className="w-3 h-3 text-gurukul-saffron-500" /> {isMarathi ? 'सूचना पत्रक (Notices)' : 'Notices & Bulletins'}
+                  <ChevronRight className="w-3 h-3 text-gurukul-saffron-500" /> {isMarathi ? 'सूचना पत्रक' : 'Notices & Bulletins'}
                 </Link>
               </li>
             </ul>
@@ -186,7 +186,7 @@ export const Footer = ({ showStaffLink = true }) => {
           {/* Column 3: Contact Details */}
           <div>
             <h2 className="font-bold text-white text-sm mb-4 border-l-2 border-gurukul-saffron-500 pl-2.5">
-              {isMarathi ? 'कॅम्पस संपर्क (Contact)' : 'Campus Contact'}
+              {isMarathi ? 'कॅम्पस संपर्क' : 'Campus Contact'}
             </h2>
             <ul className="space-y-3 text-xs">
               <li className="flex items-start gap-2.5">
@@ -230,14 +230,14 @@ export const Footer = ({ showStaffLink = true }) => {
               className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold border border-slate-700 transition-colors"
             >
               <Download className="w-4 h-4 text-gurukul-saffron-400" />
-              <span>{isMarathi ? 'माहिती पत्रक डाऊनलोड करा (Brochure)' : 'Download Information Brochure'}</span>
+              <span>{isMarathi ? 'माहिती पत्रक डाऊनलोड करा' : 'Download Information Brochure'}</span>
             </a>
 
             <Link 
               to="/admission-enquiry"
               className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-gurukul-saffron-600 hover:bg-gurukul-saffron-700 text-white text-xs font-bold shadow-md transition-colors"
             >
-              <span>{isMarathi ? 'ऑनलाईन प्रवेश अर्ज / Enquiry' : 'Online Admission Enquiry'}</span>
+              <span>{isMarathi ? 'ऑनलाईन प्रवेश अर्ज' : 'Online Admission Enquiry'}</span>
             </Link>
           </div>
 
@@ -406,7 +406,7 @@ export const Footer = ({ showStaffLink = true }) => {
               rel="noopener noreferrer nofollow" 
               className="hover:text-gurukul-saffron-400 transition-colors text-slate-400 hover:text-white"
             >
-              {isMarathi ? 'स्टाफ लॉगिन (Staff Login)' : 'Staff Login'}
+              {isMarathi ? 'स्टाफ लॉगिन' : 'Staff Login'}
             </a>
             <span className="text-slate-700">•</span>
             <button

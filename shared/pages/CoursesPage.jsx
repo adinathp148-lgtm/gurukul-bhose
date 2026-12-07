@@ -38,12 +38,12 @@ export const CoursesPage = () => {
   }, []);
 
   const categories = [
-    { id: 'ALL', label: isMarathi ? 'सर्व अभ्यासक्रम (All Courses)' : 'All Courses' },
-    { id: 'शालेय शिक्षण', label: isMarathi ? 'शालेय शिक्षण (1st to 10th)' : 'Schooling (1st to 10th)' },
-    { id: 'उच्च माध्यमिक', label: isMarathi ? 'उच्च माध्यमिक (11th & 12th)' : 'Junior College (11th & 12th)' },
-    { id: 'स्पर्धा परीक्षा', label: isMarathi ? 'स्पर्धा परीक्षा (Talent Search)' : 'Competitive Exams' },
+    { id: 'ALL', label: isMarathi ? 'सर्व अभ्यासक्रम' : 'All Courses' },
+    { id: 'शालेय शिक्षण', label: isMarathi ? 'शालेय शिक्षण (१ ली ते १० वी)' : 'Schooling (1st to 10th)' },
+    { id: 'उच्च माध्यमिक', label: isMarathi ? 'उच्च माध्यमिक (११ वी व १२ वी)' : 'Junior College (11th & 12th)' },
+    { id: 'स्पर्धा परीक्षा', label: isMarathi ? 'स्पर्धा परीक्षा' : 'Competitive Exams' },
     { id: 'व्यावसायिक कौशल्ये', label: isMarathi ? 'कम्प्युटर व टायपिंग' : 'Computers & Vocational' },
-    { id: 'क्रीडा व डिफेन्स', label: isMarathi ? 'क्रीडा व डिफेन्स (Sports)' : 'Sports & Defence Training' }
+    { id: 'क्रीडा व डिफेन्स', label: isMarathi ? 'क्रीडा व डिफेन्स' : 'Sports & Defence Training' }
   ];
 
   const filteredCourses = courses.filter(c => {
@@ -64,11 +64,11 @@ export const CoursesPage = () => {
 
       <PageHeader
         badge={isMarathi ? 'सैनिक पॅटर्न निवासी अभ्यासक्रम' : 'Sainik Pattern Residential Courses'}
-        title={isMarathi ? 'गुरुकुल भोसे शैक्षणिक कोर्सेस (Courses)' : 'Academic Courses & Programs (अभ्यासक्रम)'}
+        title={isMarathi ? 'गुरुकुल भोसे शैक्षणिक कोर्सेस' : 'Academic Courses & Programs'}
         subtitle={isMarathi
           ? 'दर्जेदार अध्यापन, सैनिक शिस्त, हमखास निकाल आणि बारावी नंतर हमखास सरकारी नोकरी पूर्वतयारी'
           : 'High quality teaching, military discipline, guaranteed academic success, and government job pre-training'}
-        breadcrumbs={[{ label: isMarathi ? 'कोर्सेस (Courses)' : 'Courses' }]}
+        breadcrumbs={[{ label: isMarathi ? 'अभ्यासक्रम' : 'Courses' }]}
       />
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
@@ -82,13 +82,13 @@ export const CoursesPage = () => {
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                placeholder="कोर्सचे नाव किंवा विषयाने शोधा..."
+                placeholder={isMarathi ? 'कोर्सचे नाव किंवा विषयाने शोधा...' : 'Search by course name or subject...'}
                 className="w-full text-xs pl-9 pr-3 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-gurukul-saffron-500 focus:outline-none"
               />
             </div>
 
             <div className="text-xs text-slate-500 font-medium">
-              एकूण अभ्यासक्रम: <strong>{filteredCourses.length}</strong>
+              {isMarathi ? 'एकूण अभ्यासक्रम:' : 'Total Courses:'} <strong>{filteredCourses.length}</strong>
             </div>
           </div>
 

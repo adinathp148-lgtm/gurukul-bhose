@@ -42,7 +42,7 @@ export const StaffPage = () => {
   };
 
   const categories = [
-    { id: 'all', label: isMarathi ? 'सर्व कर्मचारी (All)' : 'All Staff' },
+    { id: 'all', label: isMarathi ? 'सर्व कर्मचारी' : 'All Staff' },
     { id: 'leadership', label: isMarathi ? 'नेतृत्व व प्रशासन' : 'Leadership & Admin' },
     { id: 'academics', label: isMarathi ? 'शाळा व कॉलेज शिक्षक' : 'School & College Faculty' },
     { id: 'defence', label: isMarathi ? 'सैनिक व क्रीडा प्रशिक्षक' : 'Defence & Sports Coaches' },
@@ -330,7 +330,7 @@ export const StaffPage = () => {
             </Link>
             <ChevronRight className="w-3.5 h-3.5 text-slate-500" />
             <span className="text-gurukul-saffron-400 font-semibold">
-              {isMarathi ? 'शिक्षक व कर्मचारी (Staff)' : 'Faculty & Staff'}
+              {isMarathi ? 'शिक्षक व कर्मचारी' : 'Faculty & Staff'}
             </span>
           </nav>
 
@@ -449,7 +449,7 @@ export const StaffPage = () => {
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-200 pb-5">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-gurukul-saffron-600 block">
-                {isMarathi ? 'आमची टीम (Departments)' : 'Departments & Faculty'}
+                {isMarathi ? 'आमची टीम' : 'Departments & Faculty'}
               </span>
               <h2 className="text-2xl sm:text-3xl font-black text-gurukul-navy-900 mt-0.5">
                 {isMarathi ? 'अनुभवी शिक्षक व मार्गदर्शक वर्ग' : 'Our Mentors & Department Faculty'}

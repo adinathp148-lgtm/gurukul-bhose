@@ -27,8 +27,10 @@ import { Button } from '../components/common/Button';
 import { WhatsAppIcon } from '../components/common/WhatsAppIcon';
 import { getWebsiteContent } from '../services/firestore/contentService';
 import { useCRM } from '../contexts/CRMContext';
+import { useLanguage } from '../contexts/LanguageContext';
 
 export const AdmissionEnquiryPage = () => {
+  const { isMarathi } = useLanguage();
   const { submitAdmissionEnquiry } = useCRM();
   const [institution, setInstitution] = useState({});
   const [copiedLead, setCopiedLead] = useState(false);
@@ -251,15 +253,19 @@ export const AdmissionEnquiryPage = () => {
   return (
     <div className="space-y-16 pb-16">
       <SEO
-        title="ऑनलाईन प्रवेश अर्ज व चौकशी (2026-2027) | गुरुकुल भोसे"
-        description="गुरुकुल भोसे निवासी स्कूल व जुनिअर कॉलेज ऑनलाईन प्रवेश नोंदणी. इ. १ ली ते १२ वी सैनिक पॅटर्न निवासी, स्कॉलरशिप, नवोदय, NEET, JEE, NDA तयारी."
+        title={isMarathi ? 'ऑनलाईन प्रवेश अर्ज व चौकशी (2026-2027) | गुरुकुल भोसे' : 'Online Admission Enquiry (2026-2027) | Gurukul Bhose'}
+        description={isMarathi
+          ? 'गुरुकुल भोसे निवासी स्कूल व जुनिअर कॉलेज ऑनलाईन प्रवेश नोंदणी. इ. १ ली ते १२ वी सैनिक पॅटर्न निवासी, स्कॉलरशिप, नवोदय, NEET, JEE, NDA तयारी.'
+          : 'Online admission registration for Gurukul Bhose Residential School & Junior College (1st to 12th Std, Sainik Pattern, Scholarship, NEET, JEE, NDA).'}
       />
 
       <PageHeader
-        badge="चालू शैक्षणिक वर्ष 2026-2027 प्रवेश"
-        title="ऑनलाईन प्रवेश नोंदणी व चौकशी अर्ज"
-        subtitle="इ. १ ली ते १० वी (सैनिक पॅटर्न निवासी) व ११ वी - १२ वी सायन्स / आर्टस् (डिफेन्स तयारी) प्रवेशासाठी थेट अर्ज करा"
-        breadcrumbs={[{ label: 'प्रवेश नोंदणी अर्ज (Admission Enquiry)' }]}
+        badge={isMarathi ? 'चालू शैक्षणिक वर्ष 2026-2027 प्रवेश' : 'Admissions Open 2026-2027'}
+        title={isMarathi ? 'ऑनलाईन प्रवेश नोंदणी व चौकशी अर्ज' : 'Online Admission Registration & Enquiry'}
+        subtitle={isMarathi
+          ? 'इ. १ ली ते १० वी (सैनिक पॅटर्न निवासी) व ११ वी - १२ वी सायन्स / आर्टस् (डिफेन्स तयारी) प्रवेशासाठी थेट अर्ज करा'
+          : 'Apply directly for Classes 1st to 10th (Sainik Pattern Residential) & 11th–12th Science / Arts (Defence Prep)'}
+        breadcrumbs={[{ label: isMarathi ? 'प्रवेश नोंदणी अर्ज' : 'Admission Enquiry' }]}
       />
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
