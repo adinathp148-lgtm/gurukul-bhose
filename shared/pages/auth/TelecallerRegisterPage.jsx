@@ -37,6 +37,10 @@ export const TelecallerRegisterPage = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(false);
+  const [fieldsUnlocked, setFieldsUnlocked] = useState(false);
+  const unlockFields = () => {
+    if (!fieldsUnlocked) setFieldsUnlocked(true);
+  };
 
   // Detect whether we are on admin panel or telecaller panel
   const isTelecallerRoute = location.pathname.startsWith('/telecaller');
@@ -177,7 +181,7 @@ export const TelecallerRegisterPage = () => {
         )}
 
         {!success && (
-          <form onSubmit={handleSubmit} className="space-y-3.5 text-left">
+          <form onSubmit={handleSubmit} autoComplete="off" className="space-y-3.5 text-left">
             {/* Full Name */}
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1">
@@ -208,10 +212,14 @@ export const TelecallerRegisterPage = () => {
                   type="email"
                   name="email"
                   required
+                  autoComplete="off"
+                  readOnly={!fieldsUnlocked}
+                  onFocus={unlockFields}
+                  onPointerDown={unlockFields}
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="telecaller@gurukulbhose.com"
-                  className="w-full text-xs pl-9 pr-3 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                  className="w-full text-xs pl-9 pr-3 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none bg-white"
                 />
               </div>
             </div>
@@ -288,10 +296,14 @@ export const TelecallerRegisterPage = () => {
                     type="password"
                     name="password"
                     required
+                    autoComplete="new-password"
+                    readOnly={!fieldsUnlocked}
+                    onFocus={unlockFields}
+                    onPointerDown={unlockFields}
                     value={formData.password}
                     onChange={handleChange}
                     placeholder="••••••••"
-                    className="w-full text-xs pl-9 pr-3 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                    className="w-full text-xs pl-9 pr-3 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none bg-white"
                   />
                 </div>
               </div>
@@ -306,10 +318,14 @@ export const TelecallerRegisterPage = () => {
                     type="password"
                     name="confirmPassword"
                     required
+                    autoComplete="new-password"
+                    readOnly={!fieldsUnlocked}
+                    onFocus={unlockFields}
+                    onPointerDown={unlockFields}
                     value={formData.confirmPassword}
                     onChange={handleChange}
                     placeholder="••••••••"
-                    className="w-full text-xs pl-9 pr-3 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                    className="w-full text-xs pl-9 pr-3 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none bg-white"
                   />
                 </div>
               </div>

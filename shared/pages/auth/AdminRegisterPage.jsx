@@ -34,6 +34,10 @@ export const AdminRegisterPage = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(false);
+  const [fieldsUnlocked, setFieldsUnlocked] = useState(false);
+  const unlockFields = () => {
+    if (!fieldsUnlocked) setFieldsUnlocked(true);
+  };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -148,7 +152,7 @@ export const AdminRegisterPage = () => {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} autoComplete="off" className="space-y-4">
           {/* Full Name */}
           <div>
             <label className="block text-xs font-semibold text-slate-700 mb-1">
@@ -179,10 +183,14 @@ export const AdminRegisterPage = () => {
                 type="email"
                 name="email"
                 required
+                autoComplete="off"
+                readOnly={!fieldsUnlocked}
+                onFocus={unlockFields}
+                onPointerDown={unlockFields}
                 value={formData.email}
                 onChange={handleChange}
-                placeholder="adinathp148@gmail.com"
-                className="w-full text-xs pl-9 pr-3 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-gurukul-saffron-500 focus:outline-none"
+                placeholder="admin@gurukulbhose.com"
+                className="w-full text-xs pl-9 pr-3 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-gurukul-saffron-500 focus:outline-none bg-white"
               />
             </div>
             <p className="text-[10px] text-slate-400 mt-1">
@@ -242,10 +250,14 @@ export const AdminRegisterPage = () => {
                   type="password"
                   name="password"
                   required
+                  autoComplete="new-password"
+                  readOnly={!fieldsUnlocked}
+                  onFocus={unlockFields}
+                  onPointerDown={unlockFields}
                   value={formData.password}
                   onChange={handleChange}
                   placeholder="किमान ६ अक्षरे"
-                  className="w-full text-xs pl-9 pr-3 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-gurukul-saffron-500 focus:outline-none"
+                  className="w-full text-xs pl-9 pr-3 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-gurukul-saffron-500 focus:outline-none bg-white"
                 />
               </div>
             </div>
@@ -260,10 +272,14 @@ export const AdminRegisterPage = () => {
                   type="password"
                   name="confirmPassword"
                   required
+                  autoComplete="new-password"
+                  readOnly={!fieldsUnlocked}
+                  onFocus={unlockFields}
+                  onPointerDown={unlockFields}
                   value={formData.confirmPassword}
                   onChange={handleChange}
                   placeholder="पासवर्ड पुन्हा टाका"
-                  className="w-full text-xs pl-9 pr-3 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-gurukul-saffron-500 focus:outline-none"
+                  className="w-full text-xs pl-9 pr-3 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-gurukul-saffron-500 focus:outline-none bg-white"
                 />
               </div>
             </div>
