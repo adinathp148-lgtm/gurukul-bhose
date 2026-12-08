@@ -320,26 +320,40 @@ export const CMSNoticesPage = () => {
 
       {/* Notice Modal */}
       {showModal && (
-        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-          <form onSubmit={handleSave} className="bg-white rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl animate-in zoom-in-95 my-8">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={isEditing ? 'Edit Notice' : 'Create New Notice'}
+          onClick={() => setShowModal(false)}
+          className="fixed inset-0 z-[100] bg-slate-950/55 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4"
+        >
+          <form
+            onSubmit={handleSave}
+            onClick={(e) => e.stopPropagation()}
+            className="bg-white rounded-2xl max-w-lg w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-200/80 overflow-hidden animate-fadeIn"
+          >
+            {/* Fixed Modal Header */}
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-100 shrink-0">
               <h2 className="text-base font-bold text-gurukul-navy-900">
                 {isEditing
-                  ? (isMarathi ? 'सूचना संपादन (Edit Notice)' : 'Edit Notice')
-                  : (isMarathi ? 'नवीन सूचना तयार करा (Create Notice)' : 'Create New Notice')}
+                  ? (isMarathi ? 'सूचना संपादन' : 'Edit Notice')
+                  : (isMarathi ? 'नवीन सूचना तयार करा' : 'Create New Notice')}
               </h2>
               <button
                 type="button"
                 onClick={() => setShowModal(false)}
-                className="text-slate-400 hover:text-slate-600 font-bold"
+                aria-label="Close"
+                className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 font-bold transition-colors"
               >
                 ✕
               </button>
             </div>
 
+            {/* Compact Scroll-Safe Modal Body */}
+            <div className="px-5 py-4 space-y-3 overflow-y-auto flex-1">
             <div>
-              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                {isMarathi ? 'सूचनेचे शीर्षक (Notice Title) *' : 'Notice Title *'}
+              <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                {isMarathi ? 'सूचनेचे शीर्षक *' : 'Notice Title *'}
               </label>
               <input
                 type="text"
@@ -347,27 +361,27 @@ export const CMSNoticesPage = () => {
                 value={formData.title}
                 onChange={(e) => setFormData(prev => ({ ...prev, title: e.target.value }))}
                 placeholder={isMarathi ? 'उदा. चालू शैक्षणिक वर्षातील इयत्ता ५ वी सैनिक स्कूल प्रवेश परीक्षा' : 'e.g. Current Academic Year Std. 5th Sainik School Entrance Exam'}
-                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white outline-none"
+                className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-gurukul-saffron-500/30 focus:border-gurukul-saffron-500 outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                {isMarathi ? 'तपशील (Details / Description)' : 'Details / Description'}
+              <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                {isMarathi ? 'तपशील / वर्णन' : 'Details / Description'}
               </label>
               <textarea
                 rows={3}
                 value={formData.description || ''}
                 onChange={(e) => setFormData(prev => ({ ...prev, description: e.target.value }))}
                 placeholder={isMarathi ? 'पालक व विद्यार्थ्यांसाठी सविस्तर सूचना किंवा मार्गदर्शक मुद्दे...' : 'Detailed instructions or guidelines for parents and students...'}
-                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white outline-none"
+                className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-gurukul-saffron-500/30 focus:border-gurukul-saffron-500 outline-none resize-none"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                  {isMarathi ? 'वर्गवारी (Category)' : 'Category'}
+                <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                  {isMarathi ? 'वर्गवारी' : 'Category'}
                 </label>
                 <select
                   value={formData.category}
@@ -383,8 +397,8 @@ export const CMSNoticesPage = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                  {isMarathi ? 'तारीख (Notice Date)' : 'Notice Date'}
+                <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                  {isMarathi ? 'तारीख' : 'Notice Date'}
                 </label>
                 <input
                   type="date"
@@ -397,9 +411,9 @@ export const CMSNoticesPage = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1 flex items-center gap-1">
+                <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1 flex items-center gap-1">
                   <Clock className="w-3.5 h-3.5 text-gurukul-saffron-600" />
-                  <span>{isMarathi ? 'प्रकाशन तारीख / वेळ (Publish Schedule)' : 'Publish Schedule'}</span>
+                  <span>{isMarathi ? 'प्रकाशन तारीख / वेळ' : 'Publish Schedule'}</span>
                 </label>
                 <input
                   type="datetime-local"
@@ -410,24 +424,24 @@ export const CMSNoticesPage = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                  {isMarathi ? 'स्थिती (Status)' : 'Status'}
+                <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                  {isMarathi ? 'स्थिती' : 'Status'}
                 </label>
                 <select
                   value={formData.status}
                   onChange={(e) => setFormData(prev => ({ ...prev, status: e.target.value }))}
                   className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold focus:bg-white outline-none"
                 >
-                  <option value="published">{isMarathi ? '🟢 त्वरित प्रकाशित (Published)' : '🟢 Publish Immediately'}</option>
-                  <option value="draft">{isMarathi ? '🟡 मसुदा (Draft)' : '🟡 Draft'}</option>
+                  <option value="published">{isMarathi ? '🟢 त्वरित प्रकाशित' : '🟢 Publish Immediately'}</option>
+                  <option value="draft">{isMarathi ? '🟡 मसुदा' : '🟡 Draft'}</option>
                 </select>
               </div>
             </div>
 
             {/* PDF Attachment Upload */}
             <div className="pt-2 border-t border-slate-100">
-              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                {isMarathi ? 'परिपत्रक PDF फाईल (PDF Circular - Max 15MB)' : 'PDF Circular Attachment (Max 15MB)'}
+              <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                {isMarathi ? 'परिपत्रक PDF फाईल (Max 15MB)' : 'PDF Circular Attachment (Max 15MB)'}
               </label>
               <div className="flex items-center gap-2">
                 <input
@@ -456,7 +470,7 @@ export const CMSNoticesPage = () => {
             </div>
 
             {/* Important / Urgent Checkbox */}
-            <div className="flex items-center gap-2 pt-2">
+            <div className="flex items-center gap-2 pt-1">
               <input
                 type="checkbox"
                 id="isImportantNotice"
@@ -469,11 +483,13 @@ export const CMSNoticesPage = () => {
                 className="w-4 h-4 rounded text-gurukul-saffron-600 focus:ring-gurukul-saffron-500"
               />
               <label htmlFor="isImportantNotice" className="text-xs font-bold text-gurukul-navy-900 cursor-pointer">
-                {isMarathi ? 'महत्त्वाची / तातडीची सूचना (Important / Urgent Notice Highlight)' : 'Highlight as Important / Urgent Notice'}
+                {isMarathi ? 'महत्त्वाची / तातडीची सूचना म्हणून हायलाइट करा' : 'Highlight as Important / Urgent Notice'}
               </label>
             </div>
+            </div>
 
-            <div className="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
+            {/* Fixed Modal Footer */}
+            <div className="px-5 py-3 border-t border-slate-100 bg-slate-50/50 flex items-center justify-end gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() => setShowModal(false)}
