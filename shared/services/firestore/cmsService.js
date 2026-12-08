@@ -1,4 +1,5 @@
 import {
+  auth,
   db,
   collection,
   doc,
@@ -1238,6 +1239,22 @@ export const getCMSWebsiteSettings = async () => {
   };
 };
 
+const stripUndefined = (val) => {
+  if (Array.isArray(val)) {
+    return val.map(stripUndefined);
+  }
+  if (val && typeof val === 'object' && Object.getPrototypeOf(val) === Object.prototype) {
+    const clean = {};
+    for (const [k, v] of Object.entries(val)) {
+      if (v !== undefined) {
+        clean[k] = stripUndefined(v);
+      }
+    }
+    return clean;
+  }
+  return val;
+};
+
 export const updateCMSWebsiteSettings = async (updates, user) => {
   const current = await getCMSWebsiteSettings();
   const nextAnnouncementBar = updates?.announcementBar
@@ -1247,12 +1264,12 @@ export const updateCMSWebsiteSettings = async (updates, user) => {
       })
     : normalizeAnnouncementBar(current.announcementBar);
 
-  const merged = {
+  const merged = stripUndefined({
     ...current,
     ...updates,
     announcementBar: nextAnnouncementBar,
     updatedAt: new Date().toISOString()
-  };
+  });
   setLocal('website_settings', merged);
 
   if (isConfigured && db) {
@@ -1263,6 +1280,9 @@ export const updateCMSWebsiteSettings = async (updates, user) => {
       }, { merge: true });
     } catch (e) {
       console.warn('[CMSService] updateSettings error:', e);
+      if (auth?.currentUser) {
+        throw e;
+      }
     }
   }
 

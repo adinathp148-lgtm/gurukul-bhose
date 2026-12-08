@@ -294,6 +294,23 @@ export const CMSProvider = ({ children }) => {
     }
   };
 
+  const syncWebsiteSettings = async () => {
+    try {
+      const cms = await loadCmsService();
+      const sett = await cms.getCMSWebsiteSettings();
+      if (sett) {
+        setWebsiteSettings(sett);
+        try {
+          localStorage.setItem('gurukul_cms_website_settings', JSON.stringify(sett));
+        } catch {
+          // ignore storage quota errors
+        }
+      }
+    } catch (err) {
+      console.warn('[CMSContext] Error syncing website settings:', err);
+    }
+  };
+
   useEffect(() => {
     const pathname = typeof window !== 'undefined' ? window.location.pathname : '';
     const isAdminRoute = pathname.startsWith('/admin') || pathname.startsWith('/super-admin') || pathname.startsWith('/cms');
@@ -301,7 +318,10 @@ export const CMSProvider = ({ children }) => {
       loadAllCMSData();
       return;
     }
-    // Defer background Firestore CMS sync until after page load settles so
+    // Sync website_settings immediately so Notice Bar visibility & edits reflect without delay
+    syncWebsiteSettings();
+
+    // Defer full background Firestore CMS sync until after page load settles so
     // Firebase SDK never competes with critical LCP/TBT on mobile networks.
     let loaded = false;
     const triggerSync = () => {
@@ -332,11 +352,21 @@ export const CMSProvider = ({ children }) => {
         // ignore parse errors
       }
     };
+    const handleVisibilityOrFocus = () => {
+      if (typeof document !== 'undefined' && document.visibilityState && document.visibilityState !== 'visible') {
+        return;
+      }
+      syncWebsiteSettings();
+    };
     window.addEventListener('storage', syncSettingsFromStorage);
     window.addEventListener('gurukul_content_updated', syncSettingsFromStorage);
+    window.addEventListener('focus', handleVisibilityOrFocus);
+    document.addEventListener('visibilitychange', handleVisibilityOrFocus);
     return () => {
       window.removeEventListener('storage', syncSettingsFromStorage);
       window.removeEventListener('gurukul_content_updated', syncSettingsFromStorage);
+      window.removeEventListener('focus', handleVisibilityOrFocus);
+      document.removeEventListener('visibilitychange', handleVisibilityOrFocus);
     };
   }, []);
 

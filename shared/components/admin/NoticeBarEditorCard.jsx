@@ -37,6 +37,7 @@ export const NoticeBarEditorCard = ({ value = null, onChange = null }) => {
   );
   const [previewLang, setPreviewLang] = useState(isMarathi ? 'mr' : 'en');
   const [saving, setSaving] = useState(false);
+  const [toggling, setToggling] = useState(false);
   const [feedback, setFeedback] = useState(null);
 
   useEffect(() => {
@@ -55,6 +56,43 @@ export const NoticeBarEditorCard = ({ value = null, onChange = null }) => {
       setLocalDraft(next);
     }
     if (feedback) setFeedback(null);
+  };
+
+  const handleToggleEnabled = async () => {
+    if (toggling || saving) return;
+    const prev = data;
+    const nextEnabled = !prev.enabled;
+    const next = normalizeAnnouncementBar({ ...prev, enabled: nextEnabled });
+
+    if (isControlled) {
+      onChange(next);
+    } else {
+      setLocalDraft(next);
+    }
+
+    setToggling(true);
+    setFeedback(null);
+    try {
+      await updateSettings({ announcementBar: next });
+      setFeedback({
+        type: 'success',
+        text: nextEnabled
+          ? (isMarathi ? 'नोटीस बार आता वेबसाईटवर सक्रिय आहे!' : 'Notice Bar is now visible on the website!')
+          : (isMarathi ? 'नोटीस बार वेबसाईटवरून तात्पुरता बंद केला आहे.' : 'Notice Bar has been hidden from the website.')
+      });
+    } catch (err) {
+      if (isControlled) {
+        onChange(prev);
+      } else {
+        setLocalDraft(prev);
+      }
+      setFeedback({
+        type: 'error',
+        text: err.message || (isMarathi ? 'स्थिती बदलताना त्रुटी आली.' : 'Failed to update Notice Bar visibility.')
+      });
+    } finally {
+      setToggling(false);
+    }
   };
 
   const handleReset = () => {
@@ -153,28 +191,33 @@ export const NoticeBarEditorCard = ({ value = null, onChange = null }) => {
         </div>
 
         {/* Enable/Disable Toggle */}
-        <label className="inline-flex items-center gap-2.5 cursor-pointer self-start sm:self-center shrink-0 select-none">
+        <div className="inline-flex items-center gap-2.5 self-start sm:self-center shrink-0 select-none">
           <span className="text-xs font-bold text-slate-600">
-            {data.enabled ? (isMarathi ? 'दाखवा' : 'Visible') : (isMarathi ? 'बंद' : 'Off')}
+            {toggling
+              ? (isMarathi ? 'जतन होत आहे...' : 'Saving...')
+              : data.enabled
+                ? (isMarathi ? 'दाखवा' : 'Visible')
+                : (isMarathi ? 'बंद' : 'Off')}
           </span>
-          <input
-            type="checkbox"
-            checked={data.enabled}
-            onChange={(e) => updateField({ enabled: e.target.checked })}
-            className="sr-only peer"
+          <button
+            type="button"
+            role="switch"
+            aria-checked={data.enabled}
             aria-label={isMarathi ? 'नोटीस बार दाखवा किंवा लपवा' : 'Toggle Notice Bar visibility'}
-          />
-          <span
-            aria-hidden="true"
-            className="relative inline-flex items-center w-11 h-6 p-0.5 rounded-full bg-slate-300 transition-colors duration-200 peer-checked:bg-gurukul-saffron-600 peer-focus-visible:ring-2 peer-focus-visible:ring-gurukul-saffron-500 peer-focus-visible:ring-offset-2"
+            disabled={toggling || saving}
+            onClick={handleToggleEnabled}
+            className={`relative inline-flex items-center w-11 h-6 p-0.5 rounded-full transition-colors duration-200 cursor-pointer disabled:opacity-60 focus:outline-none focus-visible:ring-2 focus-visible:ring-gurukul-saffron-500 focus-visible:ring-offset-2 ${
+              data.enabled ? 'bg-gurukul-saffron-600' : 'bg-slate-300'
+            }`}
           >
             <span
+              aria-hidden="true"
               className={`w-5 h-5 rounded-full bg-white shadow-sm transition-transform duration-200 ${
                 data.enabled ? 'translate-x-5' : 'translate-x-0'
               }`}
             />
-          </span>
-        </label>
+          </button>
+        </div>
       </div>
 
       {/* Live 1:1 Preview Box */}
