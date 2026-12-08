@@ -153,7 +153,7 @@ export const NoticeBarEditorCard = ({ value = null, onChange = null }) => {
         </div>
 
         {/* Enable/Disable Toggle */}
-        <label className="relative inline-flex items-center gap-2.5 cursor-pointer self-start sm:self-center shrink-0">
+        <label className="inline-flex items-center gap-2.5 cursor-pointer self-start sm:self-center shrink-0 select-none">
           <span className="text-xs font-bold text-slate-600">
             {data.enabled ? (isMarathi ? 'दाखवा' : 'Visible') : (isMarathi ? 'बंद' : 'Off')}
           </span>
@@ -164,7 +164,16 @@ export const NoticeBarEditorCard = ({ value = null, onChange = null }) => {
             className="sr-only peer"
             aria-label={isMarathi ? 'नोटीस बार दाखवा किंवा लपवा' : 'Toggle Notice Bar visibility'}
           />
-          <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:right-[22px] peer-checked:after:right-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-gurukul-saffron-600" />
+          <span
+            aria-hidden="true"
+            className="relative inline-flex items-center w-11 h-6 p-0.5 rounded-full bg-slate-300 transition-colors duration-200 peer-checked:bg-gurukul-saffron-600 peer-focus-visible:ring-2 peer-focus-visible:ring-gurukul-saffron-500 peer-focus-visible:ring-offset-2"
+          >
+            <span
+              className={`w-5 h-5 rounded-full bg-white shadow-sm transition-transform duration-200 ${
+                data.enabled ? 'translate-x-5' : 'translate-x-0'
+              }`}
+            />
+          </span>
         </label>
       </div>
 
