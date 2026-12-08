@@ -117,7 +117,7 @@ export const HeroSection = ({ slides = [], institution = {} }) => {
   const primaryPhone = institution?.phones?.[0] || '9850449800';
 
   return (
-    <section className="relative bg-gurukul-navy-950 text-white min-h-[480px] sm:min-h-[520px] lg:min-h-[540px] xl:min-h-[580px] flex flex-col justify-center overflow-hidden">
+    <section className="relative bg-gurukul-navy-950 text-white min-h-[450px] sm:min-h-[490px] lg:min-h-[505px] xl:min-h-[540px] flex flex-col justify-center overflow-hidden">
       {/* Background slide image with cinematic overlay */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <img
@@ -143,7 +143,7 @@ export const HeroSection = ({ slides = [], institution = {} }) => {
       <div className="absolute -bottom-24 left-1/3 w-80 h-80 rounded-full bg-gurukul-gold-500/10 blur-3xl pointer-events-none" />
       <div className="absolute inset-0 opacity-[0.07] bg-[radial-gradient(#f97316_1px,transparent_1px)] [background-size:22px_22px] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14 sm:py-12 lg:py-14 relative z-10 w-full flex-1 flex items-center">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-14 sm:py-10 lg:py-12 relative z-10 w-full flex-1 flex items-center">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center w-full">
           
           {/* Left Column: Primary Hero Narrative & CTAs */}

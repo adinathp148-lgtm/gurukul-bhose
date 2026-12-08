@@ -1,6 +1,7 @@
 import React from 'react';
 import { Outlet, Link, useLocation } from 'react-router-dom';
 import { Navbar } from '../components/layout/Navbar';
+import { NoticeTicker } from '../components/common/NoticeTicker';
 import { Footer } from '../components/layout/Footer';
 import { Phone, Home, Building2, FileText, Compass } from 'lucide-react';
 import { WhatsAppIcon } from '../components/common/WhatsAppIcon';
@@ -58,6 +59,9 @@ export const PublicLayout = () => {
     <div className="min-h-screen flex flex-col bg-slate-50 relative pb-20 md:pb-0">
       {/* Main Top Navigation */}
       <Navbar />
+
+      {/* Auto-Scrolling Notice Ticker Banner (sits flush above every hero banner) */}
+      <NoticeTicker />
 
       {/* Main Page Body */}
       <main className="flex-1">

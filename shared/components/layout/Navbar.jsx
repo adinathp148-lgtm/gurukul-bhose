@@ -86,20 +86,6 @@ export const Navbar = ({ showAdminLink = true }) => {
     <header ref={navRef} className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200/80 transition-all">
       {/* Subtle top saffron-gold institutional accent bar */}
       <div className="h-1 w-full bg-gradient-to-r from-gurukul-navy-950 via-gurukul-saffron-500 to-gurukul-gold-400" />
-      {/* 0. Dynamic Website Announcement Bar */}
-      {websiteSettings?.announcementBar?.enabled && websiteSettings?.announcementBar?.text && (
-        <div className="bg-gradient-to-r from-gurukul-saffron-600 to-gurukul-saffron-500 text-white text-xs sm:text-sm py-2 px-4 font-semibold shadow-xs flex items-center justify-center text-center gap-2 flex-wrap">
-          <span className="leading-tight text-center">{websiteSettings.announcementBar.text}</span>
-          {websiteSettings.announcementBar.linkUrl && (
-            <Link 
-              to={websiteSettings.announcementBar.linkUrl} 
-              className="underline text-yellow-200 hover:text-white font-bold inline-flex items-center gap-1 shrink-0 text-center leading-tight"
-            >
-              <span>{websiteSettings.announcementBar.linkText || 'अधिक वाचा →'}</span>
-            </Link>
-          )}
-        </div>
-      )}
 
       {/* Main Navigation Bar */}
       <div className="w-full px-3 sm:px-4 lg:px-5 2xl:px-8">

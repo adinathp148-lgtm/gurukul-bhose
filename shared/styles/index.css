@@ -179,6 +179,34 @@
   animation-play-state: paused;
 }
 
+@keyframes notice-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.notice-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: notice-marquee 24s linear infinite;
+}
+
+.notice-marquee-track:hover,
+.notice-marquee-track:focus-within {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notice-marquee-track {
+    animation: none;
+    width: 100%;
+    justify-content: center;
+  }
+  .notice-marquee-duplicate {
+    display: none;
+  }
+}
+
 /* Prevent browser autofill from tinting background */
 input:-webkit-autofill,
 input:-webkit-autofill:hover, 
