@@ -51,7 +51,8 @@ export const ProgramCard = ({ program }) => {
     : rawImage;
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-soft hover:shadow-elevated hover:-translate-y-1 transition-all duration-300 flex flex-col group">
+    <div className="bg-white rounded-2xl border border-slate-200/90 hover:border-gurukul-saffron-300/80 overflow-hidden shadow-soft hover:shadow-elevated hover:-translate-y-1.5 transition-all duration-300 flex flex-col group relative">
+      <div className="h-0.5 w-full bg-gradient-to-r from-gurukul-saffron-500 via-gurukul-gold-400 to-gurukul-saffron-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
       <div className="h-48 sm:h-52 overflow-hidden relative bg-slate-100">
         <img
           src={displayImage}
@@ -60,10 +61,11 @@ export const ProgramCard = ({ program }) => {
           onError={(e) => { e.currentTarget.src = '/images/gallery/campus-slide-1.jpg'; }}
           className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-gurukul-navy-950/80 via-black/20 to-transparent"></div>
         {displayCategory && (
-          <span className="absolute bottom-3 left-4 text-[11px] font-bold bg-gurukul-saffron-600 text-white px-2.5 py-1 rounded shadow-sm">
-            {displayCategory}
+          <span className="absolute bottom-3 left-4 inline-flex items-center gap-1.5 text-[11px] font-bold bg-gurukul-navy-950/80 backdrop-blur-md border border-white/20 text-gurukul-gold-400 px-2.5 py-1 rounded-full shadow-sm">
+            <span className="w-1.5 h-1.5 rounded-full bg-gurukul-saffron-500 shrink-0" aria-hidden="true" />
+            <span>{displayCategory}</span>
           </span>
         )}
       </div>
@@ -96,13 +98,13 @@ export const ProgramCard = ({ program }) => {
         <div className="pt-6 mt-4 border-t border-slate-100 flex items-center justify-between">
           <Link
             to={program.slug}
-            className="text-xs font-bold text-gurukul-navy-900 hover:text-gurukul-saffron-600 flex items-center gap-1"
+            className="text-xs font-bold text-gurukul-navy-900 hover:text-gurukul-saffron-600 flex items-center gap-1 group/link"
           >
             <span>{isMarathi ? 'सविस्तर वाचा' : 'Read More'}</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <ArrowRight className="w-3.5 h-3.5 group-hover/link:translate-x-1 transition-transform" />
           </Link>
 
-          <Button to="/admission-enquiry" variant="primary" size="sm">
+          <Button to="/admission-enquiry" variant="primary" size="sm" className="btn-shimmer">
             {isMarathi ? 'प्रवेश चौकशी' : 'Apply'}
           </Button>
         </div>

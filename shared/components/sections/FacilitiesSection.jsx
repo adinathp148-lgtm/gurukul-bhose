@@ -1,6 +1,7 @@
 import React from 'react';
 import { Shield, Home, Utensils, Activity, FlaskConical, BookOpen } from 'lucide-react';
 import { useLanguage, translations } from '../../contexts/LanguageContext';
+import { SectionHeading } from '../common/MotionPrimitives';
 
 const iconMap = {
   Shield: Shield,
@@ -20,21 +21,15 @@ export const FacilitiesSection = ({ facilities = [] }) => {
 
   return (
     <section className="space-y-10">
-      <div className="text-center max-w-2xl mx-auto">
-        <span className="text-xs font-bold uppercase tracking-wider text-gurukul-saffron-600 block">
-          {isMarathi ? 'कॅम्पस सुविधा' : 'Campus Infrastructure & Facilities'}
-        </span>
-        <h2 className="text-2xl sm:text-3xl font-black text-gurukul-navy-900 mt-1">
-          {isMarathi 
-            ? 'विद्यार्थ्यांच्या सर्वांगीण विकासासाठी अत्याधुनिक पायाभूत सुविधा' 
-            : 'Cutting-Edge Infrastructure for Comprehensive Student Development'}
-        </h2>
-        <p className="text-xs sm:text-sm text-slate-600 mt-2">
-          {isMarathi 
-            ? '४ एकर निसर्गरम्य परिसर, सुरक्षित वसतिगृह, क्रीडांगण व सकस आहार' 
-            : '4-acre scenic safe campus, secure hostels, sports ground and hygienic nutritious meals'}
-        </p>
-      </div>
+      <SectionHeading
+        eyebrow={isMarathi ? 'कॅम्पस सुविधा' : 'Campus Infrastructure & Facilities'}
+        title={isMarathi 
+          ? 'विद्यार्थ्यांच्या सर्वांगीण विकासासाठी अत्याधुनिक पायाभूत सुविधा' 
+          : 'Cutting-Edge Infrastructure for Comprehensive Student Development'}
+        subtitle={isMarathi 
+          ? '४ एकर निसर्गरम्य परिसर, सुरक्षित वसतिगृह, क्रीडांगण व सकस आहार' 
+          : '4-acre scenic safe campus, secure hostels, sports ground and hygienic nutritious meals'}
+      />
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {facilities.map((fac) => {
@@ -48,7 +43,7 @@ export const FacilitiesSection = ({ facilities = [] }) => {
           return (
             <div
               key={facKey}
-              className="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-soft hover:shadow-elevated hover:-translate-y-1 transition-all duration-300 flex flex-col group"
+              className="bg-white rounded-2xl border border-slate-200/90 hover:border-gurukul-saffron-300/80 overflow-hidden shadow-soft hover:shadow-elevated hover:-translate-y-1.5 transition-all duration-300 flex flex-col group relative"
             >
               {imageSrc && (
                 <div className="h-48 overflow-hidden relative bg-slate-100">
@@ -59,7 +54,7 @@ export const FacilitiesSection = ({ facilities = [] }) => {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-gurukul-navy-950/70 via-black/15 to-transparent"></div>
-                  <div className="absolute bottom-3 left-3 w-10 h-10 rounded-xl bg-gradient-to-br from-gurukul-saffron-500 to-gurukul-saffron-600 text-white flex items-center justify-center shadow-lg ring-2 ring-white/30">
+                  <div className="absolute bottom-3 left-3 w-10 h-10 rounded-xl bg-gradient-to-br from-gurukul-saffron-500 to-gurukul-saffron-600 text-white flex items-center justify-center shadow-lg ring-2 ring-white/30 group-hover:scale-110 transition-transform duration-300">
                     <Icon className="w-5 h-5" />
                   </div>
                 </div>
@@ -75,6 +70,7 @@ export const FacilitiesSection = ({ facilities = [] }) => {
                   </p>
                 </div>
               </div>
+              <div className="h-0.5 w-full bg-gradient-to-r from-gurukul-saffron-500 via-gurukul-gold-400 to-gurukul-saffron-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             </div>
           );
         })}

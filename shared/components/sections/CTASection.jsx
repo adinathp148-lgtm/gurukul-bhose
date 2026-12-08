@@ -23,12 +23,13 @@ export const CTASection = ({
   const displaySubtitle = subtitle || defaultSubtitle;
 
   return (
-    <section className="bg-gradient-to-r from-gurukul-saffron-700 via-gurukul-saffron-600 to-orange-600 text-white rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden">
+    <section className="bg-gradient-to-r from-gurukul-saffron-700 via-gurukul-saffron-600 to-orange-600 text-white rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden border border-orange-400/30">
+      <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:18px_18px] pointer-events-none" />
       <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-white/10 transform skew-x-12 pointer-events-none" />
       <div className="absolute -left-20 -bottom-20 w-64 h-64 rounded-full bg-gurukul-gold-400/20 blur-3xl pointer-events-none" />
 
       <div className="relative z-10 max-w-4xl mx-auto text-center space-y-6">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/20 text-yellow-300 text-xs font-bold uppercase tracking-wider backdrop-blur-sm">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/20 text-yellow-300 text-xs font-bold uppercase tracking-wider backdrop-blur-sm border border-white/15">
           <ShieldCheck className="w-4 h-4" />
           <span>{isMarathi ? 'मर्यादित जागा शिल्लक' : 'Limited Seats Available - Apply Today'}</span>
         </div>
@@ -46,7 +47,7 @@ export const CTASection = ({
             to="/admission-enquiry"
             variant="secondary"
             size="lg"
-            className="w-full sm:w-auto bg-gurukul-navy-950 hover:bg-black text-white shadow-xl"
+            className="btn-shimmer w-full sm:w-auto bg-gurukul-navy-950 hover:bg-black text-white shadow-xl hover:-translate-y-0.5 transition-all"
           >
             <span>{isMarathi ? 'ऑनलाईन प्रवेश नोंदणी' : 'Apply Online for Admission'}</span>
             <ArrowRight className="w-4 h-4 ml-1.5" />
@@ -58,7 +59,7 @@ export const CTASection = ({
             rel="noopener noreferrer"
             variant="outline"
             size="lg"
-            className="w-full sm:w-auto bg-white text-slate-900 border-white hover:bg-slate-100"
+            className="w-full sm:w-auto bg-white text-slate-900 border-white hover:bg-slate-100 hover:-translate-y-0.5 transition-all shadow-lg"
           >
             <Download className="w-4 h-4 mr-1.5 text-gurukul-saffron-600" />
             <span>{isMarathi ? 'माहिती पत्रक' : 'Download Brochure'}</span>
@@ -66,9 +67,9 @@ export const CTASection = ({
 
           <a
             href={`tel:${phone}`}
-            className="inline-flex items-center gap-2 text-sm font-bold text-white hover:underline px-3 py-2"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 text-sm font-bold text-white bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 rounded-xl px-4 py-3 transition-all"
           >
-            <Phone className="w-4 h-4" />
+            <Phone className="w-4 h-4 text-yellow-300" />
             <span>{phone}</span>
           </a>
         </div>

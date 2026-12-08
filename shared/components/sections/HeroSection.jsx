@@ -117,7 +117,7 @@ export const HeroSection = ({ slides = [], institution = {} }) => {
   const primaryPhone = institution?.phones?.[0] || '9850449800';
 
   return (
-    <section className="relative bg-gurukul-navy-950 text-white min-h-[450px] sm:min-h-[490px] lg:min-h-[505px] xl:min-h-[540px] flex flex-col justify-center overflow-hidden">
+    <section className="relative bg-gurukul-navy-950 text-white min-h-[450px] sm:min-h-[490px] lg:min-h-[505px] xl:min-h-[540px] flex flex-col justify-center overflow-hidden border-b border-gurukul-saffron-500/20">
       {/* Background slide image with cinematic overlay */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <img
@@ -134,8 +134,8 @@ export const HeroSection = ({ slides = [], institution = {} }) => {
           }}
           className="w-full h-full object-cover object-center animate-subtleZoom"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-gurukul-navy-950/95 via-gurukul-navy-950/82 to-gurukul-navy-900/65" />
-        <div className="absolute inset-0 bg-gradient-to-t from-gurukul-navy-950/90 via-transparent to-gurukul-navy-950/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-gurukul-navy-950/95 via-gurukul-navy-950/80 to-gurukul-navy-900/55" />
+        <div className="absolute inset-0 bg-gradient-to-t from-gurukul-navy-950/90 via-gurukul-navy-950/20 to-gurukul-navy-950/45" />
       </div>
 
       {/* Subtle decorative glow accents */}
@@ -189,7 +189,7 @@ export const HeroSection = ({ slides = [], institution = {} }) => {
                 to={primaryLink}
                 variant="primary" 
                 size="md" 
-                className="w-full sm:w-auto shadow-lg shadow-orange-600/30 hover:shadow-orange-500/40 hover:-translate-y-0.5 transition-all !py-3 !px-5 sm:!px-6 text-xs sm:text-sm font-bold"
+                className="btn-shimmer w-full sm:w-auto shadow-lg shadow-orange-600/35 hover:shadow-orange-500/50 hover:-translate-y-0.5 transition-all !py-3 !px-5 sm:!px-6 text-xs sm:text-sm font-bold"
               >
                 <span>{currentText.ctaPrimaryText}</span>
                 <ArrowRight className="w-4 h-4 ml-1.5 shrink-0" />
@@ -245,8 +245,9 @@ export const HeroSection = ({ slides = [], institution = {} }) => {
 
           {/* Right Column: Glassmorphic Institutional Trust Card (Desktop) */}
           <div className="hidden lg:block lg:col-span-5">
-            <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-6 shadow-2xl space-y-5 relative overflow-hidden">
+            <div className="bg-white/10 backdrop-blur-xl border border-white/20 hover:border-white/30 transition-colors rounded-3xl p-6 shadow-2xl space-y-5 relative overflow-hidden">
               <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-gurukul-saffron-500 via-gurukul-gold-400 to-gurukul-saffron-500" />
+              <div className="absolute -right-12 -top-12 w-36 h-36 rounded-full bg-gurukul-gold-400/10 blur-2xl pointer-events-none" />
 
               <div className="flex items-center justify-between gap-3">
                 <div>
@@ -257,13 +258,13 @@ export const HeroSection = ({ slides = [], institution = {} }) => {
                     {isMarathi ? 'सैनिक पॅटर्न निवासी परंपरा' : 'Sainik Pattern Residential Legacy'}
                   </h2>
                 </div>
-                <div className="w-11 h-11 rounded-2xl bg-gurukul-saffron-500/20 border border-gurukul-saffron-400/40 flex items-center justify-center shrink-0">
+                <div className="w-11 h-11 rounded-2xl bg-gurukul-saffron-500/20 border border-gurukul-saffron-400/40 flex items-center justify-center shrink-0 shadow-lg shadow-orange-500/20 ring-1 ring-gurukul-gold-400/30">
                   <ShieldCheck className="w-6 h-6 text-gurukul-saffron-400" />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
-                <div className="p-3.5 rounded-2xl bg-slate-950/45 border border-white/10">
+                <div className="p-3.5 rounded-2xl bg-slate-950/45 hover:bg-slate-950/65 border border-white/10 hover:border-gurukul-gold-400/35 hover:-translate-y-0.5 transition-all duration-200">
                   <p className="text-2xl font-black text-gurukul-gold-400 leading-none">
                     {institution?.counters?.yearsOfExcellence || 15}+
                   </p>
@@ -271,7 +272,7 @@ export const HeroSection = ({ slides = [], institution = {} }) => {
                     {isMarathi ? 'वर्षे शैक्षणिक परंपरा' : 'Years of Excellence'}
                   </p>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-slate-950/45 border border-white/10">
+                <div className="p-3.5 rounded-2xl bg-slate-950/45 hover:bg-slate-950/65 border border-white/10 hover:border-gurukul-saffron-400/35 hover:-translate-y-0.5 transition-all duration-200">
                   <p className="text-2xl font-black text-gurukul-saffron-400 leading-none">
                     {institution?.counters?.happyStudents || 5000}+
                   </p>
@@ -279,7 +280,7 @@ export const HeroSection = ({ slides = [], institution = {} }) => {
                     {isMarathi ? 'यशस्वी विद्यार्थी व माजी सैनिक' : 'Successful Alumni'}
                   </p>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-slate-950/45 border border-white/10">
+                <div className="p-3.5 rounded-2xl bg-slate-950/45 hover:bg-slate-950/65 border border-white/10 hover:border-emerald-400/35 hover:-translate-y-0.5 transition-all duration-200">
                   <p className="text-2xl font-black text-emerald-400 leading-none">
                     {institution?.counters?.campusAcres || 4} {isMarathi ? 'एकर' : 'Acres'}
                   </p>
@@ -287,7 +288,7 @@ export const HeroSection = ({ slides = [], institution = {} }) => {
                     {isMarathi ? 'सुरक्षित CCTV कॅम्पस' : 'Safe CCTV Campus'}
                   </p>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-slate-950/45 border border-white/10">
+                <div className="p-3.5 rounded-2xl bg-slate-950/45 hover:bg-slate-950/65 border border-white/10 hover:border-sky-400/35 hover:-translate-y-0.5 transition-all duration-200">
                   <p className="text-2xl font-black text-sky-400 leading-none">1 : 30</p>
                   <p className="text-[11px] font-semibold text-slate-200 mt-1.5">
                     {isMarathi ? 'वर्गात वैयक्तिक लक्ष' : 'Personal Attention'}
@@ -353,22 +354,30 @@ export const HeroSection = ({ slides = [], institution = {} }) => {
             <ChevronLeft className="w-4 h-4" />
           </button>
           <div className="flex items-center gap-0.5 px-1">
-            {effectiveSlides.map((_, idx) => (
-              <button
-                key={idx}
-                type="button"
-                onClick={() => setCurrentSlideIndex(idx)}
-                className="min-w-[24px] min-h-[24px] p-1 flex items-center justify-center rounded-full"
-                title={`Slide ${idx + 1}`}
-                aria-label={`Slide ${idx + 1}`}
-              >
-                <span
-                  className={`block h-1.5 sm:h-2 rounded-full transition-all duration-300 ${
-                    idx === currentSlideIndex ? 'w-6 bg-gurukul-saffron-500' : 'w-2 bg-white/50 hover:bg-white/80'
-                  }`}
-                />
-              </button>
-            ))}
+            {effectiveSlides.map((_, idx) => {
+              const isCurrent = idx === currentSlideIndex;
+              return (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setCurrentSlideIndex(idx)}
+                  className="min-w-[24px] min-h-[24px] p-1 flex items-center justify-center rounded-full"
+                  title={`Slide ${idx + 1}`}
+                  aria-label={`Slide ${idx + 1}`}
+                >
+                  {isCurrent ? (
+                    <span className="relative block w-10 h-1.5 sm:h-2 rounded-full bg-white/25 overflow-hidden">
+                      <span
+                        key={currentSlideIndex}
+                        className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-gurukul-saffron-500 to-gurukul-gold-400 animate-hero-progress"
+                      />
+                    </span>
+                  ) : (
+                    <span className="block w-2 h-1.5 sm:h-2 rounded-full bg-white/50 hover:bg-white/80 transition-all duration-300" />
+                  )}
+                </button>
+              );
+            })}
           </div>
           <button
             type="button"
