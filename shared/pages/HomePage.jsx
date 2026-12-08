@@ -875,8 +875,24 @@ export const HomePage = () => {
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <ScrollReveal>
             <CTASection
-              title={homepageData?.admissionCTA?.heading || (isMarathi ? "चालू शैक्षणिक वर्षासाठी प्रवेश सुरू!" : "Admissions Open for Current Academic Session!")}
-              subtitle={homepageData?.admissionCTA?.description || (isMarathi ? "इ. १ ली ते १० वी मराठी व सेमी आणि ११ वी १२ वी आर्टस् व सायन्स सैनिक पॅटर्न निवासी शाळा व कॉलेज • नो डोनेशन, थेट प्रवेश" : "1st to 12th Std. Sainik Pattern Residential School & College • Direct Admission, No Donation")}
+              title={
+                isMarathi
+                  ? (homepageData?.admissionCTA?.heading || "चालू शैक्षणिक वर्षासाठी प्रवेश सुरू!")
+                  : (homepageData?.admissionCTA?.headingEn && !/[\u0900-\u097F]/.test(homepageData.admissionCTA.headingEn)
+                      ? homepageData.admissionCTA.headingEn
+                      : (homepageData?.admissionCTA?.heading && !/[\u0900-\u097F]/.test(homepageData.admissionCTA.heading)
+                          ? homepageData.admissionCTA.heading
+                          : "Admissions Open for Current Academic Session!"))
+              }
+              subtitle={
+                isMarathi
+                  ? (homepageData?.admissionCTA?.description || "इ. १ ली ते १० वी मराठी व सेमी आणि ११ वी १२ वी आर्टस् व सायन्स सैनिक पॅटर्न निवासी शाळा व कॉलेज • नो डोनेशन, थेट प्रवेश")
+                  : (homepageData?.admissionCTA?.descriptionEn && !/[\u0900-\u097F]/.test(homepageData.admissionCTA.descriptionEn)
+                      ? homepageData.admissionCTA.descriptionEn
+                      : (homepageData?.admissionCTA?.description && !/[\u0900-\u097F]/.test(homepageData.admissionCTA.description)
+                          ? homepageData.admissionCTA.description
+                          : "1st to 12th Std. Sainik Pattern Residential School & College • Direct Admission, No Donation"))
+              }
               brochureUrl={institution.brochureUrl}
               phone={primaryPhone}
             />

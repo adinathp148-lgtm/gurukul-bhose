@@ -23,10 +23,11 @@ export const CTASection = ({
   const displaySubtitle = subtitle || defaultSubtitle;
 
   return (
-    <section className="bg-gradient-to-r from-gurukul-saffron-700 via-gurukul-saffron-600 to-orange-600 text-white rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden border border-orange-400/30">
+    <section className="bg-gradient-to-br from-gurukul-saffron-700 via-gurukul-saffron-600 to-orange-600 text-white rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden border border-orange-400/30">
+      <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent pointer-events-none" />
       <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:18px_18px] pointer-events-none" />
-      <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-white/10 transform skew-x-12 pointer-events-none" />
-      <div className="absolute -left-20 -bottom-20 w-64 h-64 rounded-full bg-gurukul-gold-400/20 blur-3xl pointer-events-none" />
+      <div className="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-white/15 blur-3xl pointer-events-none" />
+      <div className="absolute -left-20 -bottom-20 w-72 h-72 rounded-full bg-gurukul-gold-400/20 blur-3xl pointer-events-none" />
 
       <div className="relative z-10 max-w-4xl mx-auto text-center space-y-6">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/20 text-yellow-300 text-xs font-bold uppercase tracking-wider backdrop-blur-sm border border-white/15">
