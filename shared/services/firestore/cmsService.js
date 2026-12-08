@@ -1156,6 +1156,50 @@ export const updateCMSContact = async (updates, user) => {
 // ----------------------------------------------------
 // 10. Website Settings & SEO Management
 // ----------------------------------------------------
+export const DEFAULT_ANNOUNCEMENT_BAR = {
+  enabled: true,
+  badgeText: 'सूचना',
+  badgeTextEn: 'Notice',
+  text: 'चालू शैक्षणिक वर्षामधील इयत्ता 5 वी ते 12 वी निवासी वर्गासाठी प्रवेश सुरु',
+  textEn: 'Admissions Open for 5th to 12th Std. Sainik Pattern Residential School & Junior College',
+  buttonText: 'प्रवेश अर्ज',
+  buttonTextEn: 'Apply Now',
+  linkText: 'प्रवेश अर्ज',
+  link: '/admission-enquiry',
+  linkUrl: '/admission-enquiry',
+  showButton: true,
+  includeUrgentNotices: true,
+  speed: 'normal' // 'slow' | 'normal' | 'fast'
+};
+
+export const normalizeAnnouncementBar = (raw = {}) => {
+  const src = raw && typeof raw === 'object' ? raw : {};
+  const merged = {
+    ...DEFAULT_ANNOUNCEMENT_BAR,
+    ...src
+  };
+  const resolvedButtonText =
+    src.buttonText !== undefined
+      ? src.buttonText
+      : (src.linkText !== undefined ? src.linkText : DEFAULT_ANNOUNCEMENT_BAR.buttonText);
+  const resolvedLink =
+    src.link !== undefined
+      ? src.link
+      : (src.linkUrl !== undefined ? src.linkUrl : DEFAULT_ANNOUNCEMENT_BAR.link);
+
+  return {
+    ...merged,
+    enabled: merged.enabled !== false,
+    showButton: merged.showButton !== false,
+    includeUrgentNotices: merged.includeUrgentNotices !== false,
+    speed: ['slow', 'normal', 'fast'].includes(merged.speed) ? merged.speed : 'normal',
+    buttonText: resolvedButtonText,
+    linkText: resolvedButtonText,
+    link: resolvedLink,
+    linkUrl: resolvedLink
+  };
+};
+
 export const getCMSWebsiteSettings = async () => {
   const defaultSettings = {
     websiteTitle: 'गुरुकुल भोसे | सैनिक पॅटर्न निवासी स्कूल व ज्युनिअर कॉलेज',
@@ -1163,12 +1207,7 @@ export const getCMSWebsiteSettings = async () => {
     logoUrl: '/gurukul-logo.png',
     faviconUrl: '/gurukul-logo.png',
     footerCopyright: `© ${new Date().getFullYear()} गुरुकुल भोसे. सर्व हक्क सुरक्षित. (All Rights Reserved)`,
-    announcementBar: {
-      enabled: false,
-      text: 'चालू शैक्षणिक वर्षामध्ये मर्यादित जागांवर प्रवेश सुरू आहेत.',
-      linkText: 'प्रवेश नोंदणी करा',
-      linkUrl: '/admission-enquiry'
-    },
+    announcementBar: { ...DEFAULT_ANNOUNCEMENT_BAR },
     maintenanceMode: {
       enabled: false,
       message: 'वेबसाईटचे काम सुरू आहे. कृपया थोड्या वेळाने भेट द्या.'
@@ -1179,19 +1218,41 @@ export const getCMSWebsiteSettings = async () => {
     try {
       const snap = await getDoc(doc(db, 'website_settings', 'general'));
       if (snap.exists()) {
-        return { ...defaultSettings, ...snap.data() };
+        const data = snap.data();
+        return {
+          ...defaultSettings,
+          ...data,
+          announcementBar: normalizeAnnouncementBar(data.announcementBar)
+        };
       }
     } catch (e) {
       console.warn('[CMSService] getSettings error:', e);
     }
   }
 
-  return getLocal('website_settings', defaultSettings);
+  const local = getLocal('website_settings', defaultSettings);
+  return {
+    ...defaultSettings,
+    ...local,
+    announcementBar: normalizeAnnouncementBar(local?.announcementBar)
+  };
 };
 
 export const updateCMSWebsiteSettings = async (updates, user) => {
   const current = await getCMSWebsiteSettings();
-  const merged = { ...current, ...updates, updatedAt: new Date().toISOString() };
+  const nextAnnouncementBar = updates?.announcementBar
+    ? normalizeAnnouncementBar({
+        ...(current.announcementBar || {}),
+        ...(updates.announcementBar || {})
+      })
+    : normalizeAnnouncementBar(current.announcementBar);
+
+  const merged = {
+    ...current,
+    ...updates,
+    announcementBar: nextAnnouncementBar,
+    updatedAt: new Date().toISOString()
+  };
   setLocal('website_settings', merged);
 
   if (isConfigured && db) {
@@ -1211,6 +1272,10 @@ export const updateCMSWebsiteSettings = async (updates, user) => {
     details: 'वेबसाईट मुख्य सेटिंग्स व मेटा माहिती बदलली (Updated Website Settings)',
     user
   });
+
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event('gurukul_content_updated'));
+  }
 
   return merged;
 };

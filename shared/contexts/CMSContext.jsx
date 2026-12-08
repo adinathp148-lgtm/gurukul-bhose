@@ -206,7 +206,14 @@ export const CMSProvider = ({ children }) => {
     })) : [];
   });
   const [contactInfo, setContactInfo] = useState(null);
-  const [websiteSettings, setWebsiteSettings] = useState(null);
+  const [websiteSettings, setWebsiteSettings] = useState(() => {
+    try {
+      const saved = localStorage.getItem('gurukul_cms_website_settings');
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
+  });
   const [seoSettings, setSeoSettings] = useState(null);
   const [activityLogs, setActivityLogs] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -265,7 +272,14 @@ export const CMSProvider = ({ children }) => {
       if (Array.isArray(nts) && nts.length > 0) setNotices(nts);
       if (Array.isArray(facs) && facs.length > 0) setFacilities(facs);
       if (cnt) setContactInfo(cnt);
-      if (sett) setWebsiteSettings(sett);
+      if (sett) {
+        setWebsiteSettings(sett);
+        try {
+          localStorage.setItem('gurukul_cms_website_settings', JSON.stringify(sett));
+        } catch {
+          // ignore storage quota errors
+        }
+      }
       if (seo) setSeoSettings(seo);
       if (Array.isArray(logs)) setActivityLogs(logs);
 
@@ -295,7 +309,7 @@ export const CMSProvider = ({ children }) => {
       loaded = true;
       loadAllCMSData();
     };
-    const timer = setTimeout(triggerSync, 4500);
+    const timer = setTimeout(triggerSync, 1200);
     const onInteract = () => triggerSync();
     window.addEventListener('pointerdown', onInteract, { once: true, passive: true });
     window.addEventListener('keydown', onInteract, { once: true, passive: true });
@@ -303,6 +317,26 @@ export const CMSProvider = ({ children }) => {
       clearTimeout(timer);
       window.removeEventListener('pointerdown', onInteract);
       window.removeEventListener('keydown', onInteract);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const syncSettingsFromStorage = () => {
+      try {
+        const saved = localStorage.getItem('gurukul_cms_website_settings');
+        if (saved) {
+          setWebsiteSettings(JSON.parse(saved));
+        }
+      } catch {
+        // ignore parse errors
+      }
+    };
+    window.addEventListener('storage', syncSettingsFromStorage);
+    window.addEventListener('gurukul_content_updated', syncSettingsFromStorage);
+    return () => {
+      window.removeEventListener('storage', syncSettingsFromStorage);
+      window.removeEventListener('gurukul_content_updated', syncSettingsFromStorage);
     };
   }, []);
 

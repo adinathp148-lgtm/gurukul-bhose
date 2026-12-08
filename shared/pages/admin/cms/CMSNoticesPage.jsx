@@ -26,6 +26,7 @@ import { useCMS } from '../../../contexts/CMSContext';
 import { useLanguage } from '../../../contexts/LanguageContext';
 import { uploadMediaFile, validateUploadFile } from '../../../services/storage/mediaUploadService';
 import { getPublicWebsiteUrl } from '../../../services/navigation/navigationUrls';
+import { NoticeBarEditorCard } from '../../../components/admin/NoticeBarEditorCard';
 
 const NOTICE_CATEGORIES = [
   { value: 'प्रवेश (Admission)', mr: 'प्रवेश (Admission)', mrShort: 'प्रवेश', en: 'Admission' },
@@ -287,6 +288,9 @@ export const CMSNoticesPage = () => {
           <span>{message.text}</span>
         </div>
       )}
+
+      {/* Top Scrolling Notice Bar Editor */}
+      <NoticeBarEditorCard />
 
       {/* Search & Filter Toolbar */}
       <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">

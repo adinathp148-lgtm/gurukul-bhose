@@ -125,8 +125,8 @@ export const CMSDashboardPage = () => {
     {
       title: isMarathi ? 'सूचना पत्रक (Notices & Bulletins)' : 'Notices & Bulletins',
       desc: isMarathi
-        ? 'महत्त्वाच्या सूचना, प्रवेश नोटिसा व PDF सर्क्युलर्स'
-        : 'Publish important notices, admission updates, and PDF circulars',
+        ? 'स्क्रोलिंग नोटीस बार, महत्त्वाच्या सूचना, प्रवेश नोटिसा व PDF सर्क्युलर्स'
+        : 'Edit scrolling notice bar, important notices, admission updates, and PDF circulars',
       path: '/admin/cms/notices',
       icon: Bell,
       count: isMarathi

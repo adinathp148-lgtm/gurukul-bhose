@@ -15,6 +15,8 @@ import { Link } from 'react-router-dom';
 import { useCMS } from '../../../contexts/CMSContext';
 import { useLanguage } from '../../../contexts/LanguageContext';
 import { uploadMediaFile, validateUploadFile } from '../../../services/storage/mediaUploadService';
+import { DEFAULT_ANNOUNCEMENT_BAR, normalizeAnnouncementBar } from '../../../services/firestore/cmsService';
+import { NoticeBarEditorCard } from '../../../components/admin/NoticeBarEditorCard';
 
 export const CMSSettingsPage = () => {
   const { websiteSettings, updateSettings, resetToDefaults } = useCMS();
@@ -35,12 +37,7 @@ export const CMSSettingsPage = () => {
     admissionStatus: 'open', // 'open' | 'closed'
     maintenanceMode: false,
     maintenanceMessage: 'वेबसाईटवर सध्या देखभाल काम सुरू आहे. कृपया काही वेळाने पुन्हा भेट द्या.',
-    announcementBar: {
-      enabled: true,
-      text: 'शैक्षणिक वर्ष २०२५-२६ करिता इ. ५ वी ते १२ वी सैनिक पॅटर्न निवासी प्रवेश सुरू आहेत!',
-      link: '/admission-enquiry',
-      buttonText: 'प्रवेश अर्ज करा'
-    },
+    announcementBar: { ...DEFAULT_ANNOUNCEMENT_BAR },
     footerCopyright: `© ${new Date().getFullYear()} गुरुकुल भोसे. सर्व हक्क सुरक्षित.`,
     registrationNo: 'शासन मान्यता क्र. : शिक्षण/२०१४/प्र.क्र.२२५/प्राशि-१'
   };
@@ -59,12 +56,10 @@ export const CMSSettingsPage = () => {
         websiteName: websiteSettings.websiteName || websiteSettings.websiteTitle || prev.websiteName,
         maintenanceMode: isMaint,
         maintenanceMessage: websiteSettings.maintenanceMessage || websiteSettings.maintenanceMode?.message || prev.maintenanceMessage,
-        announcementBar: {
+        announcementBar: normalizeAnnouncementBar({
           ...prev.announcementBar,
-          ...(websiteSettings.announcementBar || {}),
-          buttonText: websiteSettings.announcementBar?.buttonText || websiteSettings.announcementBar?.linkText || prev.announcementBar.buttonText,
-          link: websiteSettings.announcementBar?.link || websiteSettings.announcementBar?.linkUrl || prev.announcementBar.link
-        }
+          ...(websiteSettings.announcementBar || {})
+        })
       }));
     }
   }, [websiteSettings]);
@@ -362,74 +357,11 @@ export const CMSSettingsPage = () => {
           </div>
         </div>
 
-        {/* Section 2: Announcement Bar */}
-        <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-            <h2 className="text-base font-bold text-gurukul-navy-900 flex items-center gap-2">
-              <Megaphone className="w-5 h-5 text-gurukul-saffron-600" />
-              <span>{isMarathi ? 'वेबसाईट शीर्ष सूचना पट्टी (Top Announcement Bar)' : 'Top Announcement Bar'}</span>
-            </h2>
-            <label className="relative inline-flex items-center cursor-pointer">
-              <input
-                type="checkbox"
-                checked={formData.announcementBar?.enabled !== false}
-                onChange={(e) => setFormData(prev => ({
-                  ...prev,
-                  announcementBar: { ...prev.announcementBar, enabled: e.target.checked }
-                }))}
-                className="sr-only peer"
-              />
-              <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-gurukul-saffron-600"></div>
-            </label>
-          </div>
-
-          <div>
-            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-              {isMarathi ? 'सूचना मजकूर (Announcement Headline)' : 'Announcement Headline'}
-            </label>
-            <input
-              type="text"
-              value={formData.announcementBar?.text || ''}
-              onChange={(e) => setFormData(prev => ({
-                ...prev,
-                announcementBar: { ...prev.announcementBar, text: e.target.value }
-              }))}
-              placeholder={isMarathi ? 'उदा. शैक्षणिक वर्ष २०२५-२६ करिता प्रवेश सुरू...' : 'e.g. Admissions open for the current academic year...'}
-              className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white outline-none"
-            />
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                {isMarathi ? 'बटन मजकूर (Button Text)' : 'Button Text'}
-              </label>
-              <input
-                type="text"
-                value={formData.announcementBar?.buttonText || 'प्रवेश अर्ज करा'}
-                onChange={(e) => setFormData(prev => ({
-                  ...prev,
-                  announcementBar: { ...prev.announcementBar, buttonText: e.target.value }
-                }))}
-                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white outline-none"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                {isMarathi ? 'बटन लिंक (Target Link)' : 'Target Link'}
-              </label>
-              <input
-                type="text"
-                value={formData.announcementBar?.link || '/admission-enquiry'}
-                onChange={(e) => setFormData(prev => ({
-                  ...prev,
-                  announcementBar: { ...prev.announcementBar, link: e.target.value }
-                }))}
-                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white outline-none"
-              />
-            </div>
-          </div>
-        </div>
+        {/* Section 2: Scrolling Notice Bar */}
+        <NoticeBarEditorCard
+          value={formData.announcementBar}
+          onChange={(nextBar) => setFormData(prev => ({ ...prev, announcementBar: nextBar }))}
+        />
 
         {/* Section 3: Admissions & Maintenance Controls */}
         <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
