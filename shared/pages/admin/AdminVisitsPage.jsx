@@ -287,6 +287,13 @@ export const AdminVisitsPage = () => {
               className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-gurukul-saffron-500 bg-white"
             >
               <option value="ALL">{isMarathi ? 'सर्व इयत्ता (All Classes)' : 'All Classes'}</option>
+              <option value="Nursery">Nursery</option>
+              <option value="LKG">LKG</option>
+              <option value="UKG">UKG</option>
+              <option value="इ. 1 ली (1st Std)">1st Standard</option>
+              <option value="इ. 2 री (2nd Std)">2nd Standard</option>
+              <option value="इ. 3 री (3rd Std)">3rd Standard</option>
+              <option value="इ. 4 थी (4th Std)">4th Standard</option>
               <option value="इ. 5 वी (5th Standard)">5th Standard</option>
               <option value="इ. 8 वी (8th Standard)">8th Standard</option>
               <option value="इ. 11 वी सायन्स (11th Science)">11th Science</option>

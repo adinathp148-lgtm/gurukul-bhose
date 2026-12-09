@@ -78,6 +78,13 @@ export const AdminEnquiriesPage = () => {
   // Available Filter Options
   const classOptions = [
     'ALL',
+    'Nursery',
+    'LKG',
+    'UKG',
+    'इ. 1 ली',
+    'इ. 2 री',
+    'इ. 3 री',
+    'इ. 4 थी',
     'इ. 5 वी',
     'इ. 6 वी',
     'इ. 7 वी',

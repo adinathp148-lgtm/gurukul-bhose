@@ -162,7 +162,11 @@ export const LeadsPage = () => {
       const matchesSource = sourceFilter === 'ALL' || src === sourceFilter;
 
       const cls = l.admissionClass || '';
-      const matchesClass = classFilter === 'ALL' || cls.includes(classFilter) || cls === classFilter;
+      const matchesClass = classFilter === 'ALL' || (
+        /^\d+$/.test(classFilter)
+          ? new RegExp(`(^|\\D)${classFilter}(\\D|$)`).test(cls)
+          : cls.toLowerCase().includes(classFilter.toLowerCase())
+      );
 
       const yr = l.academicYear || '2026-2027';
       const matchesYear = yearFilter === 'ALL' || yr === yearFilter;
@@ -592,6 +596,13 @@ export const LeadsPage = () => {
               className="w-full text-xs px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-gurukul-saffron-500 focus:outline-none bg-white font-medium min-w-0"
             >
               <option value="ALL">{isMarathi ? 'सर्व इयत्ता (All Classes)' : 'All Classes'}</option>
+              <option value="Nursery">{isMarathi ? 'Nursery (नर्सरी)' : 'Nursery'}</option>
+              <option value="LKG">{isMarathi ? 'LKG (एल.के.जी.)' : 'LKG'}</option>
+              <option value="UKG">{isMarathi ? 'UKG (यु.के.जी.)' : 'UKG'}</option>
+              <option value="1">{isMarathi ? 'इ. 1 ली (1st Standard)' : 'Class 1st'}</option>
+              <option value="2">{isMarathi ? 'इ. 2 री (2nd Standard)' : 'Class 2nd'}</option>
+              <option value="3">{isMarathi ? 'इ. 3 री (3rd Standard)' : 'Class 3rd'}</option>
+              <option value="4">{isMarathi ? 'इ. 4 थी (4th Standard)' : 'Class 4th'}</option>
               <option value="5">{isMarathi ? 'इ. 5 वी (5th Standard)' : 'Class 5th'}</option>
               <option value="6">{isMarathi ? 'इ. 6 वी (6th Standard)' : 'Class 6th'}</option>
               <option value="7">{isMarathi ? 'इ. 7 वी (7th Standard)' : 'Class 7th'}</option>
@@ -1090,6 +1101,13 @@ export const LeadsPage = () => {
                   onChange={(e) => setNewLeadForm({ ...newLeadForm, admissionClass: e.target.value })}
                   className="w-full text-xs px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-gurukul-saffron-500 focus:outline-none bg-white font-bold"
                 >
+                  <option value="Nursery">{isMarathi ? 'Nursery (नर्सरी) - प्री-प्रायमरी' : 'Nursery (Pre-Primary)'}</option>
+                  <option value="LKG">{isMarathi ? 'LKG (एल.के.जी.) - प्री-प्रायमरी' : 'LKG (Pre-Primary)'}</option>
+                  <option value="UKG">{isMarathi ? 'UKG (यु.के.जी.) - प्री-प्रायमरी' : 'UKG (Pre-Primary)'}</option>
+                  <option value="इ. 1 ली (1st Std)">{isMarathi ? 'इ. 1 ली (1st Std) - प्राथमिक' : 'Std. 1st (Primary)'}</option>
+                  <option value="इ. 2 री (2nd Std)">{isMarathi ? 'इ. 2 री (2nd Std) - प्राथमिक' : 'Std. 2nd (Primary)'}</option>
+                  <option value="इ. 3 री (3rd Std)">{isMarathi ? 'इ. 3 री (3rd Std) - प्राथमिक' : 'Std. 3rd (Primary)'}</option>
+                  <option value="इ. 4 थी (4th Std)">{isMarathi ? 'इ. 4 थी (4th Std) - प्राथमिक' : 'Std. 4th (Primary)'}</option>
                   <option value="इ. 5 वी (5th Std)">{isMarathi ? 'इ. 5 वी (5th Std) - सैनिक पॅटर्न निवासी' : 'Std. 5th - Sainik Pattern Residential'}</option>
                   <option value="इ. 6 वी (6th Std)">{isMarathi ? 'इ. 6 वी (6th Std) - सैनिक पॅटर्न निवासी' : 'Std. 6th - Sainik Pattern Residential'}</option>
                   <option value="इ. 7 वी (7th Std)">{isMarathi ? 'इ. 7 वी (7th Std) - सैनिक पॅटर्न निवासी' : 'Std. 7th - Sainik Pattern Residential'}</option>
