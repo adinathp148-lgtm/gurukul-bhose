@@ -10,11 +10,23 @@ export const ContactInfoSection = ({ institution = institutionInfo }) => {
     ? institution.phones.join(' / ')
     : '9850449800 / 9850449808 / 7020260968';
 
-  const formattedAddress = typeof institution?.address === 'object'
-    ? `${institution.address.line1 || ''}, ${institution.address.landmark ? institution.address.landmark + ', ' : ''}${institution.address.taluka ? (isMarathi ? 'ता. ' : 'Tal. ') + institution.address.taluka + ', ' : ''}${institution.address.district ? (isMarathi ? 'जि. ' : 'Dist. ') + institution.address.district : ''} ${institution.address.pincode ? '- ' + institution.address.pincode : ''}`
-    : (institution?.address || (isMarathi ? 'दंडोबा डोंगर पायथ्याला, यल्लामा मंदिर जवळ, मिरज-पंढरपूर हायवे लगत, भोसे, ता. मिरज, जि. सांगली.' : 'Foothills of Dandoba, Near Yallamma Temple, Miraj-Pandharpur Highway, Bhose, Tal. Miraj, Dist. Sangli.'));
+  const hasDevanagari = (str) => typeof str === 'string' && /[\u0900-\u097F]/.test(str);
 
-  const workingHours = institution?.workingHours || institution?.officeHours || (isMarathi ? 'सोमवार - रविवार: ९ AM - ५ PM (७ दिवस सुरू)' : 'Monday - Sunday: 9:00 AM - 5:00 PM (All 7 Days Open)');
+  const defaultAddressMr = 'दंडोबा डोंगर पायथ्याला, यल्लामा मंदिर जवळ, मिरज-पंढरपूर हायवे लगत, नायरा पेट्रोल पंपाच्या मागे, भोसे, तालुका- मिरज, जिल्हा-सांगली.';
+  const defaultAddressEn = 'Foothills of Dandoba, Near Yallamma Temple, Adjacent to Miraj-Pandharpur Highway, Behind Nayara Petrol Pump, Bhose, Tal. Miraj, Dist. Sangli.';
+
+  const rawAddress = typeof institution?.address === 'object' && institution?.address !== null
+    ? `${institution.address.line1 || ''}${institution.address.landmark ? ', ' + institution.address.landmark : ''}${institution.address.taluka ? (isMarathi ? ', ता. ' : ', Tal. ') + institution.address.taluka : ''}${institution.address.district ? (isMarathi ? ', जि. ' : ', Dist. ') + institution.address.district : ''}${institution.address.pincode ? ' - ' + institution.address.pincode : ''}`.replace(/^,\s*/, '')
+    : (institution?.address || '');
+
+  const formattedAddress = isMarathi
+    ? (rawAddress || defaultAddressMr)
+    : (institution?.addressEn || (rawAddress && !hasDevanagari(rawAddress) ? rawAddress : defaultAddressEn));
+
+  const rawHours = institution?.workingHours || institution?.officeHours || '';
+  const workingHours = isMarathi
+    ? (rawHours ? rawHours.replace(/\s*\(Opened All 7 Days\)/i, ' (७ दिवस सुरू)') : 'सोमवार ते रविवार: सकाळी ९:०० ते संध्याकाळी ५:०० (७ दिवस सुरू)')
+    : (institution?.workingHoursEn || (rawHours && !hasDevanagari(rawHours) ? rawHours : 'Monday - Sunday: 9:00 AM - 5:00 PM (Open All 7 Days)'));
   const mapUrl = institution?.googleMapsUrl || 'https://maps.google.com/?q=Gurukul+Vidyamandir+Bhose+Miraj+Sangli+Maharashtra';
   const defaultSafeMapEmbed = 'https://maps.google.com/maps?q=Gurukul+Vidyamandir+Bhose+Miraj+Sangli+Maharashtra&t=&z=14&ie=UTF8&iwloc=&output=embed';
   const rawMapEmbed = institution?.mapEmbedUrl || '';

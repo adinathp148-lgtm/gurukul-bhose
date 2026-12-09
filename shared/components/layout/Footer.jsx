@@ -65,19 +65,39 @@ export const Footer = ({ showStaffLink = true }) => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const formattedAddress = typeof institution?.address === 'object'
-    ? `${institution.address.line1 || ''}, ${institution.address.landmark ? institution.address.landmark + ', ' : ''}${institution.address.taluka ? 'ता. ' + institution.address.taluka + ', ' : ''}${institution.address.district ? 'जि. ' + institution.address.district : ''} ${institution.address.pincode ? '- ' + institution.address.pincode : ''}`
-    : (institution?.address || 'दंडोबा डोंगर पायथ्याला, यल्लामा मंदिर जवळ, मिरज-पंढरपूर हायवे लगत, नायरा पेट्रोल पंपाच्या मागे, भोसे, ता. मिरज, जि. सांगली.');
+  const hasDevanagari = (str) => typeof str === 'string' && /[\u0900-\u097F]/.test(str);
+
+  const defaultAddressMr = 'दंडोबा डोंगर पायथ्याला, यल्लामा मंदिर जवळ, मिरज-पंढरपूर हायवे लगत, नायरा पेट्रोल पंपाच्या मागे, भोसे, तालुका- मिरज, जिल्हा-सांगली.';
+  const defaultAddressEn = 'Foothills of Dandoba, Near Yallamma Temple, Adjacent to Miraj-Pandharpur Highway, Behind Nayara Petrol Pump, Bhose, Tal. Miraj, Dist. Sangli.';
+
+  const rawAddress = typeof institution?.address === 'object' && institution?.address !== null
+    ? `${institution.address.line1 || ''}${institution.address.landmark ? ', ' + institution.address.landmark : ''}${institution.address.taluka ? (isMarathi ? ', ता. ' : ', Tal. ') + institution.address.taluka : ''}${institution.address.district ? (isMarathi ? ', जि. ' : ', Dist. ') + institution.address.district : ''}${institution.address.pincode ? ' - ' + institution.address.pincode : ''}`.replace(/^,\s*/, '')
+    : (institution?.address || '');
+
+  const formattedAddress = isMarathi
+    ? (rawAddress || defaultAddressMr)
+    : (institution?.addressEn || (rawAddress && !hasDevanagari(rawAddress) ? rawAddress : defaultAddressEn));
 
   const formattedPhones = Array.isArray(institution?.phones) && institution.phones.length > 0
     ? institution.phones.join(' / ')
-    : '९८५०४४९८०० / ९८५०४४९८०८ / ७०२०२६०९६८';
+    : (isMarathi ? '९८५०४४९८०० / ९८५०४४९८०८ / ७०२०२६०९६८' : '9850449800 / 9850449808 / 7020260968');
 
   const footerEmail = institution?.email || 'contact@gurukulbhose.com';
-  const workingHours = institution?.workingHours || 'सोमवार - रविवार: ९ AM - ५ PM (७ दिवस सुरू)';
-  const copyrightText = websiteSettings?.footerCopyright || (isMarathi 
-    ? `© ${new Date().getFullYear()} गुरुकुल विद्यामंदिर व गुरुकुल जुनियर कॉलेज, भोसे. सर्व हक्क राखीव.`
-    : `© ${new Date().getFullYear()} Gurukul Vidyamandir & Gurukul Junior College, Bhose. All rights reserved.`);
+  const rawHours = institution?.workingHours || institution?.officeHours || '';
+  const workingHours = isMarathi
+    ? (rawHours ? rawHours.replace(/\s*\(Opened All 7 Days\)/i, ' (७ दिवस सुरू)') : 'सोमवार ते रविवार: सकाळी ९:०० ते संध्याकाळी ५:०० (७ दिवस सुरू)')
+    : (institution?.workingHoursEn || (rawHours && !hasDevanagari(rawHours) ? rawHours : 'Monday - Sunday: 9:00 AM - 5:00 PM (Open All 7 Days)'));
+
+  const taglineText = isMarathi
+    ? (institution?.tagline || 'विद्यामंदिर व ज्युनिअर कॉलेज')
+    : (institution?.taglineEn || (institution?.tagline && !hasDevanagari(institution.tagline) ? institution.tagline : 'Vidyamandir & Junior College'));
+
+  const rawCopyright = websiteSettings?.footerCopyright;
+  const copyrightText = isMarathi
+    ? (rawCopyright || `© ${new Date().getFullYear()} गुरुकुल विद्यामंदिर व गुरुकुल जुनियर कॉलेज, भोसे. सर्व हक्क राखीव.`)
+    : (websiteSettings?.footerCopyrightEn || (rawCopyright && !hasDevanagari(rawCopyright)
+      ? rawCopyright
+      : `© ${new Date().getFullYear()} Gurukul Vidyamandir & Gurukul Junior College, Bhose. All rights reserved.`));
 
   return (
     <footer className="bg-gurukul-navy-950 text-slate-300 relative border-t-4 border-gurukul-saffron-500">
@@ -105,7 +125,7 @@ export const Footer = ({ showStaffLink = true }) => {
               <div>
                 <h2 className="font-bold text-white text-base">{isMarathi ? 'गुरुकुल भोसे' : 'Gurukul Bhose'}</h2>
                 <p className="text-xs text-gurukul-saffron-400 font-medium">
-                  {institution?.tagline || (isMarathi ? 'विद्यामंदिर व ज्युनिअर कॉलेज' : 'Vidyamandir & Junior College')}
+                  {taglineText}
                 </p>
               </div>
             </div>

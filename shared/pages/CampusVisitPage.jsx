@@ -545,7 +545,11 @@ export const CampusVisitPage = () => {
             <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="text-xs text-slate-500 flex items-center gap-1.5">
                 <MapPin className="w-4 h-4 text-gurukul-saffron-500 shrink-0" />
-                <span>{institution?.address?.taluka ? `भोसे (ता. ${institution.address.taluka}, सांगली)` : 'भोसे (ता. मिरज, जि. सांगली)'}</span>
+                <span>
+                  {isMarathi
+                    ? (institution?.address?.taluka ? `भोसे (ता. ${institution.address.taluka}, सांगली)` : 'भोसे (ता. मिरज, जि. सांगली)')
+                    : 'Bhose (Tal. Miraj, Dist. Sangli)'}
+                </span>
               </div>
 
               <button

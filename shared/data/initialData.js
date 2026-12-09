@@ -3,11 +3,15 @@
 
 export const institutionInfo = {
   name: "गुरुकुल विद्यामंदिर व गुरुकुल जुनियर कॉलेज, भोसे",
+  nameEn: "Gurukul Vidyamandir & Gurukul Junior College, Bhose",
   tagline: "इ. 5 वी ते 12 वी सैनिक पॅटर्न निवासी स्कूल व कॉलेज",
+  taglineEn: "1st to 12th Std. Sainik Pattern Residential School & College",
   address: "दंडोबा डोंगर पायथ्याला, यल्लामा मंदिर जवळ, मिरज-पंढरपूर हायवे लगत, नायरा पेट्रोल पंपाच्या मागे, भोसे, तालुका- मिरज, जिल्हा-सांगली.",
+  addressEn: "Foothills of Dandoba, Near Yallamma Temple, Adjacent to Miraj-Pandharpur Highway, Behind Nayara Petrol Pump, Bhose, Tal. Miraj, Dist. Sangli.",
   phones: ["9850449800", "9850449808", "7020260968"],
   email: "contact@gurukulbhose.com",
-  workingHours: "सोमवार ते रविवार: सकाळी ९:०० ते संध्याकाळी ५:०० (Opened All 7 Days)",
+  workingHours: "सोमवार ते रविवार: सकाळी ९:०० ते संध्याकाळी ५:०० (७ दिवस सुरू)",
+  workingHoursEn: "Monday - Sunday: 9:00 AM - 5:00 PM (Open All 7 Days)",
   brochureUrl: "https://bit.ly/3mUeaH6",
   youtubeUrl: "https://bit.ly/3Tm7MEw",
   facebookUrl: "https://www.facebook.com/GurukulBhose/",
