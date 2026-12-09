@@ -224,12 +224,24 @@ test('Phase 9.6: Dynamic CRM Reports Generation Engine', async () => {
   assert.equal(reports.last7Days.length, 7);
   assert.equal(reports.last7Days[reports.last7Days.length - 1].enquiries, 3);
 
-  // Verify Class-wise report structure
+  // Verify Class-wise report structure (includes 1st–4th standards before 5th)
   assert.ok(Array.isArray(reports.classWiseReport));
+  const classNames = reports.classWiseReport.map(c => c.className);
+  assert.deepEqual(classNames.slice(0, 5), ['इ. 1 ली', 'इ. 2 री', 'इ. 3 री', 'इ. 4 थी', 'इ. 5 वी']);
   const class5 = reports.classWiseReport.find(c => c.className === 'इ. 5 वी');
   assert.ok(class5);
   assert.equal(class5.totalEnquiries, 2);
   assert.equal(class5.converted, 1);
+
+  // Verify 1st–4th normalization rolls up variants into canonical class buckets
+  const normReports = generateCRMReports({
+    leads: [{ admissionClass: 'इ. 1 ली (1st Std)', status: 'Converted' }]
+  });
+  const class1 = normReports.classWiseReport.find(c => c.className === 'इ. 1 ली');
+  assert.ok(class1);
+  assert.equal(class1.classNameEn, '1st Standard');
+  assert.equal(class1.totalEnquiries, 1);
+  assert.equal(class1.converted, 1);
 
   // Verify Telecaller Performance report
   assert.ok(Array.isArray(reports.telecallerReport));

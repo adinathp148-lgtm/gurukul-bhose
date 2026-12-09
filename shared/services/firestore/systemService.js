@@ -439,6 +439,10 @@ export const generateCRMReports = ({
   // 4. Class-wise Enquiries Report
   const classBreakdown = {};
   const standardClasses = [
+    'इ. 1 ली',
+    'इ. 2 री',
+    'इ. 3 री',
+    'इ. 4 थी',
     'इ. 5 वी',
     'इ. 6 वी',
     'इ. 7 वी',
@@ -451,12 +455,58 @@ export const generateCRMReports = ({
     'इ. 12 वी (आर्ट्स)'
   ];
 
+  const CLASS_NAME_EN = {
+    'इ. 1 ली': '1st Standard',
+    'इ. 2 री': '2nd Standard',
+    'इ. 3 री': '3rd Standard',
+    'इ. 4 थी': '4th Standard',
+    'इ. 5 वी': '5th Standard',
+    'इ. 6 वी': '6th Standard',
+    'इ. 7 वी': '7th Standard',
+    'इ. 8 वी': '8th Standard',
+    'इ. 9 वी': '9th Standard',
+    'इ. 10 वी': '10th Standard',
+    'इ. 11 वी (सायन्स)': '11th Science',
+    'इ. 12 वी (सायन्स)': '12th Science',
+    'इ. 11 वी (आर्ट्स)': '11th Arts',
+    'इ. 12 वी (आर्ट्स)': '12th Arts'
+  };
+
   standardClasses.forEach(c => {
     classBreakdown[c] = { total: 0, converted: 0, interested: 0 };
   });
 
+  const normalizeReportClass = (raw) => {
+    if (!raw) return 'इ. 5 वी';
+    if (classBreakdown[raw]) return raw;
+    const s = String(raw).trim().toLowerCase();
+    // Do not collapse multi-grade range strings (e.g. "इ. 1 ली ते 4 थी" / "1st to 4th") into a single grade
+    if (/(?:ते|\bto\b|\d+\s*-\s*\d+)/i.test(s) && !/(?:11|12|११|१२)/.test(s)) {
+      return raw;
+    }
+    const isArts = s.includes('आर्ट') || s.includes('arts') || s.includes('defence');
+    const isScience = s.includes('सायन्स') || s.includes('science') || s.includes('pcmb');
+    if (/(?:^|[^\d])(12|१२)(?:[^\d]|$)/.test(s)) {
+      return isArts ? 'इ. 12 वी (आर्ट्स)' : (isScience ? 'इ. 12 वी (सायन्स)' : raw);
+    }
+    if (/(?:^|[^\d])(11|११)(?:[^\d]|$)/.test(s)) {
+      return isArts ? 'इ. 11 वी (आर्ट्स)' : (isScience ? 'इ. 11 वी (सायन्स)' : raw);
+    }
+    if (/(?:^|[^\d])(10|१०)(?:[^\d]|$)/.test(s)) return 'इ. 10 वी';
+    if (/(?:^|[^\d])(9|९)(?:[^\d]|$)/.test(s)) return 'इ. 9 वी';
+    if (/(?:^|[^\d])(8|८)(?:[^\d]|$)/.test(s)) return 'इ. 8 वी';
+    if (/(?:^|[^\d])(7|७)(?:[^\d]|$)/.test(s)) return 'इ. 7 वी';
+    if (/(?:^|[^\d])(6|६)(?:[^\d]|$)/.test(s)) return 'इ. 6 वी';
+    if (/(?:^|[^\d])(5|५)(?:[^\d]|$)/.test(s)) return 'इ. 5 वी';
+    if (/(?:^|[^\d])(4|४)(?:[^\d]|$)/.test(s)) return 'इ. 4 थी';
+    if (/(?:^|[^\d])(3|३)(?:[^\d]|$)/.test(s)) return 'इ. 3 री';
+    if (/(?:^|[^\d])(2|२)(?:[^\d]|$)/.test(s)) return 'इ. 2 री';
+    if (/(?:^|[^\d])(1|१)(?:[^\d]|$)/.test(s)) return 'इ. 1 ली';
+    return raw;
+  };
+
   leads.forEach(l => {
-    const cls = l.admissionClass || l.applyingClass || 'इ. 5 वी';
+    const cls = normalizeReportClass(l.admissionClass || l.applyingClass || 'इ. 5 वी');
     if (!classBreakdown[cls]) {
       classBreakdown[cls] = { total: 0, converted: 0, interested: 0 };
     }
@@ -467,6 +517,7 @@ export const generateCRMReports = ({
 
   const classWiseReport = Object.keys(classBreakdown).map(cls => ({
     className: cls,
+    classNameEn: CLASS_NAME_EN[cls] || cls,
     totalEnquiries: classBreakdown[cls].total,
     interested: classBreakdown[cls].interested,
     converted: classBreakdown[cls].converted,

@@ -51,7 +51,7 @@ export const AdminReportsPage = () => {
   const exportClassWiseCSV = () => {
     const headers = ['इयत्ता (Class)', 'एकूण चौकशी (Total Enquiries)', 'इच्छुक पालक (Interested)', 'निश्चित प्रवेश (Admissions)', 'यश टक्केवारी (Conversion Rate)'];
     const rows = (reports.classWiseReport || []).map(c => [
-      c.className,
+      isMarathi ? c.className : (c.classNameEn || c.className),
       c.totalEnquiries,
       c.interested,
       c.converted,
@@ -310,7 +310,9 @@ export const AdminReportsPage = () => {
               <tbody className="divide-y divide-slate-100">
                 {(reports.classWiseReport || []).map((c, idx) => (
                   <tr key={idx} className="hover:bg-slate-50">
-                    <td className="py-3.5 px-4 font-bold text-slate-900">{c.className}</td>
+                    <td className="py-3.5 px-4 font-bold text-slate-900">
+                      {isMarathi ? c.className : (c.classNameEn || c.className)}
+                    </td>
                     <td className="py-3.5 px-4 text-center font-bold text-slate-800">{c.totalEnquiries}</td>
                     <td className="py-3.5 px-4 text-center font-semibold text-amber-600">{c.interested}</td>
                     <td className="py-3.5 px-4 text-center font-bold text-emerald-600">{c.converted}</td>
