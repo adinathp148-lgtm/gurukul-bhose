@@ -263,8 +263,8 @@ export const AdmissionEnquiryPage = () => {
         badge={isMarathi ? 'चालू शैक्षणिक वर्ष 2026-2027 प्रवेश' : 'Admissions Open 2026-2027'}
         title={isMarathi ? 'ऑनलाईन प्रवेश नोंदणी व चौकशी अर्ज' : 'Online Admission Registration & Enquiry'}
         subtitle={isMarathi
-          ? 'इ. १ ली ते १० वी (सैनिक पॅटर्न निवासी) व ११ वी - १२ वी सायन्स / आर्टस् (डिफेन्स तयारी) प्रवेशासाठी थेट अर्ज करा'
-          : 'Apply directly for Classes 1st to 10th (Sainik Pattern Residential) & 11th–12th Science / Arts (Defence Prep)'}
+          ? 'प्री-प्रायमरी (Nursery, LKG, UKG), इ. १ ली ते १० वी (सैनिक पॅटर्न निवासी) व ११ वी - १२ वी सायन्स / आर्टस् (डिफेन्स तयारी) प्रवेशासाठी थेट अर्ज करा'
+          : 'Apply directly for Pre-Primary (Nursery, LKG, UKG), Classes 1st to 10th (Sainik Pattern Residential) & 11th–12th Science / Arts (Defence Prep)'}
         breadcrumbs={[{ label: isMarathi ? 'प्रवेश नोंदणी अर्ज' : 'Admission Enquiry' }]}
       />
 
@@ -289,6 +289,10 @@ export const AdmissionEnquiryPage = () => {
                 <div className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-gurukul-saffron-500 shrink-0 mt-0.5" />
                   <span><strong>कोणतीही देणगी नाही (No Donation):</strong> १००% पारदर्शक व गुणवत्तेवर आधारित प्रवेश प्रक्रिया.</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-gurukul-saffron-500 shrink-0 mt-0.5" />
+                  <span><strong>प्री-प्रायमरी (Nursery, LKG, UKG):</strong> पूर्व प्राथमिक इंग्रजी माध्यम वर्ग, आनंददायी व संस्कारक्षम शिक्षण.</span>
                 </div>
                 <div className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-gurukul-saffron-500 shrink-0 mt-0.5" />
@@ -689,7 +693,8 @@ export const AdmissionEnquiryPage = () => {
                           className="w-full text-xs px-3.5 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-gurukul-saffron-500 focus:outline-none bg-white font-medium"
                         >
                           <option value="Playgroup / Nursery">Playgroup / Nursery</option>
-                          <option value="LKG / UKG">LKG / UKG</option>
+                          <option value="LKG">LKG (एल.के.जी.)</option>
+                          <option value="UKG">UKG (यु.के.जी.)</option>
                           <option value="इ. 1 ली (1st Std)">इ. 1 ली (1st Std)</option>
                           <option value="इ. 2 री (2nd Std)">इ. 2 री (2nd Std)</option>
                           <option value="इ. 3 री (3rd Std)">इ. 3 री (3rd Std)</option>
@@ -711,7 +716,25 @@ export const AdmissionEnquiryPage = () => {
                         </label>
                         <select
                           value={formData.admissionClass}
-                          onChange={(e) => setFormData({ ...formData, admissionClass: e.target.value })}
+                          onChange={(e) => {
+                            const selectedClass = e.target.value;
+                            const isPrePrimary = ['Nursery', 'LKG', 'UKG'].includes(selectedClass);
+                            setFormData((prev) => ({
+                              ...prev,
+                              admissionClass: selectedClass,
+                              ...(isPrePrimary
+                                ? {
+                                    course: 'गुरुकुल प्री-प्रायमरी (Nursery, LKG, UKG)',
+                                    program: 'गुरुकुल प्री-प्रायमरी (Nursery, LKG, UKG)'
+                                  }
+                                : prev.course === 'गुरुकुल प्री-प्रायमरी (Nursery, LKG, UKG)'
+                                  ? {
+                                      course: 'गुरुकुल विद्यामंदिर (सैनिक पॅटर्न निवासी)',
+                                      program: 'गुरुकुल विद्यामंदिर (सैनिक पॅटर्न निवासी)'
+                                    }
+                                  : {})
+                            }));
+                          }}
                           className="w-full text-xs px-3.5 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-gurukul-saffron-500 focus:outline-none bg-white font-bold text-gurukul-saffron-700"
                         >
                           <option value="Nursery">Nursery (नर्सरी)</option>
@@ -782,6 +805,7 @@ export const AdmissionEnquiryPage = () => {
                           onChange={(e) => setFormData({ ...formData, course: e.target.value, program: e.target.value })}
                           className="w-full text-xs px-3.5 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-gurukul-saffron-500 focus:outline-none bg-white font-medium"
                         >
+                          <option value="गुरुकुल प्री-प्रायमरी (Nursery, LKG, UKG)">गुरुकुल प्री-प्रायमरी (Nursery, LKG, UKG - पूर्व प्राथमिक)</option>
                           <option value="गुरुकुल विद्यामंदिर (सैनिक पॅटर्न निवासी)">गुरुकुल विद्यामंदिर (इ. 1 ली ते 10 वी सैनिक पॅटर्न निवासी)</option>
                           <option value="गुरुकुल जुनियर कॉलेज (सायन्स + NDA / NEET / JEE)">गुरुकुल जुनियर कॉलेज (11 वी - 12 वी सायन्स + NDA / NEET)</option>
                           <option value="गुरुकुल जुनियर कॉलेज (आर्टस् + डिफेन्स अकॅडमी)">गुरुकुल जुनियर कॉलेज (11 वी - 12 वी आर्टस् + पोलीस/आर्मी भरती)</option>
