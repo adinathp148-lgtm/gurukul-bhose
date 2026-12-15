@@ -83,10 +83,10 @@ export const ContactPage = () => {
   return (
     <div className="space-y-16 pb-16">
       <SEO
-        title={isMarathi ? 'कॅम्पस संपर्क व पत्ता | गुरुकुल भोसे' : 'Campus Contact & Address | Gurukul Bhose'}
+        title={isMarathi ? 'कॅम्पस संपर्क व पत्ता | गुरुकुल विद्यामंदिर व ज्युनिअर कॉलेज, भोसे' : 'Campus Contact & Address | Gurukul Vidya Mandir And Jr.College Bhose'}
         description={isMarathi
           ? 'गुरुकुल भोसे संपर्क: दंडोबा डोंगर पायथ्याला, यल्लामा मंदिर जवळ, मिरज-पंढरपूर हायवे लगत, भोसे, ता. मिरज, जि. सांगली. फोन: ९८५०४४९८०० / ९८५०४४९८०८.'
-          : 'Contact Gurukul Bhose: Foothills of Dandoba, Near Yallamma Temple, Miraj-Pandharpur Highway, Bhose, Tal. Miraj, Dist. Sangli. Phone: 9850449800 / 9850449808.'}
+          : 'Contact Gurukul Vidya Mandir And Jr.College Bhose: Foothills of Dandoba, Near Yallamma Temple, Miraj-Pandharpur Highway, Bhose, Tal. Miraj, Dist. Sangli. Phone: 9850449800 / 9850449808.'}
       />
 
       <PageHeader
@@ -129,7 +129,7 @@ export const ContactPage = () => {
               <p className="text-xs text-emerald-800 max-w-md mx-auto">
                 {isMarathi
                   ? 'गुरुकुल भोसे प्रशासकीय कार्यालय लवकरच आपल्याशी फोन किंवा ईमेलवर संपर्क करेल.'
-                  : 'Gurukul Bhose administration will contact you shortly via phone or email.'}
+                  : 'Gurukul Vidya Mandir And Jr.College Bhose administration will contact you shortly via phone or email.'}
               </p>
               <button
                 onClick={() => setStatus({ loading: false, success: false, error: null })}

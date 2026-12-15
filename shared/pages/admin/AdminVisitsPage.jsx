@@ -71,7 +71,9 @@ export const AdminVisitsPage = () => {
 
       const matchStatus = statusFilter === 'ALL' || v.status === statusFilter;
       const matchDate = !dateFilter || v.requestedDate === dateFilter;
-      const matchClass = classFilter === 'ALL' || v.applyingClass === classFilter;
+      const matchClass = classFilter === 'ALL' ||
+        v.applyingClass === classFilter ||
+        (v.applyingClass && v.applyingClass.toLowerCase().includes(classFilter.toLowerCase()));
       const matchStaff = staffFilter === 'ALL' || v.assignedStaffId === staffFilter;
 
       return matchSearch && matchStatus && matchDate && matchClass && matchStaff;

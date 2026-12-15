@@ -57,10 +57,10 @@ export const NoticesPage = () => {
   return (
     <div className="space-y-16 pb-16">
       <SEO
-        title={isMarathi ? 'सूचना पत्रक व अधिकृत परिपत्रके | गुरुकुल भोसे' : 'School Notices & Official Circulars | Gurukul Bhose'}
+        title={isMarathi ? 'सूचना पत्रक व अधिकृत परिपत्रके | गुरुकुल विद्यामंदिर व ज्युनिअर कॉलेज, भोसे' : 'School Notices & Official Circulars | Gurukul Vidya Mandir And Jr.College Bhose'}
         description={isMarathi
           ? 'गुरुकुल भोसे अधिकृत सूचना पत्रक: चालू शैक्षणिक वर्ष प्रवेश, परीक्षा वेळापत्रक, पालक-शिक्षक सभा व महत्त्वाच्या घोषणा.'
-          : 'Official school notices, admission circulars, exam timetables, parent-teacher meetings, and announcements at Gurukul Bhose.'}
+          : 'Official school notices, admission circulars, exam timetables, parent-teacher meetings, and announcements at Gurukul Vidya Mandir And Jr.College Bhose.'}
       />
 
       <PageHeader

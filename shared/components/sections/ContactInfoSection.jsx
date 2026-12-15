@@ -136,7 +136,7 @@ export const ContactInfoSection = ({ institution = institutionInfo }) => {
           allowFullScreen=""
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
-          title="Gurukul Bhose Campus Location"
+          title="Gurukul Vidya Mandir And Jr.College Bhose Campus Location"
         />
       </div>
     </section>

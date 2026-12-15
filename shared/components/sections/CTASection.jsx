@@ -16,8 +16,8 @@ export const CTASection = ({
     ? "चालू शैक्षणिक वर्षासाठी प्रवेश सुरू!" 
     : "Admissions Open for Current Academic Session!";
   const defaultSubtitle = isMarathi 
-    ? "इ. ५ वी ते १२ वी सैनिक पॅटर्न निवासी स्कूल व कॉलेज • थेट प्रवेश, नो डोनेशन" 
-    : "5th to 12th Std. Sainik Pattern Residential School & College • Direct Admission, No Donation";
+    ? "प्री-प्रायमरी (Nursery, LKG, UKG) व इ. १ ली ते १२ वी सैनिक पॅटर्न निवासी स्कूल व कॉलेज • थेट प्रवेश, नो डोनेशन" 
+    : "Pre-Primary (Nursery, LKG, UKG) & 1st to 12th Std. Sainik Pattern Residential School & College • Direct Admission, No Donation";
 
   const displayTitle = title || defaultTitle;
   const displaySubtitle = subtitle || defaultSubtitle;

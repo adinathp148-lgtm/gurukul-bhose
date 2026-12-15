@@ -108,7 +108,7 @@ export const DashboardPage = () => {
       <div className="bg-gradient-to-r from-gurukul-navy-950 via-slate-900 to-gurukul-navy-900 text-white rounded-3xl p-6 sm:p-8 shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
           <span className="text-xs font-bold uppercase tracking-wider text-gurukul-saffron-400">
-            {role.toUpperCase()} WORKSPACE • GURUKUL BHOSE
+            {role.toUpperCase()} WORKSPACE • GURUKUL VIDYA MANDIR AND JR.COLLEGE BHOSE
           </span>
           <h2 className="text-xl sm:text-2xl font-black mt-1">
             {isMarathi ? 'स्वागत आहे' : 'Welcome'}, {userProfile?.displayName || userProfile?.fullName || 'Administrator'}!
@@ -116,7 +116,7 @@ export const DashboardPage = () => {
           <p className="text-xs text-slate-300 mt-1 max-w-2xl leading-relaxed">
             {isMarathi
               ? 'गुरुकुल विद्यामंदिर व ज्युनिअर कॉलेज (सैनिक पॅटर्न निवासी) प्रवेश व लीड व्यवस्थापन CRM नियंत्रण कक्ष.'
-              : 'Gurukul Vidyamandir & Junior College (Sainik Pattern Residential) Central Admission & CRM Control Hub.'}
+              : 'Gurukul Vidya Mandir And Jr.College Bhose (Sainik Pattern Residential) Central Admission & CRM Control Hub.'}
           </p>
         </div>
 

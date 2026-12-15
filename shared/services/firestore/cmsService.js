@@ -1302,9 +1302,9 @@ export const updateCMSWebsiteSettings = async (updates, user) => {
 
 export const getCMSSEOSettings = async () => {
   const defaultSEO = {
-    siteName: 'गुरुकुल भोसे (Gurukul Bhose)',
-    defaultTitle: 'गुरुकुल भोसे | सैनिक पॅटर्न निवासी स्कूल व ज्युनिअर कॉलेज, सांगली',
-    defaultDescription: 'गुरुकुल भोसे, ता. मिरज, जि. सांगली. ५ वी ते १२ वी सैनिक पॅटर्न निवासी शिक्षण. स्कॉलरशिप, नवोदय, सैनिक स्कूल, NEET, JEE व NDA पूर्वतयारी.',
+    siteName: 'गुरुकुल विद्यामंदिर व ज्युनिअर कॉलेज, भोसे (Gurukul Vidya Mandir And Jr.College Bhose)',
+    defaultTitle: 'गुरुकुल विद्यामंदिर व ज्युनिअर कॉलेज, भोसे | Gurukul Vidya Mandir And Jr.College Bhose',
+    defaultDescription: 'गुरुकुल विद्यामंदिर व ज्युनिअर कॉलेज, भोसे, ता. मिरज, जि. सांगली. ५ वी ते १२ वी सैनिक पॅटर्न निवासी शिक्षण. स्कॉलरशिप, नवोदय, सैनिक स्कूल, NEET, JEE व NDA पूर्वतयारी.',
     defaultOgImage: 'https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?auto=format&fit=crop&w=1200&q=80',
     canonicalBase: 'https://gurukulbhose.com',
     robotsIndexing: true,

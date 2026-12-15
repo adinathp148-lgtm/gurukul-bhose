@@ -182,8 +182,8 @@ export const CampusVisitPage = () => {
   return (
     <div className="min-h-screen bg-slate-50 py-10 px-4 sm:px-6 lg:px-8">
       <SEO
-        title={isMarathi ? "शाळा भेट नोंदणी • गुरुकुल भोसे" : "Schedule Campus Visit • Gurukul Bhose"}
-        description={isMarathi ? "गुरुकुल भोसे 4 एकर सैनिक पॅटर्न निवासी कॅम्पस भेटीची वेळ आरक्षित करा." : "Book your guided campus visit to Gurukul Bhose Residential School & College."}
+        title={isMarathi ? "शाळा भेट नोंदणी • गुरुकुल विद्यामंदिर व ज्युनिअर कॉलेज, भोसे" : "Schedule Campus Visit • Gurukul Vidya Mandir And Jr.College Bhose"}
+        description={isMarathi ? "गुरुकुल विद्यामंदिर व ज्युनिअर कॉलेज, भोसे 4 एकर सैनिक पॅटर्न निवासी कॅम्पस भेटीची वेळ आरक्षित करा." : "Book your guided campus visit to Gurukul Vidya Mandir And Jr.College Bhose."}
       />
 
       <div className="max-w-4xl mx-auto">

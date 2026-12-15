@@ -92,21 +92,21 @@ export const Navbar = ({ showAdminLink = true }) => {
         <div className="flex items-center justify-between h-14 sm:h-16 gap-1.5 xl:gap-2 2xl:gap-6">
           
           {/* Logo & Identity */}
-          <Link to="/" className="flex items-center gap-2 sm:gap-2.5 group shrink-0 py-1 text-left min-w-0">
+          <Link to="/" className="flex items-center gap-2 sm:gap-2.5 group shrink min-w-0 py-1 text-left">
             <img 
               src={websiteSettings?.logoUrl && websiteSettings.logoUrl !== '/favicon.svg' ? websiteSettings.logoUrl : '/gurukul-logo.png'} 
-              alt="गुरुकुल भोसे Logo" 
+              alt="Gurukul Vidya Mandir And Jr.College Bhose Logo" 
               width="40"
               height="40"
               decoding="async"
               className="w-8 h-8 sm:w-10 sm:h-10 2xl:w-11 2xl:h-11 object-contain group-hover:scale-105 transition-transform shrink-0 drop-shadow-xs" 
             />
-            <div className="shrink-0 flex flex-col justify-center text-left min-w-0">
-              <span className="block font-black text-sm sm:text-base lg:text-[17px] 2xl:text-lg text-gurukul-navy-950 leading-tight tracking-tight whitespace-nowrap text-left">
-                {isMarathi ? 'गुरुकुल भोसे' : 'Gurukul Bhose'}
+            <div className="flex flex-col justify-center text-left min-w-0">
+              <span className="block font-black text-[12px] sm:text-sm lg:text-[13px] xl:text-[15px] 2xl:text-base text-gurukul-navy-950 leading-tight tracking-tight text-left line-clamp-2 sm:line-clamp-1 2xl:whitespace-nowrap">
+                {isMarathi ? 'गुरुकुल विद्यामंदिर व ज्युनिअर कॉलेज, भोसे' : 'Gurukul Vidya Mandir And Jr.College Bhose'}
               </span>
-              <span className="hidden sm:block text-[10px] 2xl:text-[11px] font-semibold text-gurukul-saffron-600 whitespace-nowrap leading-tight mt-0.5 text-left max-w-[190px] 2xl:max-w-none truncate">
-                {isMarathi ? 'विद्यामंदिर व ज्युनिअर कॉलेज' : 'Sainik Pattern Residential School'}
+              <span className="hidden sm:block text-[10px] 2xl:text-[11px] font-semibold text-gurukul-saffron-600 whitespace-nowrap leading-tight mt-0.5 text-left truncate">
+                {isMarathi ? 'सैनिक पॅटर्न निवासी शाळा व कॉलेज' : 'Sainik Pattern Residential School'}
               </span>
             </div>
           </Link>

@@ -55,10 +55,10 @@ export const VideosPage = () => {
   return (
     <div className="space-y-16 pb-16">
       <SEO
-        title={isMarathi ? 'शालेय उपक्रम व्हिडिओ | गुरुकुल भोसे' : 'Campus & Activity Videos | Gurukul Bhose'}
+        title={isMarathi ? 'शालेय उपक्रम व्हिडिओ | गुरुकुल विद्यामंदिर व ज्युनिअर कॉलेज, भोसे' : 'Campus & Activity Videos | Gurukul Vidya Mandir And Jr.College Bhose'}
         description={isMarathi
           ? 'गुरुकुल भोसे सैनिक पॅटर्न निवासी स्कूल व कॉलेज दैनंदिन दिनचर्या, शारीरिक कवायत, क्रीडा स्पर्धा व विद्यार्थ्यांच्या निकालांचे व्हिडिओ.'
-          : 'Watch videos of daily routine, physical drills, sports events, and student achievements at Gurukul Bhose.'}
+          : 'Watch videos of daily routine, physical drills, sports events, and student achievements at Gurukul Vidya Mandir And Jr.College Bhose.'}
       />
 
       <PageHeader

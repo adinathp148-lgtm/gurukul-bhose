@@ -74,8 +74,8 @@ export const PublicLayout = () => {
         <a
           href={`tel:${primaryPhone}`}
           className="w-12 h-12 rounded-full bg-gurukul-navy-900 text-white flex items-center justify-center shadow-lg hover:scale-110 hover:bg-gurukul-navy-950 transition-all border-2 border-white focus:outline-none focus:ring-2 focus:ring-gurukul-navy-900 focus:ring-offset-2"
-          title="कॉल करा (Call Gurukul Bhose)"
-          aria-label="कॉल करा (Call Gurukul Bhose)"
+          title="कॉल करा (Call Gurukul Vidya Mandir And Jr.College Bhose)"
+          aria-label="कॉल करा (Call Gurukul Vidya Mandir And Jr.College Bhose)"
         >
           <Phone className="w-5 h-5 fill-white stroke-white" />
         </a>

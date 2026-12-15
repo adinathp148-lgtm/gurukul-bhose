@@ -63,7 +63,7 @@ export const StaffPage = () => {
       dept: isMarathi ? 'गुरुकुल संकुल प्रशासन' : 'Gurukul Campus Administration',
       bio: isMarathi 
         ? 'गुरुकुल भोसे सैनिक पॅटर्न निवासी संकुलाचे सर्वांगीण प्रशासन, विद्यार्थी शिस्त, निवास व्यवस्था आणि संस्थात्मक नियोजन यांचे प्रमुख व्यवस्थापन.'
-        : 'Heading overall administration, student discipline, residential hostel logistics, and institutional operations at Gurukul Bhose Sainik Pattern Residential Complex.',
+        : 'Heading overall administration, student discipline, residential hostel logistics, and institutional operations at Gurukul Vidya Mandir And Jr.College Bhose Sainik Pattern Residential Complex.',
       specialties: [
         isMarathi ? 'संस्था प्रशासन' : 'Campus Administration',
         isMarathi ? 'सैनिक शिस्त व नियोजन' : 'Discipline & Operations',
@@ -296,13 +296,13 @@ export const StaffPage = () => {
         <title>
           {isMarathi 
             ? 'आमचे शिक्षक व कर्मचारी (Faculty & Staff) | गुरुकुल भोसे सैनिक पॅटर्न निवासी संकुल'
-            : 'Our Faculty & Staff | Gurukul Bhose Sainik Pattern Residential School'}
+            : 'Our Faculty & Staff | Gurukul Vidya Mandir And Jr.College Bhose'}
         </title>
         <meta 
           name="description" 
           content={isMarathi
             ? 'गुरुकुल भोसे निवासी स्कूल व जुनियर कॉलेजचे अनुभवी शिक्षक, माजी लष्करी सुभेदार, राष्ट्रीय क्रीडा प्रशिक्षक आणि समर्पित कर्मचारी वर्ग. वर्गात फक्त ३० विद्यार्थी व वैयक्तिक मार्गदर्शन.'
-            : 'Meet the experienced faculty, retired Army drill instructors, national sports coaches, and dedicated residential staff of Gurukul Bhose.'}
+            : 'Meet the experienced faculty, retired Army drill instructors, national sports coaches, and dedicated residential staff of Gurukul Vidya Mandir And Jr.College Bhose.'}
         />
         <link
           rel="canonical"
@@ -689,7 +689,7 @@ export const StaffPage = () => {
             <h2 className="text-2xl sm:text-4xl font-black text-white leading-tight">
               {isMarathi 
                 ? 'आपल्या पाल्याच्या उज्ज्वल भविष्यासाठी आजच गुरुकुल भोसे परिवारात सहभागी व्हा!'
-                : 'Shape Your Child\'s Bright Career with Gurukul Bhose Today!'}
+                : 'Shape Your Child\'s Bright Career with Gurukul Vidya Mandir And Jr.College Bhose Today!'}
             </h2>
             <p className="text-xs sm:text-base text-slate-300 leading-relaxed">
               {isMarathi 

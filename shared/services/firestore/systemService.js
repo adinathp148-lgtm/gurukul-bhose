@@ -29,7 +29,7 @@ import {
 export const DEFAULT_SYSTEM_SETTINGS = {
   // School Information
   schoolNameMr: 'गुरुकुल विद्यामंदिर व ज्युनिअर कॉलेज, भोसे',
-  schoolNameEn: 'Gurukul Vidyamandir & Junior College, Bhose',
+  schoolNameEn: 'Gurukul Vidya Mandir And Jr.College Bhose',
   schoolPattern: 'सैनिक पॅटर्न निवासी (Sainik Pattern Residential)',
   affiliationNumber: 'MAH-EDU-MIR-2024-889',
   address: 'भोसे - मिरज रोड, ता. मिरज, जि. सांगली, महाराष्ट्र - 416410',
@@ -439,6 +439,9 @@ export const generateCRMReports = ({
   // 4. Class-wise Enquiries Report
   const classBreakdown = {};
   const standardClasses = [
+    'Nursery',
+    'LKG',
+    'UKG',
     'इ. 1 ली',
     'इ. 2 री',
     'इ. 3 री',
@@ -456,6 +459,9 @@ export const generateCRMReports = ({
   ];
 
   const CLASS_NAME_EN = {
+    'Nursery': 'Nursery (Pre-Primary)',
+    'LKG': 'LKG (Pre-Primary)',
+    'UKG': 'UKG (Pre-Primary)',
     'इ. 1 ली': '1st Standard',
     'इ. 2 री': '2nd Standard',
     'इ. 3 री': '3rd Standard',
@@ -480,6 +486,16 @@ export const generateCRMReports = ({
     if (!raw) return 'इ. 5 वी';
     if (classBreakdown[raw]) return raw;
     const s = String(raw).trim().toLowerCase();
+    // Keep combined Pre-Primary multi-class strings distinct (e.g. "Nursery / LKG / UKG")
+    const hasNursery = s.includes('nursery') || s.includes('नर्सरी') || s.includes('playgroup');
+    const hasLkg = /\blkg\b/.test(s) || s.includes('एल.के.जी');
+    const hasUkg = /\bukg\b/.test(s) || s.includes('यु.के.जी');
+    if ((hasNursery && (hasLkg || hasUkg)) || (hasLkg && hasUkg)) {
+      return raw;
+    }
+    if (hasNursery) return 'Nursery';
+    if (hasLkg) return 'LKG';
+    if (hasUkg) return 'UKG';
     // Do not collapse multi-grade range strings (e.g. "इ. 1 ली ते 4 थी" / "1st to 4th") into a single grade
     if (/(?:ते|\bto\b|\d+\s*-\s*\d+)/i.test(s) && !/(?:11|12|११|१२)/.test(s)) {
       return raw;

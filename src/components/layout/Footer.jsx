@@ -96,11 +96,11 @@ export const Footer = ({ showStaffLink = true }) => {
             <div className="flex items-center gap-3">
               <img 
                 src="/gurukul-logo.png" 
-                alt="गुरुकुल भोसे Logo" 
+                alt="Gurukul Vidya Mandir And Jr.College Bhose Logo" 
                 className="w-12 h-12 object-contain bg-white/10 backdrop-blur-sm rounded-xl p-1 shadow-lg shrink-0" 
               />
               <div>
-                <h4 className="font-bold text-white text-base">{isMarathi ? 'गुरुकुल भोसे' : 'Gurukul Bhose'}</h4>
+                <h4 className="font-bold text-white text-sm sm:text-base leading-snug">{isMarathi ? 'गुरुकुल विद्यामंदिर व ज्युनिअर कॉलेज, भोसे' : 'Gurukul Vidya Mandir And Jr.College Bhose'}</h4>
                 <p className="text-xs text-gurukul-saffron-400 font-medium">
                   {institution?.tagline || (isMarathi ? 'विद्यामंदिर व ज्युनिअर कॉलेज' : 'Vidyamandir & Junior College')}
                 </p>
@@ -110,7 +110,7 @@ export const Footer = ({ showStaffLink = true }) => {
             <p className="text-xs text-slate-400 leading-relaxed">
               {isMarathi
                 ? 'गुरुकुल विद्यामंदिर व गुरुकुल जुनियर कॉलेज, भोसे (ता. मिरज, जि. सांगली). इ. ५ वी ते १२ वी सैनिक पॅटर्न निवासी स्कूल व कॉलेज. १५ वर्षे अविरत सेवेत, शेकडो विद्यार्थी सरकारी नोकरीत कार्यरत.'
-                : 'Gurukul Vidyamandir & Gurukul Junior College, Bhose (Miraj, Sangli). 5th to 12th Std. Sainik Pattern Residential School & College. 15 years in dedicated service with hundreds of successful alumni in civil & defence jobs.'}
+                : 'Gurukul Vidya Mandir And Jr.College Bhose (Miraj, Sangli). 5th to 12th Std. Sainik Pattern Residential School & College. 15 years in dedicated service with hundreds of successful alumni in civil & defence jobs.'}
             </p>
 
             <div className="pt-2">

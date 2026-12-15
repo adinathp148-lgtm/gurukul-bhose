@@ -224,19 +224,37 @@ test('Phase 9.6: Dynamic CRM Reports Generation Engine', async () => {
   assert.equal(reports.last7Days.length, 7);
   assert.equal(reports.last7Days[reports.last7Days.length - 1].enquiries, 3);
 
-  // Verify Class-wise report structure (includes 1st–4th standards before 5th)
+  // Verify Class-wise report structure (includes Pre-Primary Nursery/LKG/UKG and 1st–4th standards before 5th)
   assert.ok(Array.isArray(reports.classWiseReport));
   const classNames = reports.classWiseReport.map(c => c.className);
-  assert.deepEqual(classNames.slice(0, 5), ['इ. 1 ली', 'इ. 2 री', 'इ. 3 री', 'इ. 4 थी', 'इ. 5 वी']);
+  assert.deepEqual(classNames.slice(0, 8), ['Nursery', 'LKG', 'UKG', 'इ. 1 ली', 'इ. 2 री', 'इ. 3 री', 'इ. 4 थी', 'इ. 5 वी']);
   const class5 = reports.classWiseReport.find(c => c.className === 'इ. 5 वी');
   assert.ok(class5);
   assert.equal(class5.totalEnquiries, 2);
   assert.equal(class5.converted, 1);
 
-  // Verify 1st–4th normalization rolls up variants into canonical class buckets
+  // Verify Pre-Primary and 1st–4th normalization rolls up variants into canonical class buckets
   const normReports = generateCRMReports({
-    leads: [{ admissionClass: 'इ. 1 ली (1st Std)', status: 'Converted' }]
+    leads: [
+      { admissionClass: 'Nursery (नर्सरी)', status: 'Interested' },
+      { admissionClass: 'LKG (एल.के.जी.)', status: 'Converted' },
+      { admissionClass: 'UKG (यु.के.जी.)', status: 'New' },
+      { admissionClass: 'इ. 1 ली (1st Std)', status: 'Converted' }
+    ]
   });
+  const nurseryRow = normReports.classWiseReport.find(c => c.className === 'Nursery');
+  assert.ok(nurseryRow);
+  assert.equal(nurseryRow.classNameEn, 'Nursery (Pre-Primary)');
+  assert.equal(nurseryRow.totalEnquiries, 1);
+  assert.equal(nurseryRow.interested, 1);
+  const lkgRow = normReports.classWiseReport.find(c => c.className === 'LKG');
+  assert.ok(lkgRow);
+  assert.equal(lkgRow.classNameEn, 'LKG (Pre-Primary)');
+  assert.equal(lkgRow.converted, 1);
+  const ukgRow = normReports.classWiseReport.find(c => c.className === 'UKG');
+  assert.ok(ukgRow);
+  assert.equal(ukgRow.classNameEn, 'UKG (Pre-Primary)');
+  assert.equal(ukgRow.totalEnquiries, 1);
   const class1 = normReports.classWiseReport.find(c => c.className === 'इ. 1 ली');
   assert.ok(class1);
   assert.equal(class1.classNameEn, '1st Standard');

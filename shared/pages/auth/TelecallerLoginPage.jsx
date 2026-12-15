@@ -109,7 +109,7 @@ export const TelecallerLoginPage = () => {
             {isMarathi ? 'समुपदेशक (Telecaller) लॉगिन' : 'Counselor (Telecaller) Sign In'}
           </h2>
           <p className="text-xs text-slate-500 mt-1">
-            {isMarathi ? 'गुरुकुल भोसे कॉलिंग व फॉलो-अप मॅनेजमेंट' : 'Gurukul Bhose Calling & Follow-up Management'}
+            {isMarathi ? 'गुरुकुल विद्यामंदिर व ज्युनिअर कॉलेज, भोसे कॉलिंग व फॉलो-अप मॅनेजमेंट' : 'Gurukul Vidya Mandir And Jr.College Bhose Calling & Follow-up Management'}
           </p>
         </div>
 

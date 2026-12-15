@@ -10,9 +10,9 @@ export const SEO = ({
   ogType = 'website',
   lang = 'mr'
 }) => {
-  const defaultTitle = 'गुरुकुल विद्यामंदिर व गुरुकुल जुनियर कॉलेज, भोसे | Gurukul Bhose';
-  const fullTitle = title ? `${title} | गुरुकुल भोसे` : defaultTitle;
-  const defaultDesc = 'गुरुकुल विद्यामंदिर व गुरुकुल जुनियर कॉलेज, भोसे, ता. मिरज, जि. सांगली. ५ वी ते १२ वी सैनिक पॅटर्न निवासी स्कूल व कॉलेज. NDA, Army, Police, NEET, JEE, Scholarship तयारी.';
+  const defaultTitle = 'गुरुकुल विद्यामंदिर व ज्युनिअर कॉलेज, भोसे | Gurukul Vidya Mandir And Jr.College Bhose';
+  const fullTitle = title ? `${title} | Gurukul Vidya Mandir And Jr.College Bhose` : defaultTitle;
+  const defaultDesc = 'गुरुकुल विद्यामंदिर व गुरुकुल जुनियर कॉलेज, भोसे, ता. मिरज, जि. सांगली. प्री-प्रायमरी (Nursery, LKG, UKG) व इ. १ ली ते १२ वी सैनिक पॅटर्न निवासी स्कूल व कॉलेज. NDA, Army, Police, NEET, JEE, Scholarship तयारी.';
   const metaDesc = description || defaultDesc;
   const baseOrigin =
     typeof window !== 'undefined' && window.location?.origin

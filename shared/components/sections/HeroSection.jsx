@@ -59,7 +59,7 @@ export const HeroSection = ({ slides = [], institution = {} }) => {
       title: 'Gurukul Residential Science & Talent Academy',
       subtitle: 'NEET, JEE, MHT-CET, Scholarship, Navodaya School',
       description: 'Personalized mentorship, only 30 students per class, modern digital labs and expert coaching faculty.',
-      ctaPrimaryText: 'About Gurukul Bhose',
+      ctaPrimaryText: 'About Gurukul Vidya Mandir And Jr.College Bhose',
       ctaSecondaryText: 'Watch Videos'
     }
   };
@@ -252,7 +252,7 @@ export const HeroSection = ({ slides = [], institution = {} }) => {
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <span className="text-[11px] font-bold uppercase tracking-wider text-gurukul-gold-400">
-                    {isMarathi ? 'गुरुकुल भोसे वैशिष्ट्ये' : 'Gurukul Bhose At a Glance'}
+                    {isMarathi ? 'गुरुकुल विद्यामंदिर व ज्युनिअर कॉलेज, भोसे वैशिष्ट्ये' : 'Gurukul Vidya Mandir And Jr.College Bhose At a Glance'}
                   </span>
                   <h2 className="text-lg font-black text-white mt-0.5">
                     {isMarathi ? 'सैनिक पॅटर्न निवासी परंपरा' : 'Sainik Pattern Residential Legacy'}

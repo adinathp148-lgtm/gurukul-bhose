@@ -21,6 +21,7 @@ import { useLanguage } from '../../../contexts/LanguageContext';
 import { uploadMediaFile, validateUploadFile } from '../../../services/storage/mediaUploadService';
 
 const COURSE_CATEGORIES = [
+  { value: 'प्री-प्रायमरी', mr: 'प्री-प्रायमरी (Nursery, LKG, UKG)', mrShort: 'प्री-प्रायमरी', en: 'Pre-Primary (Nursery, LKG, UKG)' },
   { value: 'शाळा (School)', mr: 'शाळा (School)', mrShort: 'शाळा', en: 'School' },
   { value: 'ज्युनिअर कॉलेज (Junior College)', mr: 'ज्युनिअर कॉलेज (Junior College)', mrShort: 'ज्युनिअर कॉलेज', en: 'Junior College' },
   { value: 'स्पर्धा परीक्षा अकॅडमी (Competitive)', mr: 'स्पर्धा परीक्षा अकॅडमी (Competitive)', mrShort: 'स्पर्धा परीक्षा अकॅडमी', en: 'Competitive Exams Academy' },

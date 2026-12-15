@@ -66,7 +66,9 @@ export const AdmissionsPage = () => {
         (app.parentMobile && app.parentMobile.includes(searchTerm));
 
       const matchStage = stageFilter === 'ALL' || app.currentStage === stageFilter;
-      const matchClass = classFilter === 'ALL' || app.applyingClass === classFilter;
+      const matchClass = classFilter === 'ALL' ||
+        app.applyingClass === classFilter ||
+        (app.applyingClass && app.applyingClass.toLowerCase().includes(classFilter.toLowerCase()));
 
       return matchSearch && matchStage && matchClass;
     });

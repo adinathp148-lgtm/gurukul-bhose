@@ -33,17 +33,17 @@ export const AboutPage = () => {
   return (
     <div className="space-y-16 pb-16">
       <SEO
-        title={isMarathi ? "आमच्याबद्दल | गुरुकुल विद्यामंदिर व ज्युनिअर कॉलेज, भोसे" : "About Us | Gurukul Vidyamandir & Junior College, Bhose"}
+        title={isMarathi ? "आमच्याबद्दल | गुरुकुल विद्यामंदिर व ज्युनिअर कॉलेज, भोसे" : "About Us | Gurukul Vidya Mandir And Jr.College Bhose"}
         description={isMarathi 
-          ? "गुरुकुल भोसे निवासी शिक्षण संकुलाचा १५ वर्षांचा गौरवशाली इतिहास, ध्येय, शैक्षणिक तत्त्वज्ञान, पायाभूत सुविधा व यशोगाथा."
-          : "15-year glorious legacy, vision, mission, educational philosophy, campus infrastructure and achievements of Gurukul Bhose Sainik Pattern Residential Campus."}
+          ? "गुरुकुल विद्यामंदिर व ज्युनिअर कॉलेज, भोसे निवासी शिक्षण संकुलाचा १५ वर्षांचा गौरवशाली इतिहास, ध्येय, शैक्षणिक तत्त्वज्ञान, पायाभूत सुविधा व यशोगाथा."
+          : "15-year glorious legacy, vision, mission, educational philosophy, campus infrastructure and achievements of Gurukul Vidya Mandir And Jr.College Bhose Sainik Pattern Residential Campus."}
         canonicalUrl="/about"
       />
 
       {/* Page Header */}
       <PageHeader
-        badge={isMarathi ? 'गुरुकुल भोसे संस्था परिचय' : 'Institution Overview'}
-        title={isMarathi ? 'आमच्याबद्दल' : 'About Gurukul Bhose'}
+        badge={isMarathi ? 'संस्था परिचय' : 'Institution Overview'}
+        title={isMarathi ? 'आमच्याबद्दल' : 'About Gurukul Vidya Mandir And Jr.College Bhose'}
         subtitle={isMarathi 
           ? '१५ वर्षांची गौरवशाली शैक्षणिक व क्रीडा परंपरा • सैनिक पॅटर्न निवासी शिक्षण • सर्वांगीण व्यक्तिमत्त्व विकास' 
           : '15 Years of Academic & Sports Excellence • Sainik Pattern Residential School • Holistic Development'}
@@ -71,15 +71,15 @@ export const AboutPage = () => {
                 </>
               ) : (
                 <>
-                  <strong>Gurukul Vidyamandir & Gurukul Junior College, Bhose</strong> (Tal. Miraj, Dist. Sangli) is a premier and renowned Sainik pattern residential educational institution in Western Maharashtra. Situated along the Miraj-Pandharpur National Highway, at the scenic foothills of Dandoba hills, the institution operates within a spacious and pollution-free 4-acre campus.
+                  <strong>Gurukul Vidya Mandir And Jr.College Bhose</strong> (Tal. Miraj, Dist. Sangli) is a premier and renowned Sainik pattern residential educational institution in Western Maharashtra. Situated along the Miraj-Pandharpur National Highway, at the scenic foothills of Dandoba hills, the institution operates within a spacious and pollution-free 4-acre campus.
                 </>
               )}
             </p>
             <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
               {isMarathi ? (
-                'येथे इयत्ता १ ली ते १० वी (मराठी व सेमी-इंग्रजी माध्यम) आणि इयत्ता ११ वी व १२ वी (आर्टस् व सायन्स PCMB) चे निवासी शिक्षण दिले जाते. शाळा, कॉलेज, अभ्यासिका, स्पर्धा परीक्षा मार्गदर्शन, मेस, वसतिगृह आणि दररोज सकाळ-संध्याकाळ मैदानी तयारी एकाच संकुलात उपलब्ध आहे.'
+                'येथे प्री-प्रायमरी (Nursery, LKG, UKG), इयत्ता १ ली ते १० वी (मराठी व सेमी-इंग्रजी माध्यम) आणि इयत्ता ११ वी व १२ वी (आर्टस् व सायन्स PCMB) चे शिक्षण दिले जाते. शाळा, कॉलेज, अभ्यासिका, स्पर्धा परीक्षा मार्गदर्शन, मेस, वसतिगृह आणि दररोज सकाळ-संध्याकाळ मैदानी तयारी एकाच संकुलात उपलब्ध आहे.'
               ) : (
-                'Residential education is provided here for classes 1st to 10th (Marathi & Semi-English medium) and classes 11th & 12th (Arts & Science PCMB). School, junior college, study hall, competitive exam guidance, mess, hostel, and daily morning-evening ground training are all available within a single integrated campus.'
+                'Education is provided here for Pre-Primary (Nursery, LKG, UKG), classes 1st to 10th (Marathi & Semi-English medium), and classes 11th & 12th (Arts & Science PCMB). School, junior college, study hall, competitive exam guidance, mess, hostel, and daily morning-evening ground training are all available within a single integrated campus.'
               )}
             </p>
 
@@ -103,7 +103,7 @@ export const AboutPage = () => {
             <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
               <img
                 src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1000&q=80"
-                alt={isMarathi ? "गुरुकुल भोसे इमारत व परिसर" : "Gurukul Bhose Campus & Building"}
+                alt={isMarathi ? "गुरुकुल विद्यामंदिर व ज्युनिअर कॉलेज, भोसे इमारत व परिसर" : "Gurukul Vidya Mandir And Jr.College Bhose Campus & Building"}
                 className="w-full h-80 sm:h-96 object-cover"
               />
             </div>
@@ -275,7 +275,7 @@ export const AboutPage = () => {
               <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
                 {isMarathi
                   ? 'गुरुकुल भोसे शिक्षण संस्थेचे नेतृत्व हे निःस्वार्थी सेवाभाव आणि शैक्षणिक ध्येयवादाने प्रेरित आहे. संस्थेच्या व्यवस्थापन मंडळामध्ये शिक्षण क्षेत्रातील तज्ज्ञ, क्रीडा प्रशिक्षक आणि माजी संरक्षण अधिकारी कार्यरत आहेत.'
-                  : 'The leadership of Gurukul Bhose is driven by selfless dedication and educational idealism. The management board includes veteran educators, sports trainers, and retired defence personnel.'}
+                  : 'The leadership of Gurukul Vidya Mandir And Jr.College Bhose is driven by selfless dedication and educational idealism. The management board includes veteran educators, sports trainers, and retired defence personnel.'}
               </p>
               <div className="space-y-2 pt-2 text-xs sm:text-sm text-slate-700">
                 <div className="flex items-center gap-2">
@@ -434,7 +434,7 @@ export const AboutPage = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <CTASection
           title={isMarathi ? "आपल्या पाल्याच्या उज्ज्वल भविष्यासाठी आजच संपर्क साधा" : "Connect with Us Today for Your Child's Bright Future"}
-          subtitle={isMarathi ? "इ. ५ वी ते १२ वी सैनिक पॅटर्न निवासी स्कूल व कॉलेज • मर्यादित जागा शिल्लक" : "5th to 12th Std. Sainik Pattern Residential School & College • Limited Seats Available"}
+          subtitle={isMarathi ? "प्री-प्रायमरी (Nursery, LKG, UKG) व इ. १ ली ते १२ वी सैनिक पॅटर्न निवासी स्कूल व कॉलेज • मर्यादित जागा शिल्लक" : "Pre-Primary (Nursery, LKG, UKG) & 1st to 12th Std. Sainik Pattern Residential School & College • Limited Seats Available"}
           brochureUrl={institution.brochureUrl}
           phone={primaryPhone}
         />

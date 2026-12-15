@@ -130,7 +130,7 @@ export const AdminRegisterPage = () => {
           <p className="text-xs text-slate-500 mt-1">
             {isMarathi 
               ? 'गुरुकुल भोसे अधिकृत प्रशासकीय खाते तयार करा' 
-              : 'Create an authorized administrative profile for Gurukul Bhose'}
+              : 'Create an authorized administrative profile for Gurukul Vidya Mandir And Jr.College Bhose'}
           </p>
         </div>
 

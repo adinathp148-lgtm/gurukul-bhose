@@ -253,10 +253,10 @@ export const AdmissionEnquiryPage = () => {
   return (
     <div className="space-y-16 pb-16">
       <SEO
-        title={isMarathi ? 'ऑनलाईन प्रवेश अर्ज व चौकशी (2026-2027) | गुरुकुल भोसे' : 'Online Admission Enquiry (2026-2027) | Gurukul Bhose'}
+        title={isMarathi ? 'ऑनलाईन प्रवेश अर्ज व चौकशी (2026-2027) | गुरुकुल विद्यामंदिर व ज्युनिअर कॉलेज, भोसे' : 'Online Admission Enquiry (2026-2027) | Gurukul Vidya Mandir And Jr.College Bhose'}
         description={isMarathi
-          ? 'गुरुकुल भोसे निवासी स्कूल व जुनिअर कॉलेज ऑनलाईन प्रवेश नोंदणी. इ. १ ली ते १२ वी सैनिक पॅटर्न निवासी, स्कॉलरशिप, नवोदय, NEET, JEE, NDA तयारी.'
-          : 'Online admission registration for Gurukul Bhose Residential School & Junior College (1st to 12th Std, Sainik Pattern, Scholarship, NEET, JEE, NDA).'}
+          ? 'गुरुकुल विद्यामंदिर व ज्युनिअर कॉलेज, भोसे ऑनलाईन प्रवेश नोंदणी. इ. १ ली ते १२ वी सैनिक पॅटर्न निवासी, स्कॉलरशिप, नवोदय, NEET, JEE, NDA तयारी.'
+          : 'Online admission registration for Gurukul Vidya Mandir And Jr.College Bhose (1st to 12th Std, Sainik Pattern, Scholarship, NEET, JEE, NDA).'}
       />
 
       <PageHeader

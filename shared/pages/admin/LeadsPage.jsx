@@ -1098,7 +1098,20 @@ export const LeadsPage = () => {
                 </label>
                 <select
                   value={newLeadForm.admissionClass}
-                  onChange={(e) => setNewLeadForm({ ...newLeadForm, admissionClass: e.target.value })}
+                  onChange={(e) => {
+                    const selectedClass = e.target.value;
+                    const isPrePrimary = ['Nursery', 'LKG', 'UKG'].includes(selectedClass);
+                    const isJuniorCollegeScience = selectedClass.includes('11') && selectedClass.includes('सायन्स') || selectedClass.includes('12') && selectedClass.includes('सायन्स');
+                    const isJuniorCollegeArts = selectedClass.includes('11') && selectedClass.includes('आर्टस्') || selectedClass.includes('12') && selectedClass.includes('आर्टस्');
+                    const resolvedCourse = isPrePrimary
+                      ? 'गुरुकुल प्री-प्रायमरी (Nursery, LKG, UKG)'
+                      : isJuniorCollegeScience
+                        ? 'गुरुकुल जुनियर कॉलेज (सायन्स + NDA / NEET / JEE)'
+                        : isJuniorCollegeArts
+                          ? 'गुरुकुल जुनियर कॉलेज (आर्टस् + डिफेन्स अकॅडमी)'
+                          : 'गुरुकुल विद्यामंदिर (सैनिक पॅटर्न निवासी)';
+                    setNewLeadForm({ ...newLeadForm, admissionClass: selectedClass, course: resolvedCourse });
+                  }}
                   className="w-full text-xs px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-gurukul-saffron-500 focus:outline-none bg-white font-bold"
                 >
                   <option value="Nursery">{isMarathi ? 'Nursery (नर्सरी) - प्री-प्रायमरी' : 'Nursery (Pre-Primary)'}</option>

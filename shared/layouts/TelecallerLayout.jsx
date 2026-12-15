@@ -166,14 +166,14 @@ export const TelecallerLayout = () => {
             <div className="w-12 h-12 rounded-xl bg-white p-1.5 shadow-md ring-1 ring-white/20 shrink-0 flex items-center justify-center group-hover:scale-105 transition-transform">
               <img 
                 src={`${import.meta.env.BASE_URL}gurukul-logo.png`} 
-                alt="गुरुकुल भोसे" 
+                alt="Gurukul Vidya Mandir And Jr.College Bhose" 
                 className="w-full h-full object-contain" 
               />
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <h2 className="font-black text-white text-[15px] sm:text-base tracking-tight truncate leading-tight">
-                  {isMarathi ? 'गुरुकुल भोसे' : 'Gurukul Bhose'}
+                <h2 className="font-black text-white text-xs sm:text-sm tracking-tight truncate leading-tight" title={isMarathi ? 'गुरुकुल विद्यामंदिर व ज्युनिअर कॉलेज, भोसे' : 'Gurukul Vidya Mandir And Jr.College Bhose'}>
+                  {isMarathi ? 'गुरुकुल विद्यामंदिर व ज्युनिअर कॉलेज, भोसे' : 'Gurukul Vidya Mandir And Jr.College Bhose'}
                 </h2>
                 <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-gradient-to-r from-emerald-600 to-teal-600 text-white uppercase tracking-wider shrink-0 shadow-sm border border-emerald-400/30">
                   COUNSELOR
@@ -301,13 +301,13 @@ export const TelecallerLayout = () => {
             <Link to="/" className="flex items-center gap-2.5 sm:gap-3 group text-left min-w-0">
               <img 
                 src={`${import.meta.env.BASE_URL}gurukul-logo.png`} 
-                alt="गुरुकुल भोसे" 
+                alt="Gurukul Vidya Mandir And Jr.College Bhose" 
                 className="w-9 h-9 sm:w-10 sm:h-10 object-contain drop-shadow-xs shrink-0 group-hover:scale-105 transition-transform" 
               />
               <div className="flex flex-col text-left min-w-0">
                 <div className="flex items-center gap-2">
-                  <span className="font-black text-base sm:text-lg text-gurukul-navy-950 leading-tight tracking-tight truncate">
-                    {isMarathi ? 'गुरुकुल भोसे' : 'Gurukul Bhose'}
+                  <span className="font-black text-sm sm:text-base text-gurukul-navy-950 leading-tight tracking-tight truncate">
+                    {isMarathi ? 'गुरुकुल विद्यामंदिर व ज्युनिअर कॉलेज, भोसे' : 'Gurukul Vidya Mandir And Jr.College Bhose'}
                   </span>
                   <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 border border-emerald-200 text-emerald-800 shrink-0">
                     Telecaller Workspace

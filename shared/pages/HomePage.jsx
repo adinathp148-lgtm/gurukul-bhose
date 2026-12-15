@@ -188,12 +188,15 @@ export const HomePage = () => {
 
     try {
       const { submitPublicAdmissionEnquiry } = await import('../services/firestore/crmService');
+      const isPrePrimary = /nursery|lkg|ukg|प्री-प्रायमरी/i.test(quickForm.admissionClass || '');
       const res = await submitPublicAdmissionEnquiry({
         ...quickForm,
         leadSource: 'Website (Home Page Quick Form)',
-        course: quickForm.admissionClass.includes('11') || quickForm.admissionClass.includes('12') 
-          ? 'गुरुकुल जुनियर कॉलेज' 
-          : 'गुरुकुल विद्यामंदिर'
+        course: isPrePrimary
+          ? 'गुरुकुल प्री-प्रायमरी (Nursery, LKG, UKG)'
+          : quickForm.admissionClass.includes('11') || quickForm.admissionClass.includes('12')
+            ? 'गुरुकुल जुनियर कॉलेज'
+            : 'गुरुकुल विद्यामंदिर'
       });
 
       if (res?.success) {
@@ -218,8 +221,8 @@ export const HomePage = () => {
   return (
     <div className="space-y-16 lg:space-y-24 pb-16">
       <SEO
-        title={isMarathi ? "गुरुकुल विद्यामंदिर व ज्युनिअर कॉलेज, भोसे | सैनिक पॅटर्न निवासी शाळा व कॉलेज" : "Gurukul Vidyamandir & Junior College, Bhose | Sainik Pattern Residential School & College"}
-        description={isMarathi ? "इ. ५ वी ते १२ वी सैनिक पॅटर्न निवासी स्कूल व कॉलेज. चार एकर निसर्गरम्य परिसर, सुरक्षित वसतिगृह, नो डोनेशन थेट प्रवेश, बारावी नंतर हमखास सरकारी नोकरी." : "5th to 12th Std. Sainik Pattern Residential School & College. 4-acre scenic safe campus, secure hostel, direct admission, and assured career prep."}
+        title={isMarathi ? "गुरुकुल विद्यामंदिर व ज्युनिअर कॉलेज, भोसे | सैनिक पॅटर्न निवासी शाळा व कॉलेज" : "Gurukul Vidya Mandir And Jr.College Bhose | Sainik Pattern Residential School & College"}
+        description={isMarathi ? "प्री-प्रायमरी (Nursery, LKG, UKG) व इ. १ ली ते १२ वी सैनिक पॅटर्न निवासी स्कूल व कॉलेज. चार एकर निसर्गरम्य परिसर, सुरक्षित वसतिगृह, नो डोनेशन थेट प्रवेश, बारावी नंतर हमखास सरकारी नोकरी." : "Pre-Primary (Nursery, LKG, UKG) & 1st to 12th Std. Sainik Pattern Residential School & College. 4-acre scenic safe campus, secure hostel, direct admission, and assured career prep."}
         canonicalUrl="/"
       />
 
@@ -247,8 +250,8 @@ export const HomePage = () => {
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
                     {isMarathi 
-                      ? (homepageData?.welcomeSection?.introText || 'दंडोबा डोंगर पायथ्याशी वसलेले चार एकरचे भव्य निसर्गरम्य संकुल. इयत्ता १ ली ते १० वी (मराठी व सेमी इंग्रजी) आणि ११ वी १२ वी (आर्टस् व सायन्स PCMB). शाळा, कॉलेज, वसतिगृह, मेस, क्लास, स्पर्धा परीक्षा तयारी आणि क्रीडांगण एकाच सुरक्षित संकुलात उपलब्ध.') 
-                      : 'Lush 4-acre scenic campus nestled at the foothills of Dandoba hills. Classes 1st to 10th (Marathi & Semi-English) and 11th & 12th (Arts & Science PCMB). School, college, hostel, mess, coaching, competitive exam training, and sports grounds all in one secure campus.'}
+                      ? (homepageData?.welcomeSection?.introText || 'दंडोबा डोंगर पायथ्याशी वसलेले चार एकरचे भव्य निसर्गरम्य संकुल. प्री-प्रायमरी (Nursery, LKG, UKG), इयत्ता १ ली ते १० वी (मराठी व सेमी इंग्रजी) आणि ११ वी १२ वी (आर्टस् व सायन्स PCMB). शाळा, कॉलेज, वसतिगृह, मेस, क्लास, स्पर्धा परीक्षा तयारी आणि क्रीडांगण एकाच सुरक्षित संकुलात उपलब्ध.') 
+                      : 'Lush 4-acre scenic campus nestled at the foothills of Dandoba hills. Pre-Primary (Nursery, LKG, UKG), Classes 1st to 10th (Marathi & Semi-English), and 11th & 12th (Arts & Science PCMB). School, college, hostel, mess, coaching, competitive exam training, and sports grounds all in one secure campus.'}
                   </p>
                 </div>
                 <div className="shrink-0 flex flex-col sm:flex-row gap-2.5 sm:gap-3 w-full sm:w-auto pt-1 sm:pt-0">
@@ -289,7 +292,7 @@ export const HomePage = () => {
                   <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-slate-200/80">
                     <img
                       src={homepageData?.aboutSection?.imageUrl || "/images/gallery/campus-features.jpeg"}
-                      alt={isMarathi ? "गुरुकुल भोसे कॅम्पस" : "Gurukul Bhose Campus"}
+                      alt={isMarathi ? "गुरुकुल विद्यामंदिर व ज्युनिअर कॉलेज, भोसे कॅम्पस" : "Gurukul Vidya Mandir And Jr.College Bhose Campus"}
                       loading="lazy"
                       decoding="async"
                       width="800"
@@ -327,8 +330,8 @@ export const HomePage = () => {
                   </h3>
                   <p className="leading-relaxed">
                     {isMarathi 
-                      ? (homepageData?.aboutSection?.description || 'गुरुकुल भोसे निवासी शिक्षण संकुल हे केवळ पुस्तकी शिक्षणापुरते मर्यादित नसून विद्यार्थ्यांचा शारीरिक, मानसिक, बौद्धिक आणि आध्यात्मिक सर्वांगीण विकास घडवून आणणारे केंद्र आहे.') 
-                      : (homepageData?.aboutSection?.descriptionEn || 'Gurukul Bhose Residential Campus extends beyond textbook education to build comprehensive physical, mental, intellectual, and moral development in every child.')}
+                      ? (homepageData?.aboutSection?.description || 'गुरुकुल विद्यामंदिर व ज्युनिअर कॉलेज, भोसे निवासी शिक्षण संकुल हे केवळ पुस्तकी शिक्षणापुरते मर्यादित नसून विद्यार्थ्यांचा शारीरिक, मानसिक, बौद्धिक आणि आध्यात्मिक सर्वांगीण विकास घडवून आणणारे केंद्र आहे.') 
+                      : (homepageData?.aboutSection?.descriptionEn || 'Gurukul Vidya Mandir And Jr.College Bhose Residential Campus extends beyond textbook education to build comprehensive physical, mental, intellectual, and moral development in every child.')}
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
                     <div className="flex items-start gap-2.5 bg-slate-50/90 border border-slate-200/80 rounded-xl p-3 hover:border-gurukul-saffron-300 hover:bg-orange-50/30 transition-colors">
@@ -512,10 +515,10 @@ export const HomePage = () => {
         <ScrollReveal>
           <SectionHeading
             eyebrow={isMarathi ? 'शैक्षणिक शाखा व विभाग' : 'Educational Wings & Academies'}
-            title={isMarathi ? 'गुरुकुल भोसे शिक्षण संकुलाचे शैक्षणिक उपक्रम' : 'Academic Programs at Gurukul Bhose'}
+            title={isMarathi ? 'गुरुकुल विद्यामंदिर व ज्युनिअर कॉलेज, भोसे शैक्षणिक उपक्रम' : 'Academic Programs at Gurukul Vidya Mandir And Jr.College Bhose'}
             subtitle={isMarathi 
-              ? 'इ. ५ वी ते १२ वी शालेय व उच्च माध्यमिक शिक्षण, स्पर्धा परीक्षा आणि व्यावसायिक प्रशिक्षण' 
-              : 'Classes 5th to 12th Schooling, Higher Secondary, Competitive Exams & Skill Development'}
+              ? 'प्री-प्रायमरी (Nursery, LKG, UKG), इ. १ ली ते १२ वी शालेय व उच्च माध्यमिक शिक्षण, स्पर्धा परीक्षा आणि व्यावसायिक प्रशिक्षण' 
+              : 'Pre-Primary (Nursery, LKG, UKG), Classes 1st to 12th Schooling, Higher Secondary, Competitive Exams & Skill Development'}
             className="mb-10"
           />
 
@@ -886,12 +889,12 @@ export const HomePage = () => {
               }
               subtitle={
                 isMarathi
-                  ? (homepageData?.admissionCTA?.description || "इ. १ ली ते १० वी मराठी व सेमी आणि ११ वी १२ वी आर्टस् व सायन्स सैनिक पॅटर्न निवासी शाळा व कॉलेज • नो डोनेशन, थेट प्रवेश")
+                  ? (homepageData?.admissionCTA?.description || "प्री-प्रायमरी (Nursery, LKG, UKG), इ. १ ली ते १० वी मराठी व सेमी आणि ११ वी १२ वी आर्टस् व सायन्स सैनिक पॅटर्न निवासी शाळा व कॉलेज • नो डोनेशन, थेट प्रवेश")
                   : (homepageData?.admissionCTA?.descriptionEn && !/[\u0900-\u097F]/.test(homepageData.admissionCTA.descriptionEn)
                       ? homepageData.admissionCTA.descriptionEn
                       : (homepageData?.admissionCTA?.description && !/[\u0900-\u097F]/.test(homepageData.admissionCTA.description)
                           ? homepageData.admissionCTA.description
-                          : "1st to 12th Std. Sainik Pattern Residential School & College • Direct Admission, No Donation"))
+                          : "Pre-Primary (Nursery, LKG, UKG) & 1st to 12th Std. Sainik Pattern Residential School & College • Direct Admission, No Donation"))
               }
               brochureUrl={institution.brochureUrl}
               phone={primaryPhone}

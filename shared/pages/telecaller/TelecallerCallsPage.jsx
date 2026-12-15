@@ -225,7 +225,12 @@ export const TelecallerCallsPage = () => {
         (l.mobile && l.mobile.includes(q));
 
       const matchStatus = statusFilter === 'ALL' || l.status === statusFilter || l.leadStatus === statusFilter;
-      const matchClass = classFilter === 'ALL' || l.admissionClass === classFilter;
+      const cls = l.admissionClass || '';
+      const matchClass = classFilter === 'ALL' || (
+        /^\d+$/.test(classFilter)
+          ? new RegExp(`(^|\\D)${classFilter}(\\D|$)`).test(cls)
+          : cls.toLowerCase().includes(classFilter.toLowerCase())
+      );
 
       return matchSearch && matchStatus && matchClass;
     });
@@ -325,14 +330,23 @@ export const TelecallerCallsPage = () => {
             className="text-xs sm:text-sm py-2 px-3 rounded-xl border border-slate-200 bg-white font-medium text-slate-700 focus:outline-none"
           >
             <option value="ALL">{isMarathi ? 'सर्व वर्ग (All Classes)' : 'All Classes'}</option>
-            <option value="5th">5th Standard</option>
-            <option value="6th">6th Standard</option>
-            <option value="7th">7th Standard</option>
-            <option value="8th">8th Standard</option>
-            <option value="9th">9th Standard</option>
-            <option value="10th">10th Standard</option>
-            <option value="11th Science">11th Science</option>
-            <option value="12th Science">12th Science</option>
+            <option value="Nursery">{isMarathi ? 'Nursery (नर्सरी)' : 'Nursery'}</option>
+            <option value="LKG">{isMarathi ? 'LKG (एल.के.जी.)' : 'LKG'}</option>
+            <option value="UKG">{isMarathi ? 'UKG (यु.के.जी.)' : 'UKG'}</option>
+            <option value="1">{isMarathi ? 'इ. 1 ली (1st Standard)' : '1st Standard'}</option>
+            <option value="2">{isMarathi ? 'इ. 2 री (2nd Standard)' : '2nd Standard'}</option>
+            <option value="3">{isMarathi ? 'इ. 3 री (3rd Standard)' : '3rd Standard'}</option>
+            <option value="4">{isMarathi ? 'इ. 4 थी (4th Standard)' : '4th Standard'}</option>
+            <option value="5">{isMarathi ? 'इ. 5 वी (5th Standard)' : '5th Standard'}</option>
+            <option value="6">{isMarathi ? 'इ. 6 वी (6th Standard)' : '6th Standard'}</option>
+            <option value="7">{isMarathi ? 'इ. 7 वी (7th Standard)' : '7th Standard'}</option>
+            <option value="8">{isMarathi ? 'इ. 8 वी (8th Standard)' : '8th Standard'}</option>
+            <option value="9">{isMarathi ? 'इ. 9 वी (9th Standard)' : '9th Standard'}</option>
+            <option value="10">{isMarathi ? 'इ. 10 वी (10th Standard)' : '10th Standard'}</option>
+            <option value="11 वी सायन्स">{isMarathi ? 'इ. 11 वी सायन्स' : '11th Science'}</option>
+            <option value="11 वी आर्टस्">{isMarathi ? 'इ. 11 वी आर्टस्' : '11th Arts'}</option>
+            <option value="12 वी सायन्स">{isMarathi ? 'इ. 12 वी सायन्स' : '12th Science'}</option>
+            <option value="12 वी आर्टस्">{isMarathi ? 'इ. 12 वी आर्टस्' : '12th Arts'}</option>
           </select>
 
           <span className="text-xs font-bold text-slate-500 whitespace-nowrap px-2">

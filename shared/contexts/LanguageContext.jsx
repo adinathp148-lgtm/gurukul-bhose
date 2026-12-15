@@ -18,15 +18,15 @@ export const translations = {
     enquiryShort: { mr: 'चौकशी', en: 'Enquiry' }
   },
   header: {
-    schoolName: { mr: 'गुरुकुल भोसे', en: 'Gurukul Bhose' },
+    schoolName: { mr: 'गुरुकुल विद्यामंदिर व ज्युनिअर कॉलेज, भोसे', en: 'Gurukul Vidya Mandir And Jr.College Bhose' },
     tagline: { 
       mr: 'विद्यामंदिर व ज्युनिअर कॉलेज (सैनिक पॅटर्न निवासी)', 
-      en: 'Vidyamandir & Junior College (Sainik Pattern Residential)' 
+      en: 'Sainik Pattern Residential School & College' 
     }
   },
   hero: {
     slide1Badge: { mr: 'प्रवेश सुरू - चालू शैक्षणिक वर्ष', en: 'Admissions Open - Current Academic Year' },
-    slide1Title: { mr: 'गुरुकुल विद्यामंदिर व गुरुकुल जुनियर कॉलेज, भोसे', en: 'Gurukul Vidyamandir & Junior College, Bhose' },
+    slide1Title: { mr: 'गुरुकुल विद्यामंदिर व ज्युनिअर कॉलेज, भोसे', en: 'Gurukul Vidya Mandir And Jr.College Bhose' },
     slide1Subtitle: { mr: 'इ. 5 वी ते 12 वी सैनिक पॅटर्न निवासी स्कूल व कॉलेज', en: '5th to 12th Std. Sainik Pattern Residential School & College' },
     slide1Desc: { mr: 'चार एकर निसर्गरम्य सुरक्षित कॅम्पस, सैनिक शिस्त, दर्जेदार शिक्षण आणि हमखास करिअर यश.', en: '4-acre scenic safe campus, military discipline, quality education and guaranteed career success.' },
     slide2Badge: { mr: 'सैनिक पॅटर्न निवासी तयारी', en: 'Sainik Pattern Residential Preparation' },
@@ -44,7 +44,7 @@ export const translations = {
     defenceBadge: { mr: '✓ NDA, Army, Police भरती पूर्वतयारी', en: '✓ NDA, Army & Police Recruitment Prep' }
   },
   whyChooseUs: {
-    badge: { mr: 'आमची वैशिष्ट्ये (Why Choose Gurukul Bhose)', en: 'Our Key Highlights (Why Choose Gurukul Bhose)' },
+    badge: { mr: 'आमची वैशिष्ट्ये (Why Choose Gurukul Vidya Mandir And Jr.College Bhose)', en: 'Our Key Highlights (Why Choose Gurukul Vidya Mandir And Jr.College Bhose)' },
     title: { mr: 'सैनिक पॅटर्न निवासी शिक्षणाची प्रमुख वैशिष्ट्ये', en: 'Salient Features of Sainik Pattern Residential Education' },
     subtitle: { mr: 'नो डोनेशन • थेट प्रवेश • रोज सकाळ-संध्याकाळ ग्राऊंड • बारावी नंतर हमखास सरकारी नोकरी', en: 'No Donation • Direct Admission • Daily Ground Drills • Assured Government Jobs After 12th' },
     traditionBadge: { mr: '१५ वर्षांची गौरवशाली शैक्षणिक व क्रीडा परंपरा', en: '15 Years of Glorious Academic & Sports Heritage' },
@@ -102,9 +102,11 @@ export const translations = {
   },
   academicPrograms: {
     title: { mr: 'शैक्षणिक विभाग व अकॅडमीज', en: 'Academic Programs & Academies' },
-    subtitle: { mr: 'इयत्ता ५ वी ते १२ वी निवासी शिक्षण आणि विशेष स्पर्धा परीक्षा तयारी', en: 'Class 5th to 12th Residential Schooling and Specialized Exam Prep' },
+    subtitle: { mr: 'प्री-प्रायमरी (Nursery, LKG, UKG), इयत्ता १ ली ते १२ वी निवासी शिक्षण आणि विशेष स्पर्धा परीक्षा तयारी', en: 'Pre-Primary (Nursery, LKG, UKG), Class 1st to 12th Residential Schooling and Specialized Exam Prep' },
     schoolSection: { mr: 'शाळा व ज्युनिअर कॉलेज', en: 'School & Junior College' },
     academiesSection: { mr: 'विशेष अकॅडमीज', en: 'Specialized Academies' },
+    prePrimary: { mr: 'गुरुकुल प्री-प्रायमरी', en: 'Gurukul Pre-Primary' },
+    prePrimaryDesc: { mr: 'Nursery, LKG, UKG (पूर्व प्राथमिक)', en: 'Nursery, LKG, UKG (Pre-Primary)' },
     vidyamandir: { mr: 'गुरुकुल विद्यामंदिर', en: 'Gurukul Vidyamandir' },
     vidyamandirDesc: { mr: 'इ. १ ली ते १० वी (मराठी व सेमी)', en: 'Std. 1st to 10th (Marathi & Semi)' },
     juniorCollege: { mr: 'गुरुकुल जुनियर कॉलेज', en: 'Gurukul Junior College' },
@@ -186,11 +188,11 @@ export const translations = {
     importantNotice: { mr: 'महत्त्वाची सूचना', en: 'Important Notice' }
   },
   footer: {
-    schoolName: { mr: 'गुरुकुल भोसे', en: 'Gurukul Bhose' },
+    schoolName: { mr: 'गुरुकुल विद्यामंदिर व ज्युनिअर कॉलेज, भोसे', en: 'Gurukul Vidya Mandir And Jr.College Bhose' },
     tagline: { mr: 'विद्यामंदिर व ज्युनिअर कॉलेज', en: 'Vidyamandir & Junior College' },
     desc: { 
-      mr: 'गुरुकुल विद्यामंदिर व गुरुकुल जुनियर कॉलेज, भोसे (ता. मिरज, जि. सांगली). इ. ५ वी ते १२ वी सैनिक पॅटर्न निवासी स्कूल व कॉलेज. १५ वर्षे अविरत सेवेत, शेकडो विद्यार्थी सरकारी नोकरीत कार्यरत.', 
-      en: 'Gurukul Vidyamandir & Gurukul Junior College, Bhose (Miraj, Sangli). 5th to 12th Std. Sainik Pattern Residential School & College. 15 years of uninterrupted excellence with hundreds of alumni in government civil & defence services.' 
+      mr: 'गुरुकुल विद्यामंदिर व ज्युनिअर कॉलेज, भोसे (ता. मिरज, जि. सांगली). प्री-प्रायमरी (Nursery, LKG, UKG) व इ. १ ली ते १२ वी सैनिक पॅटर्न निवासी स्कूल व कॉलेज. १५ वर्षे अविरत सेवेत, शेकडो विद्यार्थी सरकारी नोकरीत कार्यरत.', 
+      en: 'Gurukul Vidya Mandir And Jr.College Bhose (Miraj, Sangli). Pre-Primary (Nursery, LKG, UKG) & 1st to 12th Std. Sainik Pattern Residential School & College. 15 years of uninterrupted excellence with hundreds of alumni in government civil & defence services.' 
     },
     badge: { mr: 'सैनिक पॅटर्न निवासी शिक्षण', en: 'Sainik Pattern Residential Education' },
     quickLinks: { mr: 'महत्त्वाचे दुवे (Quick Links)', en: 'Quick Links' },
@@ -201,14 +203,14 @@ export const translations = {
     },
     timing: { mr: 'सोमवार - रविवार: ९ AM - ५ PM (७ दिवस सुरू)', en: 'Monday - Sunday: 9:00 AM - 5:00 PM (Open All 7 Days)' },
     admissionNotice: { 
-      mr: 'चालू शैक्षणिक वर्षामध्ये ५ वी ते १२ वी मराठी व इंग्रजी सेमी तसेच सायन्स व आर्टस् प्रवेश सुरू आहेत.', 
-      en: 'Admissions are open for 5th to 12th Std. (Marathi & Semi-English Medium) and 11th-12th Science & Arts for the current academic session.' 
+      mr: 'चालू शैक्षणिक वर्षामध्ये प्री-प्रायमरी (Nursery, LKG, UKG), इ. १ ली ते १० वी मराठी व सेमी-इंग्रजी तसेच ११ वी व १२ वी सायन्स व आर्टस् प्रवेश सुरू आहेत.', 
+      en: 'Admissions are open for Pre-Primary (Nursery, LKG, UKG), 1st to 10th Std. (Marathi & Semi-English Medium), and 11th-12th Science & Arts for the current academic session.' 
     },
     allRightsReserved: { mr: 'सर्व हक्क राखीव.', en: 'All rights reserved.' }
   },
   admin: {
     crmHeader: { mr: 'गुरुकुल ऍडमिशन व लीड मॅनेजमेंट CRM', en: 'Gurukul Admission & Lead CRM' },
-    crmSubHeader: { mr: 'गुरुकुल विद्यामंदिर व ज्युनिअर कॉलेज, भोसे (ता. मिरज, सांगली)', en: 'Gurukul Vidyamandir & Junior College, Bhose (Miraj, Sangli)' },
+    crmSubHeader: { mr: 'गुरुकुल विद्यामंदिर व ज्युनिअर कॉलेज, भोसे (ता. मिरज, सांगली)', en: 'Gurukul Vidya Mandir And Jr.College Bhose (Miraj, Sangli)' },
     dashboard: { mr: 'डॅशबोर्ड (Dashboard)', en: 'Dashboard' },
     telecallers: { mr: 'टेलिकॉलर व्यवस्थापन (Telecallers)', en: 'Telecallers' },
     leads: { mr: 'लीड मॅनेजमेंट (Leads CRM)', en: 'Leads CRM' },

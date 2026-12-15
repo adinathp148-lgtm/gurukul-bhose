@@ -140,7 +140,7 @@ export const TelecallerRegisterPage = () => {
           <p className="text-xs text-slate-500 mt-1">
             {isMarathi 
               ? 'गुरुकुल भोसे प्रवेश व कॉलिंग टीममध्ये आपले स्वागत आहे' 
-              : 'Join Gurukul Bhose Admission & Calling Team'}
+              : 'Join Gurukul Vidya Mandir And Jr.College Bhose Admission & Calling Team'}
           </p>
         </div>
 

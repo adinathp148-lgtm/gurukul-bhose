@@ -111,15 +111,15 @@ export const GalleryPage = () => {
   return (
     <div className="space-y-16 pb-16">
       <SEO
-        title={isMarathi ? 'फोटो गॅलरी | गुरुकुल भोसे' : 'Photo Gallery | Gurukul Bhose'}
+        title={isMarathi ? 'फोटो गॅलरी | गुरुकुल विद्यामंदिर व ज्युनिअर कॉलेज, भोसे' : 'Photo Gallery | Gurukul Vidya Mandir And Jr.College Bhose'}
         description={isMarathi
           ? 'गुरुकुल भोसे ४ एकर निसर्गरम्य कॅम्पस, सैनिक शिस्त कवायत, खेळाचे मैदान, सायन्स लॅब, स्नेहसंमेलन व निकाल फोटो गॅलरी.'
-          : 'Explore Gurukul Bhose 4-acre scenic campus, Sainik discipline drills, sports grounds, science labs, annual gatherings, and student results.'}
+          : 'Explore Gurukul Vidya Mandir And Jr.College Bhose 4-acre scenic campus, Sainik discipline drills, sports grounds, science labs, annual gatherings, and student results.'}
       />
 
       <PageHeader
         badge={isMarathi ? 'कॅम्पस छायाचित्रे' : 'Campus Moments'}
-        title={isMarathi ? 'गुरुकुल भोसे फोटो गॅलरी' : 'Gurukul Bhose Photo Gallery'}
+        title={isMarathi ? 'गुरुकुल विद्यामंदिर व ज्युनिअर कॉलेज, भोसे फोटो गॅलरी' : 'Gurukul Vidya Mandir And Jr.College Bhose Photo Gallery'}
         subtitle={isMarathi
           ? '४ एकर सुरक्षित व प्रशस्त संकुल, सैनिक शिस्त, क्रीडांगण आणि शालेय उपक्रमांची क्षणचित्रे'
           : 'Glimpses of our 4-acre secure campus, military discipline, sports grounds, and school activities'}

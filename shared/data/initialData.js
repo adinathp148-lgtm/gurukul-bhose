@@ -2,10 +2,10 @@
 // Source: https://gurukulbhose.com/
 
 export const institutionInfo = {
-  name: "गुरुकुल विद्यामंदिर व गुरुकुल जुनियर कॉलेज, भोसे",
-  nameEn: "Gurukul Vidyamandir & Gurukul Junior College, Bhose",
-  tagline: "इ. 5 वी ते 12 वी सैनिक पॅटर्न निवासी स्कूल व कॉलेज",
-  taglineEn: "1st to 12th Std. Sainik Pattern Residential School & College",
+  name: "गुरुकुल विद्यामंदिर व ज्युनिअर कॉलेज, भोसे",
+  nameEn: "Gurukul Vidya Mandir And Jr.College Bhose",
+  tagline: "प्री-प्रायमरी (Nursery, LKG, UKG) व इ. 1 ली ते 12 वी सैनिक पॅटर्न निवासी स्कूल व कॉलेज",
+  taglineEn: "Pre-Primary (Nursery, LKG, UKG) & 1st to 12th Std. Sainik Pattern Residential School & College",
   address: "दंडोबा डोंगर पायथ्याला, यल्लामा मंदिर जवळ, मिरज-पंढरपूर हायवे लगत, नायरा पेट्रोल पंपाच्या मागे, भोसे, तालुका- मिरज, जिल्हा-सांगली.",
   addressEn: "Foothills of Dandoba, Near Yallamma Temple, Adjacent to Miraj-Pandharpur Highway, Behind Nayara Petrol Pump, Bhose, Tal. Miraj, Dist. Sangli.",
   phones: ["9850449800", "9850449808", "7020260968"],
@@ -31,10 +31,10 @@ export const institutionInfo = {
 export const heroSlides = [
   {
     id: "slide-1",
-    title: "गुरुकुल विद्यामंदिर व गुरुकुल जुनियर कॉलेज, भोसे",
-    titleEn: "Gurukul Vidyamandir & Junior College, Bhose",
-    subtitle: "इ. 5 वी ते 12 वी सैनिक पॅटर्न निवासी स्कूल व कॉलेज",
-    subtitleEn: "5th to 12th Std. Sainik Pattern Residential School & College",
+    title: "गुरुकुल विद्यामंदिर व ज्युनिअर कॉलेज, भोसे",
+    titleEn: "Gurukul Vidya Mandir And Jr.College Bhose",
+    subtitle: "प्री-प्रायमरी (Nursery, LKG, UKG) व इ. 1 ली ते 12 वी सैनिक पॅटर्न निवासी स्कूल व कॉलेज",
+    subtitleEn: "Pre-Primary (Nursery, LKG, UKG) & 1st to 12th Std. Sainik Pattern Residential School & College",
     badge: "प्रवेश सुरू - चालू शैक्षणिक वर्ष",
     badgeEn: "Admissions Open - Current Academic Year",
     description: "चार एकर निसर्गरम्य सुरक्षित कॅम्पस, सैनिक शिस्त, दर्जेदार शिक्षण आणि हमखास करिअर यश.",
@@ -82,11 +82,11 @@ export const heroSlides = [
     image: "/images/gallery/campus-slide-3.jpg",
     imageUrl: "/images/gallery/campus-slide-3.jpg",
     ctaText: "आमच्याबद्दल जाणून घ्या",
-    ctaTextEn: "About Gurukul Bhose",
+    ctaTextEn: "About Gurukul Vidya Mandir And Jr.College Bhose",
     ctaLink: "/about",
     active: true,
     displayOrder: 3,
-    ctaPrimary: { text: "आमच्याबद्दल जाणून घ्या", textEn: "About Gurukul Bhose", link: "/about" },
+    ctaPrimary: { text: "आमच्याबद्दल जाणून घ्या", textEn: "About Gurukul Vidya Mandir And Jr.College Bhose", link: "/about" },
     ctaSecondary: { text: "व्हिडिओ पहा", textEn: "Watch Videos", link: "/videos" }
   }
 ];
@@ -202,6 +202,34 @@ export const programsList = [
 export const institutionsList = programsList;
 
 export const coursesList = [
+  {
+    id: "c-pre-primary",
+    slug: "pre-primary-nursery-lkg-ukg",
+    title: "पूर्व प्राथमिक - प्री-प्रायमरी (Nursery, LKG, UKG)",
+    programId: "vidyamandir",
+    programName: "गुरुकुल प्री-प्रायमरी",
+    pattern: "आनंददायी इंग्रजी माध्यम",
+    category: "प्री-प्रायमरी",
+    duration: "३ वर्षे (Nursery, LKG, UKG)",
+    eligibility: "वयोमर्यादा ३ ते ६ वर्षे (थेट प्रवेश, कोणतीही देणगी नाही)",
+    description: "हसत-खेळत आनंददायी इंग्रजी शिक्षण, सुसंस्कार, शब्द व अंक ओळख, चित्रकला, गोष्टकथन आणि बालवयातच मूलभूत कौशल्यांचा भक्कम विकास.",
+    features: [
+      "Nursery, LKG व UKG साठी स्वतंत्र आनंददायी वर्गखोल्या",
+      "खेळातून शिक्षण (Activity-Based Learning) व सुसंस्कार",
+      "इंग्रजी व मराठी संभाषण, शब्द व अंक ओळख",
+      "तज्ज्ञ व प्रेमळ महिला शिक्षिकांचे वैयक्तिक लक्ष",
+      "सुरक्षित, CCTV युक्त व निसर्गरम्य शालेय परिसर"
+    ],
+    syllabus: [
+      "इंग्रजी व मराठी अक्षरओळख, ध्वनीज्ञान (Phonics) व कविता",
+      "मूलभूत अंकगणित, आकार, रंग व निसर्ग ओळख",
+      "चित्रकला, हस्तकला, गायन व गोष्टींच्या माध्यमातून शिक्षण",
+      "नियमित श्लोक पठण, योगासने व चांगल्या सवयी",
+      "इनडोअर व आउटडोअर खेळातून शारीरिक व बौद्धिक विकास"
+    ],
+    careerScope: "इयत्ता १ ली साठी उत्तम तयारी, आत्मविश्वास, सुसंस्कार आणि भाषिक कौशल्यांचा भक्कम पाया.",
+    imageUrl: "/images/gallery/campus-slide-1.jpg"
+  },
   {
     id: "c-vidyamandir-5-10",
     slug: "vidyamandir-1st-10th",
@@ -415,7 +443,7 @@ export const facilitiesList = [
 ];
 
 export const featuresList = [
-  "नो डोनेशन, टक्केवारीची अट नाही. १ ली ते १० वी मराठी व सेमी तसेच ११ वी १२ वी आर्ट, सायन्सला थेट प्रवेश.",
+  "नो डोनेशन, टक्केवारीची अट नाही. प्री-प्रायमरी (Nursery, LKG, UKG), १ ली ते १० वी मराठी व सेमी तसेच ११ वी १२ वी आर्ट, सायन्सला थेट प्रवेश.",
   "उत्कृष्ट राहणे + नाष्टा + जेवण + कॉलेज + क्लास + अभ्यास + ग्राऊंड + स्पर्धा परीक्षा अभ्यास एकाच ठिकाणी.",
   "१२ वी पास झाल्यानंतर हमखास सरकारी नोकरी पूर्वतयारी.",
   "१ ली ते १० वी शाळेच्या अभ्यासासोबत स्कॉलरशिप, नवोदय विद्यालय, सैनिक स्कूल, NMMS, NTS, SPI, NDA परीक्षांची तयारी.",
@@ -432,11 +460,11 @@ export const featuresList = [
 export const noticesList = [
   {
     id: "notice-1",
-    title: "चालू शैक्षणिक वर्षासाठी इ. 5 वी ते 12 वी सैनिक पॅटर्न निवासी प्रवेश सुरू",
+    title: "चालू शैक्षणिक वर्षासाठी प्री-प्रायमरी व इ. 1 ली ते 12 वी सैनिक पॅटर्न निवासी प्रवेश सुरू",
     date: "2026-06-01",
     category: "प्रवेश (Admission)",
     isImportant: true,
-    description: "इ. 1 ली ते 10 वी (मराठी व सेमी माध्यम) तसेच 11 वी व 12 वी आर्टस् व सायन्स (सैनिक पॅटर्न निवासी) प्रवेशासाठी त्वरित संपर्क साधा. मर्यादित जागा शिल्लक.",
+    description: "प्री-प्रायमरी (Nursery, LKG, UKG), इ. 1 ली ते 10 वी (मराठी व सेमी माध्यम) तसेच 11 वी व 12 वी आर्टस् व सायन्स (सैनिक पॅटर्न निवासी) प्रवेशासाठी त्वरित संपर्क साधा. मर्यादित जागा शिल्लक.",
     downloadLink: institutionInfo.brochureUrl,
     pdfName: "Gurukul_Bhose_Admission_Brochure_2026.pdf"
   },

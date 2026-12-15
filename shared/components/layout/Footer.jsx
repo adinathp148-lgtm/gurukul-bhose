@@ -97,7 +97,7 @@ export const Footer = ({ showStaffLink = true }) => {
     ? (rawCopyright || `© ${new Date().getFullYear()} गुरुकुल विद्यामंदिर व गुरुकुल जुनियर कॉलेज, भोसे. सर्व हक्क राखीव.`)
     : (websiteSettings?.footerCopyrightEn || (rawCopyright && !hasDevanagari(rawCopyright)
       ? rawCopyright
-      : `© ${new Date().getFullYear()} Gurukul Vidyamandir & Gurukul Junior College, Bhose. All rights reserved.`));
+      : `© ${new Date().getFullYear()} Gurukul Vidya Mandir And Jr.College Bhose. All rights reserved.`));
 
   return (
     <footer className="bg-gurukul-navy-950 text-slate-300 relative border-t-4 border-gurukul-saffron-500">
@@ -116,14 +116,14 @@ export const Footer = ({ showStaffLink = true }) => {
             <div className="flex items-center gap-3">
               <img 
                 src="/gurukul-logo.png" 
-                alt="गुरुकुल भोसे Logo" 
+                alt="Gurukul Vidya Mandir And Jr.College Bhose Logo" 
                 width="48"
                 height="48"
                 loading="lazy"
                 className="w-12 h-12 object-contain bg-white/10 backdrop-blur-sm rounded-xl p-1 shadow-lg shrink-0" 
               />
               <div>
-                <h2 className="font-bold text-white text-base">{isMarathi ? 'गुरुकुल भोसे' : 'Gurukul Bhose'}</h2>
+                <h2 className="font-bold text-white text-sm sm:text-base leading-snug">{isMarathi ? 'गुरुकुल विद्यामंदिर व ज्युनिअर कॉलेज, भोसे' : 'Gurukul Vidya Mandir And Jr.College Bhose'}</h2>
                 <p className="text-xs text-gurukul-saffron-400 font-medium">
                   {taglineText}
                 </p>
@@ -132,8 +132,8 @@ export const Footer = ({ showStaffLink = true }) => {
 
             <p className="text-xs text-slate-400 leading-relaxed">
               {isMarathi
-                ? 'गुरुकुल विद्यामंदिर व गुरुकुल जुनियर कॉलेज, भोसे (ता. मिरज, जि. सांगली). इ. ५ वी ते १२ वी सैनिक पॅटर्न निवासी स्कूल व कॉलेज. १५ वर्षे अविरत सेवेत, शेकडो विद्यार्थी सरकारी नोकरीत कार्यरत.'
-                : 'Gurukul Vidyamandir & Gurukul Junior College, Bhose (Miraj, Sangli). 5th to 12th Std. Sainik Pattern Residential School & College. 15 years in dedicated service with hundreds of successful alumni in civil & defence jobs.'}
+                ? 'गुरुकुल विद्यामंदिर व गुरुकुल जुनियर कॉलेज, भोसे (ता. मिरज, जि. सांगली). प्री-प्रायमरी (Nursery, LKG, UKG) व इ. १ ली ते १२ वी सैनिक पॅटर्न निवासी स्कूल व कॉलेज. १५ वर्षे अविरत सेवेत, शेकडो विद्यार्थी सरकारी नोकरीत कार्यरत.'
+                : 'Gurukul Vidya Mandir And Jr.College Bhose (Miraj, Sangli). Pre-Primary (Nursery, LKG, UKG) & 1st to 12th Std. Sainik Pattern Residential School & College. 15 years in dedicated service with hundreds of successful alumni in civil & defence jobs.'}
             </p>
 
             <div className="pt-2">
@@ -239,8 +239,8 @@ export const Footer = ({ showStaffLink = true }) => {
             </h2>
             <p className="text-xs text-slate-400">
               {isMarathi 
-                ? 'चालू शैक्षणिक वर्षामध्ये ५ वी ते १२ वी मराठी व इंग्रजी सेमी तसेच सायन्स व आर्टस् प्रवेश सुरू आहेत.'
-                : 'Admissions are open for 5th to 12th Std. (Marathi & Semi-English Medium) and 11th & 12th Science and Arts.'}
+                ? 'चालू शैक्षणिक वर्षामध्ये प्री-प्रायमरी (Nursery, LKG, UKG), इ. १ ली ते १० वी मराठी व सेमी-इंग्रजी तसेच ११ वी व १२ वी सायन्स व आर्टस् प्रवेश सुरू आहेत.'
+                : 'Admissions are open for Pre-Primary (Nursery, LKG, UKG), 1st to 10th Std. (Marathi & Semi-English Medium), and 11th & 12th Science and Arts.'}
             </p>
 
             <a 
