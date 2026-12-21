@@ -379,17 +379,6 @@ export const Footer = ({ showStaffLink = true }) => {
                       >
                         {isMarathi ? '+ समुपदेशक नोंदणी' : '+ Register'}
                       </a>
-                      <span className="text-slate-600">|</span>
-                      <a
-                        href={crmUrls.adminRegister}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => setCrmMenuOpen(false)}
-                        className="font-bold text-blue-400 hover:text-blue-300 text-[11px] transition-colors"
-                        title={isMarathi ? 'अ‍ॅडमिन नोंदणी' : 'Admin Register'}
-                      >
-                        {isMarathi ? '+ अ‍ॅडमिन' : '+ Admin'}
-                      </a>
                     </div>
                   </div>
                 </div>
