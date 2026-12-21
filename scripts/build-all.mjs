@@ -85,6 +85,15 @@ function syncDist() {
     copyDirContents(path.join(distTelecaller, 'assets'), distAssets);
     console.log('✓ Merged dist/telecaller/assets -> dist/assets');
   }
+
+  // Ensure .htaccess is copied to dist/ root for Hostinger / Apache / LiteSpeed hosting
+  const htaccessSrc = fs.existsSync(path.join(rootDir, 'apps/public-website/public/.htaccess'))
+    ? path.join(rootDir, 'apps/public-website/public/.htaccess')
+    : path.join(rootDir, 'public/.htaccess');
+  if (fs.existsSync(htaccessSrc)) {
+    fs.copyFileSync(htaccessSrc, path.join(distDir, '.htaccess'));
+    console.log('✓ Synced .htaccess -> dist/.htaccess (Hostinger/Apache SPA routing)');
+  }
 }
 
 async function main() {
