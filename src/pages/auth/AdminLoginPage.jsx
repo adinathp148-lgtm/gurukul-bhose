@@ -3,6 +3,7 @@ import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { Shield, Lock, Mail, ArrowRight, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useLanguage } from '../../contexts/LanguageContext';
+import { ALLOWED_ADMIN_EMAIL, isAuthorizedAdminEmail } from '../../services/auth/authService';
 import { Button } from '../../components/common/Button';
 import { Modal } from '../../components/common/Modal';
 
@@ -18,12 +19,12 @@ export const AdminLoginPage = () => {
   const [successMessage, setSuccessMessage] = useState(location.state?.successMessage || null);
   const [loading, setLoading] = useState(false);
 
-  // Auto-redirect if already logged in as active admin
-  useEffect(() => {
-    if (currentUser && (currentUser.role === 'admin' || currentUser.role === 'super_admin' || currentUser.role === 'superadmin') && currentUser.status === 'active') {
-      navigate('/admin/dashboard', { replace: true });
-    }
-  }, [currentUser, navigate]);
+  const isCurrentUserAdmin = Boolean(
+    currentUser &&
+    isAuthorizedAdminEmail(currentUser.email) &&
+    (currentUser.role === 'admin' || currentUser.role === 'super_admin' || currentUser.role === 'superadmin') &&
+    currentUser.status === 'active'
+  );
 
   // Clear credentials on mount or navigation unless explicitly passed from registration
   useEffect(() => {
@@ -42,9 +43,18 @@ export const AdminLoginPage = () => {
 
   const handleLogin = async (e) => {
     e.preventDefault();
-    setLoading(true);
     setError(null);
 
+    if (!isAuthorizedAdminEmail(email)) {
+      setError(
+        isMarathi
+          ? `अधिकृत नसलेला ईमेल! ॲडमिन लॉगिन फक्त ${ALLOWED_ADMIN_EMAIL} या अधिकृत ईमेल पत्त्यानेच करता येईल.`
+          : `Unauthorized email! Admin login is only allowed with ${ALLOWED_ADMIN_EMAIL}.`
+      );
+      return;
+    }
+
+    setLoading(true);
     const res = await login(email, password, 'admin');
     if (res.success) {
       if (res.user.role === 'telecaller') {
@@ -60,6 +70,14 @@ export const AdminLoginPage = () => {
 
   const handleResetSubmit = async (e) => {
     e.preventDefault();
+    if (!isAuthorizedAdminEmail(resetEmail)) {
+      setResetStatus({
+        loading: false,
+        message: null,
+        error: `पासवर्ड रीसेट फक्त अधिकृत ॲडमिन ईमेल (${ALLOWED_ADMIN_EMAIL}) साठीच उपलब्ध आहे.`
+      });
+      return;
+    }
     setResetStatus({ loading: true, message: null, error: null });
     const res = await requestPasswordReset(resetEmail);
     if (res.success) {
@@ -107,6 +125,46 @@ export const AdminLoginPage = () => {
             <div className="flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0 text-red-600" />
               <span className="font-medium">{error}</span>
+            </div>
+          </div>
+        )}
+
+        {/* Admin Active Session Notice (does not auto-redirect so login page always opens) */}
+        {isCurrentUserAdmin && (
+          <div className="mb-5 p-3.5 rounded-2xl bg-blue-50 border border-blue-200 text-blue-900 text-xs space-y-2">
+            <div className="flex items-start gap-2">
+              <Shield className="w-4 h-4 shrink-0 text-blue-600 mt-0.5" />
+              <div>
+                <p className="font-bold">
+                  {isMarathi ? 'सध्या ॲडमिन खात्याने लॉग इन आहात' : 'Currently signed in as Admin'}
+                </p>
+                <p className="text-[11px] text-blue-800 mt-0.5">
+                  {isMarathi
+                    ? `(${currentUser.email || 'Admin'}) दुसऱ्या खात्याने लॉगिन करण्यासाठी खाली माहिती भरा किंवा थेट डॅशबोर्डवर जा.`
+                    : `(${currentUser.email || 'Admin'}) Sign in below to switch accounts or continue to dashboard.`}
+                </p>
+              </div>
+            </div>
+            <div className="pt-1.5 border-t border-blue-200/70 flex items-center justify-between">
+              <button
+                type="button"
+                onClick={async () => {
+                  await logout();
+                  setError(null);
+                  setEmail('');
+                  setPassword('');
+                }}
+                className="font-bold text-red-700 hover:text-red-900 underline text-[11px]"
+              >
+                {isMarathi ? 'खाते बदला (लॉगआउट)' : 'Switch Account (Logout)'}
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate('/admin/dashboard', { replace: true })}
+                className="font-bold text-blue-700 hover:text-blue-900 underline text-[11px]"
+              >
+                {isMarathi ? 'डॅशबोर्डवर जा →' : 'Go to Dashboard →'}
+              </button>
             </div>
           </div>
         )}
@@ -246,7 +304,7 @@ export const AdminLoginPage = () => {
                 required
                 value={resetEmail}
                 onChange={(e) => setResetEmail(e.target.value)}
-                placeholder="admin@gurukulbhose.com"
+                placeholder="gurukulbhose@gmail.com"
                 className="w-full text-xs px-3 py-2 border rounded-lg"
               />
             </div>

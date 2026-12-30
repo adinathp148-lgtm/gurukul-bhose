@@ -8,6 +8,7 @@ const __dirname = path.dirname(__filename);
 
 export default defineConfig({
   root: path.resolve(__dirname),
+  envDir: path.resolve(__dirname, '../..'),
   plugins: [react()],
   resolve: {
     alias: {

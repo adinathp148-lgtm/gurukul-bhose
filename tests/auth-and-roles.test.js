@@ -190,37 +190,43 @@ test('8. Password reset validation', () => {
   assert.ok(!emailRegex.test('invalid-email-address'));
 });
 
-test('9. Admin login role preservation: Admin does not degrade to Telecaller', async () => {
-  const { determineUserRole } = await import('../shared/services/auth/authService.js');
+test('9. Strict Admin Email Enforcement: Only gurukulbhose@gmail.com allowed for Admin login', async () => {
+  const { determineUserRole, loginWithEmail, ALLOWED_ADMIN_EMAIL, isAuthorizedAdminEmail } = await import('../shared/services/auth/authService.js');
 
-  // Case A: Admin portal login with null custom claim and missing profile
+  assert.equal(ALLOWED_ADMIN_EMAIL, 'gurukulbhose@gmail.com');
+  assert.equal(isAuthorizedAdminEmail('gurukulbhose@gmail.com'), true);
+  assert.equal(isAuthorizedAdminEmail('  GURUKULBHOSE@GMAIL.COM  '), true);
+  assert.equal(isAuthorizedAdminEmail('other@gmail.com'), false);
+  assert.equal(isAuthorizedAdminEmail('admin@gurukulbhose.com'), false);
+
+  // Case A: Authorized admin email on admin portal
   const roleA = determineUserRole({
     customRole: undefined,
     profileData: null,
-    email: 'admin@gurukulbhose.com',
+    email: 'gurukulbhose@gmail.com',
     portalHint: 'admin'
   });
-  assert.equal(roleA, 'admin', 'admin@gurukulbhose.com must be identified as admin');
+  assert.equal(roleA, 'admin', 'gurukulbhose@gmail.com must be identified as admin');
 
-  // Case B: Superadmin portal login
+  // Case B: Authorized admin email on super_admin portal
   const roleB = determineUserRole({
     customRole: undefined,
     profileData: null,
-    email: 'superadmin@gurukulbhose.com',
+    email: 'gurukulbhose@gmail.com',
     portalHint: 'super_admin'
   });
-  assert.equal(roleB, 'super_admin', 'superadmin@gurukulbhose.com must be identified as super_admin');
+  assert.equal(roleB, 'super_admin', 'gurukulbhose@gmail.com on super_admin portal must be super_admin');
 
-  // Case C: Admin email logging in without custom claims
+  // Case C: Unauthorized email attempting admin portal is rejected
   const roleC = determineUserRole({
-    customRole: undefined,
-    profileData: null,
-    email: 'principal@gurukulbhose.com',
+    customRole: 'admin',
+    profileData: { role: 'admin', status: 'active' },
+    email: 'someoneelse@gmail.com',
     portalHint: 'admin'
   });
-  assert.equal(roleC, 'admin', 'principal email must be recognized as admin');
+  assert.equal(roleC, 'unauthorized', 'Non-authorized email must never get admin role');
 
-  // Case D: Pure telecaller email logging in
+  // Case D: Pure telecaller email logging in on telecaller portal
   const roleD = determineUserRole({
     customRole: undefined,
     profileData: null,
@@ -229,14 +235,13 @@ test('9. Admin login role preservation: Admin does not degrade to Telecaller', a
   });
   assert.equal(roleD, 'telecaller', 'telecaller must be identified as telecaller');
 
-  // Case E: Generic user logging in on admin portal defaults to admin NOT telecaller
-  const roleE = determineUserRole({
-    customRole: undefined,
-    profileData: null,
-    email: 'user@gurukulbhose.com',
-    portalHint: 'admin'
-  });
-  assert.equal(roleE, 'admin', 'Logging in on Admin portal must default to admin');
+  // Case E: loginWithEmail blocks any email other than gurukulbhose@gmail.com on admin portal
+  const blockedLogin = await loginWithEmail('random@gmail.com', 'anypassword', 'admin');
+  assert.equal(blockedLogin.success, false, 'Random email must be rejected on admin portal');
+  assert.match(blockedLogin.error, /gurukulbhose@gmail\.com/);
+
+  const blockedSuperLogin = await loginWithEmail('admin@gurukulbhose.com', 'anypassword', 'super_admin');
+  assert.equal(blockedSuperLogin.success, false, 'Other email must be rejected on super_admin portal');
 });
 
 test('10. Firestore Rules: Self-registration & Notification permissions verification', async () => {
