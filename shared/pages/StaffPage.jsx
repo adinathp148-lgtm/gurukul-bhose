@@ -37,7 +37,7 @@ export const StaffPage = () => {
 
   // Direct Staff CRM / Login URL
   const crmUrls = {
-    login: `${getAdminPanelUrl()}/login`,
+    login: `${getAdminPanelUrl()}/admin/register`,
     telecaller: getTelecallerPanelUrl()
   };
 

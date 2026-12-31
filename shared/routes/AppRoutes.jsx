@@ -27,6 +27,7 @@ import { StaffPage } from '../pages/StaffPage';
 // Dedicated Auth Login Pages
 import { SuperAdminLoginPage } from '../pages/auth/SuperAdminLoginPage';
 import { AdminLoginPage } from '../pages/auth/AdminLoginPage';
+import { AdminRegisterPage } from '../pages/auth/AdminRegisterPage';
 import { TelecallerLoginPage } from '../pages/auth/TelecallerLoginPage';
 
 // Admin / Super Admin Pages
@@ -114,6 +115,7 @@ export const AppRoutes = () => {
       {/* 2. Public Authentication Portals */}
       <Route path="/super-admin/login" element={<SuperAdminLoginPage />} />
       <Route path="/admin/login" element={<AdminLoginPage />} />
+      <Route path="/admin/register" element={<AdminRegisterPage />} />
       <Route path="/telecaller/login" element={<TelecallerLoginPage />} />
 
       {/* 3. Protected Admin & Super Admin Workspace */}
