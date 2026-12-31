@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useLanguage } from '../../contexts/LanguageContext';
+import { ALLOWED_ADMIN_EMAIL, isAuthorizedAdminEmail } from '../../services/auth/authService';
 import { Button } from '../../components/common/Button';
 
 export const AdminRegisterPage = () => {
@@ -52,6 +53,15 @@ export const AdminRegisterPage = () => {
 
     if (!formData.email.trim() || !formData.email.includes('@')) {
       setError(isMarathi ? 'कृपया अधिकृत वैध ईमेल पत्ता प्रविष्ट करा.' : 'Please enter a valid official email address.');
+      return;
+    }
+
+    if (!isAuthorizedAdminEmail(formData.email)) {
+      setError(
+        isMarathi
+          ? `अधिकृत नसलेला ईमेल! ॲडमिन नोंदणी फक्त ${ALLOWED_ADMIN_EMAIL} या अधिकृत ईमेल पत्त्यासाठीच उपलब्ध आहे.`
+          : `Unauthorized email! Admin registration is only allowed for ${ALLOWED_ADMIN_EMAIL}.`
+      );
       return;
     }
 

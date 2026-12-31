@@ -137,8 +137,9 @@ export const AuthProvider = ({ children }) => {
               ? rawFullName
               : (isAuthorizedAdminEmail(firebaseUser.email) ? 'Gurukul Bhose Admin' : (rawFullName || firebaseUser.email?.split('@')[0] || 'User'));
 
-            // If unauthorized on admin route, clear session and do not promote
+            // If unauthorized on admin route, sign out and clear session so unauthorized users cannot stay logged in
             if (normalizedRole === 'unauthorized') {
+              await logoutUser().catch(() => {});
               setCurrentUser(null);
               setUserProfile(null);
               localStorage.removeItem('gurukul_active_user');
@@ -300,17 +301,18 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  // Demo account switch helper for testing role views
+  // Demo account switch helper (strictly disabled in live Firebase production)
   const switchDemoAccount = (roleType) => {
+    if (isConfigured) return;
     let target = demoUsers[0];
     if (roleType === 'superadmin' || roleType === 'super_admin') {
-      target = demoUsers.find(u => u.role === 'superadmin' || u.role === 'super_admin') || demoUsers[0];
+      target = demoUsers.find(u => (u.role === 'superadmin' || u.role === 'super_admin') && isAuthorizedAdminEmail(u.email)) || null;
     } else if (roleType === 'admin') {
-      target = demoUsers.find(u => u.role === 'admin') || demoUsers[1];
+      target = demoUsers.find(u => u.role === 'admin' && isAuthorizedAdminEmail(u.email)) || null;
     } else if (roleType === 'telecaller') {
       target = demoUsers.find(u => u.role === 'telecaller') || null;
-      if (!target) return;
     }
+    if (!target) return;
     setCurrentUser(target);
     setUserProfile(target);
     localStorage.setItem('gurukul_active_user', JSON.stringify(target));
@@ -326,8 +328,8 @@ export const AuthProvider = ({ children }) => {
   // Telecaller role is strictly active ONLY when approved by admin
   const isPendingApproval = rawStatus === 'pending' || rawStatus === 'pending_approval' || rawRole === 'pending_applicant';
   const isTelecaller = rawRole === 'telecaller' && !isPendingApproval && rawStatus === 'active';
-  const canManageUsers = isSuperAdmin || rawRole === 'admin';
-  const canAccessAllLeads = isSuperAdmin || rawRole === 'admin';
+  const canManageUsers = isAdmin;
+  const canAccessAllLeads = isAdmin;
 
   const role = isSuperAdmin ? 'super_admin' : (isPendingApproval ? 'pending_applicant' : rawRole);
 

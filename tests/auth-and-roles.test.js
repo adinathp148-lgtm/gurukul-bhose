@@ -242,23 +242,54 @@ test('9. Strict Admin Email Enforcement: Only gurukulbhose@gmail.com allowed for
 
   const blockedSuperLogin = await loginWithEmail('admin@gurukulbhose.com', 'anypassword', 'super_admin');
   assert.equal(blockedSuperLogin.success, false, 'Other email must be rejected on super_admin portal');
+
+  // Case F: createAdminAccount & registerAdminAccount reject any email other than gurukulbhose@gmail.com
+  const { createAdminAccount, registerAdminAccount } = await import('../shared/services/auth/authService.js');
+  const blockedCreate = await createAdminAccount({ fullName: 'Fake Admin', email: 'fake@gmail.com' });
+  assert.equal(blockedCreate.success, false, 'createAdminAccount must reject unauthorized email');
+  assert.match(blockedCreate.error, /gurukulbhose@gmail\.com/);
+
+  const blockedRegister = await registerAdminAccount({
+    fullName: 'Fake Admin',
+    email: 'fake@gmail.com',
+    password: 'password123'
+  });
+  assert.equal(blockedRegister.success, false, 'registerAdminAccount must reject unauthorized email');
+  assert.match(blockedRegister.error, /gurukulbhose@gmail\.com/);
 });
 
-test('10. Firestore Rules: Self-registration & Notification permissions verification', async () => {
+test('10. Firestore Rules: Strict Admin Email & Telecaller Self-registration verification', async () => {
   const fs = await import('node:fs');
   const path = await import('node:path');
   const rulesPath = path.resolve('firestore.rules');
   const content = fs.readFileSync(rulesPath, 'utf8');
 
-  // 1. users/{userId} self-registration
+  // 0. Strict Admin Email helper
+  assert.match(
+    content,
+    /function isAuthorizedAdminEmail\(\)[\s\S]*?gurukulbhose@gmail\.com/,
+    'firestore.rules must restrict admin privileges to gurukulbhose@gmail.com'
+  );
+  assert.match(
+    content,
+    /function isSuperAdmin\(\)[\s\S]*?isAuthorizedAdminEmail\(\)/,
+    'isSuperAdmin() must require isAuthorizedAdminEmail()'
+  );
+  assert.match(
+    content,
+    /function isAdmin\(\)[\s\S]*?isAuthorizedAdminEmail\(\)/,
+    'isAdmin() must require isAuthorizedAdminEmail()'
+  );
+
+  // 1. users/{userId} self-registration (non-admin emails restricted to telecaller / pending_applicant only)
   assert.ok(
     content.includes('match /users/{userId}'),
     'firestore.rules must match users/{userId}'
   );
   assert.match(
     content,
-    /match \/users\/\{userId\}[\s\S]*?allow create:\s*if isValidUser\(request\.resource\.data\)[\s\S]*?(?:isOwner\(userId\)|request\.auth\.uid == userId)[\s\S]*?role in \['telecaller',\s*'admin'\]/,
-    'Rules must allow self-registration in users/{userId} for telecaller and admin roles'
+    /match \/users\/\{userId\}[\s\S]*?allow create:\s*if isValidUser\(request\.resource\.data\)[\s\S]*?isOwner\(userId\) && !isAuthorizedAdminEmail\(\) && request\.resource\.data\.role in \['telecaller',\s*'pending_applicant'\]/,
+    'Non-authorized emails must only self-register as telecaller or pending_applicant, never admin'
   );
 
   // 2. telecaller_profiles/{userId} self-registration

@@ -1052,6 +1052,13 @@ export const createAdminAccount = async ({ fullName, email, phone, designation, 
     return { success: false, error: 'नाव आणि ईमेल आवश्यक आहेत.' };
   }
 
+  if (!isAuthorizedAdminEmail(email)) {
+    return {
+      success: false,
+      error: `अधिकृत नसलेला ईमेल! ॲडमिन खाते फक्त ${ALLOWED_ADMIN_EMAIL} या अधिकृत ईमेल पत्त्यासाठीच मर्यादित आहे.`
+    };
+  }
+
   const now = new Date().toISOString();
   const uid = `admin-${Date.now()}`;
 
@@ -1107,6 +1114,12 @@ export const registerAdminAccount = async ({ fullName, email, mobileNumber, desi
   }
 
   const normalizedEmail = (email || '').trim().toLowerCase();
+  if (!isAuthorizedAdminEmail(normalizedEmail)) {
+    return {
+      success: false,
+      error: `अधिकृत नसलेला ईमेल! ॲडमिन नोंदणी फक्त ${ALLOWED_ADMIN_EMAIL} या अधिकृत ईमेल पत्त्यासाठीच उपलब्ध आहे.`
+    };
+  }
   const now = new Date().toISOString();
   let uid = `admin-${Date.now()}`;
 

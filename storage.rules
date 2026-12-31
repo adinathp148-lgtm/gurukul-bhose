@@ -6,9 +6,15 @@ service firebase.storage {
     function isAuthenticated() {
       return request.auth != null;
     }
+
+    function isAuthorizedAdminEmail() {
+      return isAuthenticated() &&
+        request.auth.token.email != null &&
+        request.auth.token.email.lower() == 'gurukulbhose@gmail.com';
+    }
     
     function isAdmin() {
-      return isAuthenticated() && 
+      return isAuthorizedAdminEmail() && 
         (request.auth.token.role == 'super_admin' || 
          request.auth.token.role == 'superadmin' || 
          request.auth.token.role == 'admin' ||
@@ -16,7 +22,7 @@ service firebase.storage {
     }
     
     function isSuperAdmin() {
-      return isAuthenticated() && 
+      return isAuthorizedAdminEmail() && 
         (request.auth.token.role == 'super_admin' ||
          request.auth.token.role == 'superadmin' ||
          request.auth.token.super_admin == true);
