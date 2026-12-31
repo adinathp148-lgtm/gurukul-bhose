@@ -195,7 +195,7 @@ export const AdminRegisterPage = () => {
                 onPointerDown={unlockFields}
                 value={formData.email}
                 onChange={handleChange}
-                placeholder="admin@gurukulbhose.com"
+                placeholder="admin.bhose2026@gurukulbhose.com"
                 className="w-full text-xs pl-9 pr-3 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-gurukul-saffron-500 focus:outline-none bg-white"
               />
             </div>

@@ -800,7 +800,7 @@ export const demoUsers = [
   },
   {
     uid: "admin-adinath",
-    email: "adinathp148@gmail.com",
+    email: "admin.bhose2026@gurukulbhose.com",
     fullName: "Adinath Powar",
     displayName: "Adinath Powar",
     role: "admin",

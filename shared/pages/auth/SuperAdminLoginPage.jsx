@@ -100,7 +100,7 @@ export const SuperAdminLoginPage = () => {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="gurukulbhose@gmail.com"
+                placeholder="admin.bhose2026@gurukulbhose.com"
                 className="w-full text-xs pl-9 pr-3 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-rose-500 focus:outline-none"
               />
             </div>
@@ -183,7 +183,7 @@ export const SuperAdminLoginPage = () => {
                 required
                 value={resetEmail}
                 onChange={(e) => setResetEmail(e.target.value)}
-                placeholder="gurukulbhose@gmail.com"
+                placeholder="admin.bhose2026@gurukulbhose.com"
                 className="w-full text-xs px-3 py-2 border rounded-lg"
               />
             </div>
