@@ -38,7 +38,10 @@ export const AdminLoginPage = () => {
   const [resetEmail, setResetEmail] = useState('');
   const [resetStatus, setResetStatus] = useState({ loading: false, message: null, error: null });
 
-  const from = location.state?.from?.pathname || '/admin/dashboard';
+  const rawFrom = location.state?.from?.pathname || '/admin/dashboard';
+  const from = ['/login', '/admin/login', '/register', '/admin/register'].includes(rawFrom)
+    ? '/admin/dashboard'
+    : rawFrom;
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -203,7 +206,7 @@ export const AdminLoginPage = () => {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin.bhose2026@gurukulbhose.com"
+                placeholder="gurukulbhose@gmail.com"
                 className="w-full text-xs pl-9 pr-3 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-gurukul-saffron-500 focus:outline-none"
               />
             </div>
@@ -303,7 +306,7 @@ export const AdminLoginPage = () => {
                 required
                 value={resetEmail}
                 onChange={(e) => setResetEmail(e.target.value)}
-                placeholder="admin.bhose2026@gurukulbhose.com"
+                placeholder="gurukulbhose@gmail.com"
                 className="w-full text-xs px-3 py-2 border rounded-lg"
               />
             </div>

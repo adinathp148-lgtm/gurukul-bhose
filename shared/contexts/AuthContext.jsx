@@ -271,7 +271,7 @@ export const AuthProvider = ({ children }) => {
           const rawName = mergedData.fullName || mergedData.displayName || userToRefresh.displayName;
           const resolvedName = (rawName && !rawName.toLowerCase().includes('super admin') && rawName !== 'Administrator')
             ? rawName
-            : (rawName || 'Gurukul Admin');
+            : ((email?.toLowerCase().includes('adinath')) ? 'Adinath Powar' : (rawName || 'User'));
 
           const updated = {
             ...userToRefresh,

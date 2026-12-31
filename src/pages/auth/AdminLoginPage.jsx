@@ -38,7 +38,10 @@ export const AdminLoginPage = () => {
   const [resetEmail, setResetEmail] = useState('');
   const [resetStatus, setResetStatus] = useState({ loading: false, message: null, error: null });
 
-  const from = location.state?.from?.pathname || '/admin/dashboard';
+  const rawFrom = location.state?.from?.pathname || '/admin/dashboard';
+  const from = ['/login', '/admin/login', '/register', '/admin/register'].includes(rawFrom)
+    ? '/admin/dashboard'
+    : rawFrom;
 
   const handleLogin = async (e) => {
     e.preventDefault();
