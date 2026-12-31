@@ -51,12 +51,13 @@ export const Footer = ({ showStaffLink = true }) => {
   }, [crmMenuOpen]);
 
   const crmUrls = {
-    admin: `${adminBaseUrl}/admin/dashboard`,
+    admin: `${adminBaseUrl}/admin/register`,
+    adminLogin: `${adminBaseUrl}/admin/login`,
     adminDashboard: `${adminBaseUrl}/admin/dashboard`,
     adminProfile: `${adminBaseUrl}/admin/profile`,
     telecaller: `${telecallerBaseUrl}/login`,
     telecallerDashboard: `${telecallerBaseUrl}/dashboard`,
-    login: `${adminBaseUrl}/login`,
+    login: `${adminBaseUrl}/admin/register`,
     telecallerRegister: `${telecallerBaseUrl}/register`,
     adminRegister: `${adminBaseUrl}/admin/register`
   };
@@ -402,6 +403,17 @@ export const Footer = ({ showStaffLink = true }) => {
                       >
                         {isMarathi ? '+ समुपदेशक नोंदणी' : '+ Register'}
                       </a>
+                      <span className="text-slate-600">|</span>
+                      <a
+                        href={crmUrls.adminRegister}
+                        target="_blank"
+                        rel="noopener noreferrer nofollow"
+                        onClick={() => setCrmMenuOpen(false)}
+                        className="font-bold text-blue-400 hover:text-blue-300 text-[11px] transition-colors"
+                        title={isMarathi ? 'अ‍ॅडमिन नोंदणी' : 'Admin Register'}
+                      >
+                        {isMarathi ? '+ अ‍ॅडमिन नोंदणी' : '+ Admin'}
+                      </a>
                     </div>
                   </div>
                 </div>
@@ -410,12 +422,12 @@ export const Footer = ({ showStaffLink = true }) => {
 
             <span className="text-slate-700">•</span>
             <a 
-              href={`${adminBaseUrl}/login`} 
+              href={`${adminBaseUrl}/admin/register`} 
               target="_blank" 
               rel="noopener noreferrer nofollow" 
               className="hover:text-gurukul-saffron-400 transition-colors text-slate-400 hover:text-white"
             >
-              {isMarathi ? 'स्टाफ लॉगिन' : 'Staff Login'}
+              {isMarathi ? 'अ‍ॅडमिन पोर्टल' : 'Admin Portal'}
             </a>
             <span className="text-slate-700">•</span>
             <button

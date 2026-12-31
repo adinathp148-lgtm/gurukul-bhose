@@ -18,12 +18,7 @@ export const getPublicWebsiteUrl = () => {
     return 'http://localhost:3000';
   }
 
-  // 2. Firebase hosting: public website is hosted on gurukul-bhose-web.web.app or gurukul-bhose.web.app
-  if (hostname.includes('web.app') || hostname.includes('firebaseapp.com')) {
-    return 'https://gurukul-bhose-web.web.app';
-  }
-
-  // 3. Fallback to current origin (Vercel, custom domain, single-origin host)
+  // 2. Unified single-origin hosting (Firebase Hosting *.web.app, Vercel, custom domains)
   return window.location.origin;
 };
 
@@ -39,18 +34,7 @@ export const getAdminPanelUrl = () => {
     return 'http://localhost:3001';
   }
 
-  // 2. Firebase hosting: admin panel is hosted on gurukul-bhose-admin.web.app
-  if (hostname.includes('web.app') || hostname.includes('firebaseapp.com')) {
-    return 'https://gurukul-bhose-admin.web.app';
-  }
-
-  // 3. Dedicated admin subdomain (if DNS is configured)
-  if (hostname.startsWith('admin.')) {
-    return window.location.origin;
-  }
-
-  // 4. Vercel deployment & unified single-origin domains (e.g. *.vercel.app or gurukulbhose.com)
-  // On Vercel, all 3 applications live on the SAME origin (/admin, /telecaller, /)
+  // 2. Unified single-origin hosting (Firebase Hosting *.web.app, Vercel, custom domains, admin.*)
   return window.location.origin;
 };
 
@@ -69,16 +53,6 @@ export const getTelecallerPanelUrl = () => {
     return 'http://localhost:3001/telecaller';
   }
 
-  // 2. Firebase hosting: telecaller is hosted under admin hosting target
-  if (hostname.includes('web.app') || hostname.includes('firebaseapp.com')) {
-    return 'https://gurukul-bhose-admin.web.app/telecaller';
-  }
-
-  // 3. Dedicated admin subdomain
-  if (hostname.startsWith('admin.')) {
-    return `${window.location.origin}/telecaller`;
-  }
-
-  // 4. Unified single-origin deployment (Vercel, preview domains, custom domains)
+  // 2. Unified single-origin hosting (Firebase Hosting *.web.app, Vercel, custom domains)
   return `${window.location.origin}/telecaller`;
 };

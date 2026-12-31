@@ -51,7 +51,7 @@ export const Footer = ({ showStaffLink = true }) => {
   }, [crmMenuOpen]);
 
   const crmUrls = {
-    admin: `${adminBaseUrl}/admin/dashboard`,
+    admin: `${adminBaseUrl}/admin/login`,
     adminDashboard: `${adminBaseUrl}/admin/dashboard`,
     adminProfile: `${adminBaseUrl}/admin/profile`,
     telecaller: `${telecallerBaseUrl}/login`,

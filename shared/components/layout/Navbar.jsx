@@ -36,7 +36,7 @@ export const Navbar = ({ showAdminLink = true }) => {
   const telecallerBaseUrl = getTelecallerPanelUrl();
 
   const crmUrls = {
-    admin: `${adminBaseUrl}/admin/leads`,
+    admin: `${adminBaseUrl}/admin/login`,
     telecaller: `${telecallerBaseUrl}/login`,
     login: `${adminBaseUrl}/admin/login`
   };

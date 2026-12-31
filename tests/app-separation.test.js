@@ -111,24 +111,20 @@ test('5. Reusable Shared Firebase Configuration: Single source of truth', () => 
   assert.match(content, /getCloudMessaging/);
 });
 
-test('6. Deployment Configuration: Multi-target Firebase Hosting', () => {
+test('6. Deployment Configuration: Unified Firebase Hosting', () => {
   const firebaseJsonFile = path.join(projectRoot, 'firebase.json');
   assert.ok(fs.existsSync(firebaseJsonFile));
 
   const config = JSON.parse(fs.readFileSync(firebaseJsonFile, 'utf8'));
-  assert.ok(Array.isArray(config.hosting), 'Hosting configuration must be an array of targets');
+  assert.ok(config.hosting && !Array.isArray(config.hosting), 'Hosting configuration must target unified dist directory');
+  assert.equal(config.hosting.public, 'dist');
 
-  const publicTarget = config.hosting.find(h => h.target === 'public');
-  assert.ok(publicTarget, 'Public hosting target must exist');
-  assert.equal(publicTarget.public, 'dist/public');
+  const adminRewrite = config.hosting.rewrites.find(r => r.source === '/admin/**');
+  assert.ok(adminRewrite, 'Admin SPA rewrite must exist');
+  assert.equal(adminRewrite.destination, '/admin/index.html');
 
-  const adminTarget = config.hosting.find(h => h.target === 'admin');
-  assert.ok(adminTarget, 'Admin hosting target must exist');
-  assert.equal(adminTarget.public, 'dist/admin');
-
-  // Verify telecaller rewrite inside admin site
-  const telecallerRewrite = adminTarget.rewrites.find(r => r.source === '/telecaller/**');
-  assert.ok(telecallerRewrite, 'Telecaller SPA rewrite must exist in admin target');
+  const telecallerRewrite = config.hosting.rewrites.find(r => r.source === '/telecaller/**');
+  assert.ok(telecallerRewrite, 'Telecaller SPA rewrite must exist');
   assert.equal(telecallerRewrite.destination, '/telecaller/index.html');
 });
 

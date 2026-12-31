@@ -30,28 +30,19 @@ async function recordAuditLog(actorId, actorRole, action, targetUserId, metadata
   }
 }
 
-const ALLOWED_ADMIN_EMAIL = "gurukulbhose@gmail.com";
-
-function isAuthorizedAdminEmail(email) {
-  return String(email || "").trim().toLowerCase() === ALLOWED_ADMIN_EMAIL;
-}
-
 /**
- * Helper: Verify caller has admin or super_admin custom claim AND is ALLOWED_ADMIN_EMAIL
+ * Helper: Verify caller has Admin or Super Admin role
  */
 function verifyAdmin(auth) {
   if (!auth) {
     throw new HttpsError("unauthenticated", "Authentication required.");
   }
-  if (!isAuthorizedAdminEmail(auth.token?.email)) {
+  const role = String(auth.token?.role || "").toLowerCase();
+  if (role !== "admin" && role !== "super_admin" && role !== "superadmin") {
     throw new HttpsError(
       "permission-denied",
-      `Unauthorized email. Admin access is strictly restricted to ${ALLOWED_ADMIN_EMAIL}.`
+      "Admin privileges required."
     );
-  }
-  const role = auth.token.role;
-  if (role !== "admin" && role !== "super_admin" && role !== "superadmin") {
-    throw new HttpsError("permission-denied", "Unauthorized. Requires Admin or Super Admin privileges.");
   }
   return role;
 }
@@ -65,13 +56,6 @@ exports.bootstrapSuperAdmin = onCall(async (request) => {
 
   if (!email || !password || !fullName) {
     throw new HttpsError("invalid-argument", "Email, password, and full name are required.");
-  }
-
-  if (!isAuthorizedAdminEmail(email)) {
-    throw new HttpsError(
-      "permission-denied",
-      `Super Admin bootstrap is strictly restricted to ${ALLOWED_ADMIN_EMAIL}.`
-    );
   }
 
   const expectedSecret = process.env.SUPERADMIN_BOOTSTRAP_SECRET || "GurukulBhose#SuperAdmin2026";
@@ -358,7 +342,7 @@ exports.updateTelecallerProfile = onCall(async (request) => {
     throw new HttpsError("invalid-argument", "userId and updates object are required.");
   }
 
-  const isAdminUser = isAuthorizedAdminEmail(request.auth.token?.email) && (callerRole === "admin" || callerRole === "super_admin" || callerRole === "superadmin");
+  const isAdminUser = callerRole === "admin" || callerRole === "super_admin" || callerRole === "superadmin";
 
   // Telecallers can only edit their OWN profile and only permitted fields
   if (!isAdminUser) {
@@ -1178,7 +1162,7 @@ exports.updateLeadStatus = onCall(async (request) => {
 
   const callerUid = request.auth.uid;
   const callerRole = request.auth.token.role || 'telecaller';
-  const isAdminUser = isAuthorizedAdminEmail(request.auth.token?.email) && (callerRole === 'admin' || callerRole === 'super_admin' || callerRole === 'superadmin');
+  const isAdminUser = callerRole === 'admin' || callerRole === 'super_admin' || callerRole === 'superadmin';
 
   const { leadId, newStatus, reason, nextFollowupAt, notes } = request.data || {};
 
@@ -1284,7 +1268,7 @@ exports.addLeadCallAttempt = onCall(async (request) => {
 
   const callerUid = request.auth.uid;
   const callerRole = request.auth.token.role || 'telecaller';
-  const isAdminUser = isAuthorizedAdminEmail(request.auth.token?.email) && (callerRole === 'admin' || callerRole === 'super_admin' || callerRole === 'superadmin');
+  const isAdminUser = callerRole === 'admin' || callerRole === 'super_admin' || callerRole === 'superadmin';
 
   const { leadId, callOutcome, parentResponse, nextFollowupAt, statusChange } = request.data || {};
   if (!leadId || !callOutcome) {
@@ -2798,9 +2782,6 @@ exports.createAdminAccount = onCall(async (request) => {
   if (!request.auth) {
     throw new HttpsError("unauthenticated", "Authentication required.");
   }
-  if (!isAuthorizedAdminEmail(request.auth.token?.email)) {
-    throw new HttpsError("permission-denied", `Unauthorized email. Only ${ALLOWED_ADMIN_EMAIL} can manage admin accounts.`);
-  }
   const callerRole = request.auth.token.role;
   if (callerRole !== "super_admin" && callerRole !== "superadmin") {
     throw new HttpsError("permission-denied", "Only Super Admin can create Admin accounts.");
@@ -2809,9 +2790,6 @@ exports.createAdminAccount = onCall(async (request) => {
   const { fullName, email, phone, designation, password, role = "admin" } = request.data || {};
   if (!fullName || !email || !password) {
     throw new HttpsError("invalid-argument", "Full name, email, and password are required.");
-  }
-  if (!isAuthorizedAdminEmail(email)) {
-    throw new HttpsError("permission-denied", `Admin accounts are strictly restricted to ${ALLOWED_ADMIN_EMAIL}.`);
   }
 
   try {

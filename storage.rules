@@ -7,25 +7,21 @@ service firebase.storage {
       return request.auth != null;
     }
 
-    function isAuthorizedAdminEmail() {
-      return isAuthenticated() &&
-        request.auth.token.email != null &&
-        request.auth.token.email.lower() == 'gurukulbhose@gmail.com';
+    function getUserRole() {
+      return ('role' in request.auth.token) ? request.auth.token.role :
+        firestore.exists(/databases/(default)/documents/users/$(request.auth.uid)) ?
+          firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.role :
+        firestore.exists(/databases/(default)/documents/admins/$(request.auth.uid)) ?
+          firestore.get(/databases/(default)/documents/admins/$(request.auth.uid)).data.role :
+        '';
     }
     
     function isAdmin() {
-      return isAuthorizedAdminEmail() && 
-        (request.auth.token.role == 'super_admin' || 
-         request.auth.token.role == 'superadmin' || 
-         request.auth.token.role == 'admin' ||
-         request.auth.token.admin == true);
+      return isAuthenticated() && getUserRole() in ['admin', 'super_admin', 'superadmin'];
     }
     
     function isSuperAdmin() {
-      return isAuthorizedAdminEmail() && 
-        (request.auth.token.role == 'super_admin' ||
-         request.auth.token.role == 'superadmin' ||
-         request.auth.token.super_admin == true);
+      return isAuthenticated() && getUserRole() in ['super_admin', 'superadmin'];
     }
 
     // Validation Helpers

@@ -15,8 +15,8 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useLanguage } from '../../contexts/LanguageContext';
-import { ALLOWED_ADMIN_EMAIL, isAuthorizedAdminEmail } from '../../services/auth/authService';
 import { Button } from '../../components/common/Button';
+import { getPublicWebsiteUrl } from '../../services/navigation/navigationUrls';
 
 export const AdminRegisterPage = () => {
   const { registerAdminAccount } = useAuth();
@@ -27,7 +27,7 @@ export const AdminRegisterPage = () => {
     fullName: '',
     email: '',
     mobileNumber: '',
-    designation: 'प्राचार्य / प्रशासकीय संचालक (Principal & Director)',
+    designation: '',
     password: '',
     confirmPassword: ''
   });
@@ -35,6 +35,10 @@ export const AdminRegisterPage = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(false);
+  const [fieldsUnlocked, setFieldsUnlocked] = useState(false);
+  const unlockFields = () => {
+    if (!fieldsUnlocked) setFieldsUnlocked(true);
+  };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -56,12 +60,8 @@ export const AdminRegisterPage = () => {
       return;
     }
 
-    if (!isAuthorizedAdminEmail(formData.email)) {
-      setError(
-        isMarathi
-          ? `अधिकृत नसलेला ईमेल! ॲडमिन नोंदणी फक्त ${ALLOWED_ADMIN_EMAIL} या अधिकृत ईमेल पत्त्यासाठीच उपलब्ध आहे.`
-          : `Unauthorized email! Admin registration is only allowed for ${ALLOWED_ADMIN_EMAIL}.`
-      );
+    if (!formData.designation) {
+      setError(isMarathi ? 'कृपया प्रशासकीय पद निवडा.' : 'Please select your designation.');
       return;
     }
 
@@ -131,7 +131,7 @@ export const AdminRegisterPage = () => {
           <p className="text-xs text-slate-500 mt-1">
             {isMarathi 
               ? 'गुरुकुल भोसे अधिकृत प्रशासकीय खाते तयार करा' 
-              : 'Create an authorized administrative profile for Gurukul Bhose'}
+              : 'Create an authorized administrative profile for Gurukul Vidya Mandir And Jr.College Bhose'}
           </p>
         </div>
 
@@ -158,7 +158,7 @@ export const AdminRegisterPage = () => {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} autoComplete="off" className="space-y-4">
           {/* Full Name */}
           <div>
             <label className="block text-xs font-semibold text-slate-700 mb-1">
@@ -189,10 +189,14 @@ export const AdminRegisterPage = () => {
                 type="email"
                 name="email"
                 required
+                autoComplete="off"
+                readOnly={!fieldsUnlocked}
+                onFocus={unlockFields}
+                onPointerDown={unlockFields}
                 value={formData.email}
                 onChange={handleChange}
-                placeholder="adinathp148@gmail.com"
-                className="w-full text-xs pl-9 pr-3 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-gurukul-saffron-500 focus:outline-none"
+                placeholder="admin@gurukulbhose.com"
+                className="w-full text-xs pl-9 pr-3 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-gurukul-saffron-500 focus:outline-none bg-white"
               />
             </div>
             <p className="text-[10px] text-slate-400 mt-1">
@@ -227,14 +231,16 @@ export const AdminRegisterPage = () => {
                 <Briefcase className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
                 <select
                   name="designation"
+                  required
                   value={formData.designation}
                   onChange={handleChange}
-                  className="w-full text-xs pl-9 pr-3 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-gurukul-saffron-500 focus:outline-none bg-white"
+                  className={`w-full text-xs pl-9 pr-3 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-gurukul-saffron-500 focus:outline-none bg-white ${!formData.designation ? 'text-slate-400' : 'text-slate-900'}`}
                 >
-                  <option value="प्राचार्य / संचालक (Principal & Director)">प्राचार्य / संचालक (Principal & Director)</option>
-                  <option value="प्रशासकीय अधिकारी (Administrative Officer)">प्रशासकीय अधिकारी (Administrative Officer)</option>
-                  <option value="प्रवेश विभाग प्रमुख (Admission Dean & HOD)">प्रवेश विभाग प्रमुख (Admission Dean & HOD)</option>
-                  <option value="सिस्टम प्रशासक (System Administrator)">सिस्टम प्रशासक (System Administrator)</option>
+                  <option value="" disabled>{isMarathi ? 'प्रशासकीय पद निवडा...' : 'Select Designation...'}</option>
+                  <option value="प्राचार्य / संचालक (Principal & Director)" className="text-slate-900">प्राचार्य / संचालक (Principal & Director)</option>
+                  <option value="प्रशासकीय अधिकारी (Administrative Officer)" className="text-slate-900">प्रशासकीय अधिकारी (Administrative Officer)</option>
+                  <option value="प्रवेश विभाग प्रमुख (Admission Dean & HOD)" className="text-slate-900">प्रवेश विभाग प्रमुख (Admission Dean & HOD)</option>
+                  <option value="सिस्टम प्रशासक (System Administrator)" className="text-slate-900">सिस्टम प्रशासक (System Administrator)</option>
                 </select>
               </div>
             </div>
@@ -252,10 +258,14 @@ export const AdminRegisterPage = () => {
                   type="password"
                   name="password"
                   required
+                  autoComplete="new-password"
+                  readOnly={!fieldsUnlocked}
+                  onFocus={unlockFields}
+                  onPointerDown={unlockFields}
                   value={formData.password}
                   onChange={handleChange}
                   placeholder="किमान ६ अक्षरे"
-                  className="w-full text-xs pl-9 pr-3 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-gurukul-saffron-500 focus:outline-none"
+                  className="w-full text-xs pl-9 pr-3 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-gurukul-saffron-500 focus:outline-none bg-white"
                 />
               </div>
             </div>
@@ -270,10 +280,14 @@ export const AdminRegisterPage = () => {
                   type="password"
                   name="confirmPassword"
                   required
+                  autoComplete="new-password"
+                  readOnly={!fieldsUnlocked}
+                  onFocus={unlockFields}
+                  onPointerDown={unlockFields}
                   value={formData.confirmPassword}
                   onChange={handleChange}
                   placeholder="पासवर्ड पुन्हा टाका"
-                  className="w-full text-xs pl-9 pr-3 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-gurukul-saffron-500 focus:outline-none"
+                  className="w-full text-xs pl-9 pr-3 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-gurukul-saffron-500 focus:outline-none bg-white"
                 />
               </div>
             </div>
@@ -307,9 +321,9 @@ export const AdminRegisterPage = () => {
           <Link to="/admin/login" className="hover:text-gurukul-saffron-600 font-bold text-blue-700">
             ← {isMarathi ? 'आधीच खाते आहे? लॉगिन करा' : 'Already registered? Sign In'}
           </Link>
-          <Link to="/" className="hover:text-gurukul-saffron-600 font-semibold">
+          <a href={getPublicWebsiteUrl()} className="hover:text-gurukul-saffron-600 font-semibold">
             {isMarathi ? 'शाळा मुख्य वेबसाईट' : 'School Website'}
-          </Link>
+          </a>
         </div>
       </div>
     </div>

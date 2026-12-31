@@ -18,8 +18,7 @@ import {
   sendPasswordReset,
   registerTelecaller,
   registerAdminAccount,
-  determineUserRole,
-  isAuthorizedAdminEmail
+  determineUserRole
 } from '../services/auth/authService';
 import { demoUsers } from '../data/initialData';
 
@@ -47,12 +46,7 @@ export const AuthProvider = ({ children }) => {
     if (savedUser) {
       try {
         const parsed = JSON.parse(savedUser);
-        const parsedRole = (parsed?.role || '').toLowerCase();
-        const isStoredAdmin = parsedRole === 'admin' || parsedRole === 'super_admin' || parsedRole === 'superadmin';
-        if (isStoredAdmin && !isAuthorizedAdminEmail(parsed?.email)) {
-          // Kick out any stale/unauthorized admin session from localStorage
-          localStorage.removeItem('gurukul_active_user');
-        } else if (isMounted) {
+        if (isMounted) {
           setCurrentUser(parsed);
           setUserProfile(parsed);
         }
@@ -128,6 +122,7 @@ export const AuthProvider = ({ children }) => {
               customRole,
               profileData: Object.keys(profileData).length > 0 ? profileData : (existingStoredRole ? { role: existingStoredRole } : null),
               email: firebaseUser.email,
+              uid: firebaseUser.uid,
               portalHint: pathPortalHint || existingStoredRole || null
             });
 
@@ -135,7 +130,7 @@ export const AuthProvider = ({ children }) => {
             const rawFullName = profileData?.fullName || profileData?.displayName || firebaseUser.displayName;
             const resolvedFullName = (rawFullName && !rawFullName.toLowerCase().includes('super admin') && rawFullName !== 'Administrator')
               ? rawFullName
-              : (isAuthorizedAdminEmail(firebaseUser.email) ? 'Gurukul Bhose Admin' : (rawFullName || firebaseUser.email?.split('@')[0] || 'User'));
+              : (rawFullName || firebaseUser.email?.split('@')[0] || 'User');
 
             // If unauthorized on admin route, sign out and clear session so unauthorized users cannot stay logged in
             if (normalizedRole === 'unauthorized') {
@@ -147,8 +142,8 @@ export const AuthProvider = ({ children }) => {
               return;
             }
 
-            // Self-heal: ensure authorized admin record exists in 'users' and 'admins' collection
-            if (isAuthorizedAdminEmail(firebaseUser.email) && (normalizedRole === 'admin' || normalizedRole === 'super_admin' || normalizedRole === 'superadmin')) {
+            // Self-heal: ensure admin record exists in 'users' and 'admins' collection
+            if (normalizedRole === 'admin' || normalizedRole === 'super_admin' || normalizedRole === 'superadmin') {
               try {
                 const adminPayload = {
                   uid: firebaseUser.uid,
@@ -213,15 +208,13 @@ export const AuthProvider = ({ children }) => {
     };
   }, []);
 
-  // Standard Login function
+  // Standard Login function (do NOT toggle global auth bootstrap loading so login page stays mounted and shows errors)
   const login = async (email, password, portalHint = null) => {
-    setLoading(true);
     const result = await loginWithEmail(email, password, portalHint);
     if (result.success) {
       setCurrentUser(result.user);
       setUserProfile(result.user);
     }
-    setLoading(false);
     return result;
   };
 
@@ -306,9 +299,9 @@ export const AuthProvider = ({ children }) => {
     if (isConfigured) return;
     let target = demoUsers[0];
     if (roleType === 'superadmin' || roleType === 'super_admin') {
-      target = demoUsers.find(u => (u.role === 'superadmin' || u.role === 'super_admin') && isAuthorizedAdminEmail(u.email)) || null;
+      target = demoUsers.find(u => u.role === 'superadmin' || u.role === 'super_admin') || null;
     } else if (roleType === 'admin') {
-      target = demoUsers.find(u => u.role === 'admin' && isAuthorizedAdminEmail(u.email)) || null;
+      target = demoUsers.find(u => u.role === 'admin') || null;
     } else if (roleType === 'telecaller') {
       target = demoUsers.find(u => u.role === 'telecaller') || null;
     }
@@ -321,10 +314,8 @@ export const AuthProvider = ({ children }) => {
   // Normalized Role Computations
   const rawRole = (userProfile?.role || currentUser?.role || 'guest').toLowerCase();
   const rawStatus = (userProfile?.status || currentUser?.status || 'active').toLowerCase();
-  const currentEmail = (userProfile?.email || currentUser?.email || '').trim().toLowerCase();
-  const isAuthorizedAdmin = isAuthorizedAdminEmail(currentEmail);
-  const isSuperAdmin = isAuthorizedAdmin && (rawRole === 'super_admin' || rawRole === 'superadmin');
-  const isAdmin = isAuthorizedAdmin && (isSuperAdmin || rawRole === 'admin');
+  const isSuperAdmin = rawStatus === 'active' && (rawRole === 'super_admin' || rawRole === 'superadmin');
+  const isAdmin = rawStatus === 'active' && (isSuperAdmin || rawRole === 'admin');
   // Telecaller role is strictly active ONLY when approved by admin
   const isPendingApproval = rawStatus === 'pending' || rawStatus === 'pending_approval' || rawRole === 'pending_applicant';
   const isTelecaller = rawRole === 'telecaller' && !isPendingApproval && rawStatus === 'active';

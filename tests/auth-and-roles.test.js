@@ -190,41 +190,35 @@ test('8. Password reset validation', () => {
   assert.ok(!emailRegex.test('invalid-email-address'));
 });
 
-test('9. Strict Admin Email Enforcement: Only gurukulbhose@gmail.com allowed for Admin login', async () => {
-  const { determineUserRole, loginWithEmail, ALLOWED_ADMIN_EMAIL, isAuthorizedAdminEmail } = await import('../shared/services/auth/authService.js');
+test('9. Role-Based Admin & Telecaller Resolution', async () => {
+  const { determineUserRole, loginWithEmail, createAdminAccount, registerAdminAccount } = await import('../shared/services/auth/authService.js');
 
-  assert.equal(ALLOWED_ADMIN_EMAIL, 'gurukulbhose@gmail.com');
-  assert.equal(isAuthorizedAdminEmail('gurukulbhose@gmail.com'), true);
-  assert.equal(isAuthorizedAdminEmail('  GURUKULBHOSE@GMAIL.COM  '), true);
-  assert.equal(isAuthorizedAdminEmail('other@gmail.com'), false);
-  assert.equal(isAuthorizedAdminEmail('admin@gurukulbhose.com'), false);
-
-  // Case A: Authorized admin email on admin portal
+  // Case A: Admin profile resolves to admin role
   const roleA = determineUserRole({
     customRole: undefined,
-    profileData: null,
-    email: 'gurukulbhose@gmail.com',
+    profileData: { role: 'admin', status: 'active' },
+    email: 'principal@gurukulbhose.com',
     portalHint: 'admin'
   });
-  assert.equal(roleA, 'admin', 'gurukulbhose@gmail.com must be identified as admin');
+  assert.equal(roleA, 'admin', 'Active admin profile must resolve to admin');
 
-  // Case B: Authorized admin email on super_admin portal
+  // Case B: Super admin custom claim resolves to super_admin
   const roleB = determineUserRole({
-    customRole: undefined,
-    profileData: null,
-    email: 'gurukulbhose@gmail.com',
+    customRole: 'super_admin',
+    profileData: { role: 'admin', status: 'active' },
+    email: 'director@gurukulbhose.com',
     portalHint: 'super_admin'
   });
-  assert.equal(roleB, 'super_admin', 'gurukulbhose@gmail.com on super_admin portal must be super_admin');
+  assert.equal(roleB, 'super_admin', 'Super admin claim must resolve to super_admin');
 
-  // Case C: Unauthorized email attempting admin portal is rejected
+  // Case C: Unregistered email without admin role is rejected on admin portal
   const roleC = determineUserRole({
-    customRole: 'admin',
-    profileData: { role: 'admin', status: 'active' },
+    customRole: undefined,
+    profileData: null,
     email: 'someoneelse@gmail.com',
     portalHint: 'admin'
   });
-  assert.equal(roleC, 'unauthorized', 'Non-authorized email must never get admin role');
+  assert.equal(roleC, 'unauthorized', 'Unregistered email without admin profile must be unauthorized');
 
   // Case D: Pure telecaller email logging in on telecaller portal
   const roleD = determineUserRole({
@@ -235,61 +229,46 @@ test('9. Strict Admin Email Enforcement: Only gurukulbhose@gmail.com allowed for
   });
   assert.equal(roleD, 'telecaller', 'telecaller must be identified as telecaller');
 
-  // Case E: loginWithEmail blocks any email other than gurukulbhose@gmail.com on admin portal
-  const blockedLogin = await loginWithEmail('random@gmail.com', 'anypassword', 'admin');
-  assert.equal(blockedLogin.success, false, 'Random email must be rejected on admin portal');
-  assert.match(blockedLogin.error, /gurukulbhose@gmail\.com/);
+  // Case E: createAdminAccount succeeds for any valid admin email
+  const created = await createAdminAccount({ fullName: 'School Principal', email: 'newadmin@gurukulbhose.com' });
+  assert.equal(created.success, true, 'createAdminAccount should allow creating valid admin accounts');
 
-  const blockedSuperLogin = await loginWithEmail('admin@gurukulbhose.com', 'anypassword', 'super_admin');
-  assert.equal(blockedSuperLogin.success, false, 'Other email must be rejected on super_admin portal');
-
-  // Case F: createAdminAccount & registerAdminAccount reject any email other than gurukulbhose@gmail.com
-  const { createAdminAccount, registerAdminAccount } = await import('../shared/services/auth/authService.js');
-  const blockedCreate = await createAdminAccount({ fullName: 'Fake Admin', email: 'fake@gmail.com' });
-  assert.equal(blockedCreate.success, false, 'createAdminAccount must reject unauthorized email');
-  assert.match(blockedCreate.error, /gurukulbhose@gmail\.com/);
-
-  const blockedRegister = await registerAdminAccount({
-    fullName: 'Fake Admin',
-    email: 'fake@gmail.com',
-    password: 'password123'
-  });
-  assert.equal(blockedRegister.success, false, 'registerAdminAccount must reject unauthorized email');
-  assert.match(blockedRegister.error, /gurukulbhose@gmail\.com/);
+  // Case F: registerAdminAccount validates required fields
+  const invalidReg = await registerAdminAccount({ fullName: '', email: '', password: '' });
+  assert.equal(invalidReg.success, false, 'registerAdminAccount must reject missing fields');
 });
 
-test('10. Firestore Rules: Strict Admin Email & Telecaller Self-registration verification', async () => {
+test('10. Firestore Rules: Role-Based Admin & Self-registration verification', async () => {
   const fs = await import('node:fs');
   const path = await import('node:path');
   const rulesPath = path.resolve('firestore.rules');
   const content = fs.readFileSync(rulesPath, 'utf8');
 
-  // 0. Strict Admin Email helper
-  assert.match(
-    content,
-    /function isAuthorizedAdminEmail\(\)[\s\S]*?gurukulbhose@gmail\.com/,
-    'firestore.rules must restrict admin privileges to gurukulbhose@gmail.com'
+  // 0. Role-based Admin helpers (no hardcoded single-user UID/email lock)
+  assert.ok(
+    !content.includes('enKYgJ9SRnPayiOlmQkZWk66MMt1'),
+    'firestore.rules must not hardcode old admin UID'
   );
   assert.match(
     content,
-    /function isSuperAdmin\(\)[\s\S]*?isAuthorizedAdminEmail\(\)/,
-    'isSuperAdmin() must require isAuthorizedAdminEmail()'
+    /function isSuperAdmin\(\)[\s\S]*?getUserRole\(\)\s+in\s+\['super_admin',\s*'superadmin'\]/,
+    'isSuperAdmin() must use role-based check'
   );
   assert.match(
     content,
-    /function isAdmin\(\)[\s\S]*?isAuthorizedAdminEmail\(\)/,
-    'isAdmin() must require isAuthorizedAdminEmail()'
+    /function isAdmin\(\)[\s\S]*?getUserRole\(\)\s+in\s+\['admin',\s*'super_admin',\s*'superadmin'\]/,
+    'isAdmin() must use role-based check'
   );
 
-  // 1. users/{userId} self-registration (non-admin emails restricted to telecaller / pending_applicant only)
+  // 1. users/{userId} self-registration
   assert.ok(
     content.includes('match /users/{userId}'),
     'firestore.rules must match users/{userId}'
   );
   assert.match(
     content,
-    /match \/users\/\{userId\}[\s\S]*?allow create:\s*if isValidUser\(request\.resource\.data\)[\s\S]*?isOwner\(userId\) && !isAuthorizedAdminEmail\(\) && request\.resource\.data\.role in \['telecaller',\s*'pending_applicant'\]/,
-    'Non-authorized emails must only self-register as telecaller or pending_applicant, never admin'
+    /match \/users\/\{userId\}[\s\S]*?allow create:\s*if isValidUser\(request\.resource\.data\)/,
+    'users/{userId} create must validate user schema'
   );
 
   // 2. telecaller_profiles/{userId} self-registration

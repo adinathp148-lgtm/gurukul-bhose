@@ -3,10 +3,6 @@ Options -MultiViews
   RewriteEngine On
   RewriteBase /
 
-  # Redirect disabled public admin registration routes to Admin Login
-  RewriteRule ^register/?$ /admin/login [R=302,L]
-  RewriteRule ^admin/register/?$ /admin/login [R=302,L]
-
   # Rewrite shared images/icons requested under /telecaller/ or /admin/
   RewriteRule ^telecaller/images/(.*)$ /images/$1 [L]
   RewriteRule ^telecaller/gurukul-logo\.png$ /gurukul-logo.png [L]
@@ -23,7 +19,7 @@ Options -MultiViews
   RewriteRule ^telecaller(/.*)?$ /telecaller/index.html [L]
 
   # Admin & Super Admin Panel SPA fallback
-  RewriteRule ^(admin|super-admin|login|dashboard|cms|enquiries|leads|telecallers|admissions|follow-ups|campus-visits|visit-desk|visit-calendar|visit-settings|call-monitoring|telecaller-performance|parent-communication|meta-integration|admins|users|reports|notifications|audit-logs|settings|profile)(/.*)?$ /admin/index.html [L]
+  RewriteRule ^(admin|super-admin|login|register|dashboard|cms|enquiries|leads|telecallers|admissions|follow-ups|campus-visits|visit-desk|visit-calendar|visit-settings|call-monitoring|telecaller-performance|parent-communication|meta-integration|admins|users|reports|notifications|audit-logs|settings|profile)(/.*)?$ /admin/index.html [L]
 
   # Public Website SPA fallback
   RewriteRule ^ /index.html [L]

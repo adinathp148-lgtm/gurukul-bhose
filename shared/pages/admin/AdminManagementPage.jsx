@@ -18,7 +18,7 @@ import {
 import { Button } from '../../components/common/Button';
 import { Modal } from '../../components/common/Modal';
 import { Badge } from '../../components/common/Badge';
-import { fetchAdminsList, createAdminAccount, updateUserStatus, ALLOWED_ADMIN_EMAIL, isAuthorizedAdminEmail } from '../../services/auth/authService';
+import { fetchAdminsList, createAdminAccount, updateUserStatus } from '../../services/auth/authService';
 
 export const AdminManagementPage = () => {
   const { isMarathi } = useLanguage();
@@ -54,16 +54,6 @@ export const AdminManagementPage = () => {
   const handleCreateAdmin = async (e) => {
     e.preventDefault();
     setErrorMsg(null);
-
-    if (!isAuthorizedAdminEmail(createForm.email)) {
-      setErrorMsg(
-        isMarathi
-          ? `अधिकृत नसलेला ईमेल! ॲडमिन पॅनेल लॉगिन फक्त ${ALLOWED_ADMIN_EMAIL} या एकाच अधिकृत ईमेल पत्त्यासाठी मर्यादित आहे.`
-          : `Unauthorized email! Admin Panel login is strictly restricted to ${ALLOWED_ADMIN_EMAIL}.`
-      );
-      return;
-    }
-
     setSubmitting(true);
 
     const res = await createAdminAccount(createForm);
@@ -124,8 +114,8 @@ export const AdminManagementPage = () => {
           </div>
           <p className="text-xs text-slate-500 mt-1">
             {isMarathi
-              ? `गुरुकुल भोसे ॲडमिन पॅनेल लॉगिन फक्त ${ALLOWED_ADMIN_EMAIL} या एकाच अधिकृत ईमेल पत्त्यासाठी सुरक्षितपणे मर्यादित आहे.`
-              : `Admin Panel login is strictly restricted to ${ALLOWED_ADMIN_EMAIL} only.`}
+              ? 'गुरुकुल भोसे ॲडमिन पॅनेल व प्रशासकीय खात्यांचे व्यवस्थापन करा.'
+              : 'Manage administrative accounts and access for Gurukul Bhose Admin Panel.'}
           </p>
         </div>
       </div>

@@ -32,38 +32,29 @@ import {
 import { getStorage, ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { getFunctions, httpsCallable } from 'firebase/functions';
 
-// Safe helper to read environment variables in Vite and Node.js runtimes
-const getEnv = (key, fallback = '') => {
-  try {
-    if (typeof import.meta !== 'undefined' && import.meta?.env?.[key]) {
-      return import.meta.env[key];
-    }
-    if (typeof process !== 'undefined' && process?.env?.[key]) {
-      return process.env[key];
-    }
-  } catch {
-    // fallback
-  }
-  return fallback;
-};
+// Static Vite env references so Vite always statically inlines values in production builds,
+// with process.env fallback for Node.js scripts and tests.
+const viteEnv = (typeof import.meta !== 'undefined' && import.meta.env) ? import.meta.env : {};
+const nodeEnv = (typeof process !== 'undefined' && process.env) ? process.env : {};
+
+const apiKeyVal = viteEnv.VITE_FIREBASE_API_KEY || nodeEnv.VITE_FIREBASE_API_KEY || '';
 
 // Read Firebase config from environment variables
 const firebaseConfig = {
-  apiKey: getEnv('VITE_FIREBASE_API_KEY', "AIzaSyDummyDevKeyForGurukulBhose2026"),
-  authDomain: getEnv('VITE_FIREBASE_AUTH_DOMAIN', "gurukulbhose.firebaseapp.com"),
-  projectId: getEnv('VITE_FIREBASE_PROJECT_ID', "gurukulbhose"),
-  storageBucket: getEnv('VITE_FIREBASE_STORAGE_BUCKET', "gurukulbhose.appspot.com"),
-  messagingSenderId: getEnv('VITE_FIREBASE_MESSAGING_SENDER_ID', "102938475612"),
-  appId: getEnv('VITE_FIREBASE_APP_ID', "1:102938475612:web:abcdef987654321"),
-  measurementId: getEnv('VITE_FIREBASE_MEASUREMENT_ID', "G-GURUKULBHOSE")
+  apiKey: apiKeyVal || "AIzaSyDummyDevKeyForGurukulBhose2026",
+  authDomain: viteEnv.VITE_FIREBASE_AUTH_DOMAIN || nodeEnv.VITE_FIREBASE_AUTH_DOMAIN || "gurukulbhose.firebaseapp.com",
+  projectId: viteEnv.VITE_FIREBASE_PROJECT_ID || nodeEnv.VITE_FIREBASE_PROJECT_ID || "gurukulbhose",
+  storageBucket: viteEnv.VITE_FIREBASE_STORAGE_BUCKET || nodeEnv.VITE_FIREBASE_STORAGE_BUCKET || "gurukulbhose.appspot.com",
+  messagingSenderId: viteEnv.VITE_FIREBASE_MESSAGING_SENDER_ID || nodeEnv.VITE_FIREBASE_MESSAGING_SENDER_ID || "102938475612",
+  appId: viteEnv.VITE_FIREBASE_APP_ID || nodeEnv.VITE_FIREBASE_APP_ID || "1:102938475612:web:abcdef987654321",
+  measurementId: viteEnv.VITE_FIREBASE_MEASUREMENT_ID || nodeEnv.VITE_FIREBASE_MEASUREMENT_ID || "G-GURUKULBHOSE"
 };
 
 // Check if production credentials are provided
-const apiKey = getEnv('VITE_FIREBASE_API_KEY');
 export const isConfigured = Boolean(
-  apiKey && 
-  apiKey !== "AIzaSyDummyKeyReplaceWithYourOwnKey" &&
-  !apiKey.includes("Dummy")
+  apiKeyVal &&
+  apiKeyVal !== "AIzaSyDummyKeyReplaceWithYourOwnKey" &&
+  !apiKeyVal.includes("Dummy")
 );
 
 // Initialize Firebase

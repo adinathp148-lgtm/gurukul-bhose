@@ -18,124 +18,140 @@
       ]
     }
   ],
-  "hosting": [
-    {
-      "target": "public",
-      "public": "dist/public",
-      "ignore": [
-        "firebase.json",
-        "**/.*",
-        "**/node_modules/**"
-      ],
-      "rewrites": [
-        {
-          "source": "**",
-          "destination": "/index.html"
-        }
-      ],
-      "headers": [
-        {
-          "source": "**",
-          "headers": [
-            {
-              "key": "Strict-Transport-Security",
-              "value": "max-age=63072000; includeSubDomains; preload"
-            },
-            {
-              "key": "X-Content-Type-Options",
-              "value": "nosniff"
-            },
-            {
-              "key": "X-Frame-Options",
-              "value": "SAMEORIGIN"
-            },
-            {
-              "key": "Referrer-Policy",
-              "value": "strict-origin-when-cross-origin"
-            },
-            {
-              "key": "Permissions-Policy",
-              "value": "camera=(), microphone=(), geolocation=()"
-            },
-            {
-              "key": "Content-Security-Policy",
-              "value": "upgrade-insecure-requests; frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
-            }
-          ]
-        },
-        {
-          "source": "**/*.@(jpg|jpeg|gif|png|svg|webp|js|css)",
-          "headers": [
-            {
-              "key": "Cache-Control",
-              "value": "max-age=31536000"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "target": "admin",
-      "public": "dist/admin",
-      "ignore": [
-        "firebase.json",
-        "**/.*",
-        "**/node_modules/**"
-      ],
-      "rewrites": [
-        {
-          "source": "/telecaller/**",
-          "destination": "/telecaller/index.html"
-        },
-        {
-          "source": "**",
-          "destination": "/index.html"
-        }
-      ],
-      "headers": [
-        {
-          "source": "**",
-          "headers": [
-            {
-              "key": "Strict-Transport-Security",
-              "value": "max-age=63072000; includeSubDomains; preload"
-            },
-            {
-              "key": "X-Content-Type-Options",
-              "value": "nosniff"
-            },
-            {
-              "key": "X-Frame-Options",
-              "value": "SAMEORIGIN"
-            },
-            {
-              "key": "Referrer-Policy",
-              "value": "strict-origin-when-cross-origin"
-            },
-            {
-              "key": "Permissions-Policy",
-              "value": "camera=(), microphone=(), geolocation=()"
-            },
-            {
-              "key": "Content-Security-Policy",
-              "value": "upgrade-insecure-requests; frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
-            },
-            {
-              "key": "X-Robots-Tag",
-              "value": "noindex, nofollow, noarchive"
-            }
-          ]
-        },
-        {
-          "source": "**/*.@(jpg|jpeg|gif|png|svg|webp|js|css)",
-          "headers": [
-            {
-              "key": "Cache-Control",
-              "value": "max-age=31536000"
-            }
-          ]
-        }
-      ]
-    }
-  ]
+  "hosting": {
+    "public": "dist",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "/telecaller/**",
+        "destination": "/telecaller/index.html"
+      },
+      {
+        "source": "/telecaller",
+        "destination": "/telecaller/index.html"
+      },
+      {
+        "source": "/admin/**",
+        "destination": "/admin/index.html"
+      },
+      {
+        "source": "/admin",
+        "destination": "/admin/index.html"
+      },
+      {
+        "source": "/super-admin/**",
+        "destination": "/admin/index.html"
+      },
+      {
+        "source": "/super-admin",
+        "destination": "/admin/index.html"
+      },
+      {
+        "source": "/login",
+        "destination": "/admin/index.html"
+      },
+      {
+        "source": "/register",
+        "destination": "/admin/index.html"
+      },
+      {
+        "source": "/dashboard",
+        "destination": "/admin/index.html"
+      },
+      {
+        "source": "/cms/**",
+        "destination": "/admin/index.html"
+      },
+      {
+        "source": "/cms",
+        "destination": "/admin/index.html"
+      },
+      {
+        "source": "/leads/**",
+        "destination": "/admin/index.html"
+      },
+      {
+        "source": "/leads",
+        "destination": "/admin/index.html"
+      },
+      {
+        "source": "/enquiries",
+        "destination": "/admin/index.html"
+      },
+      {
+        "source": "/telecallers/**",
+        "destination": "/admin/index.html"
+      },
+      {
+        "source": "/telecallers",
+        "destination": "/admin/index.html"
+      },
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ],
+    "headers": [
+      {
+        "source": "**",
+        "headers": [
+          {
+            "key": "Strict-Transport-Security",
+            "value": "max-age=63072000; includeSubDomains; preload"
+          },
+          {
+            "key": "X-Content-Type-Options",
+            "value": "nosniff"
+          },
+          {
+            "key": "X-Frame-Options",
+            "value": "SAMEORIGIN"
+          },
+          {
+            "key": "Referrer-Policy",
+            "value": "strict-origin-when-cross-origin"
+          },
+          {
+            "key": "Permissions-Policy",
+            "value": "camera=(), microphone=(), geolocation=()"
+          },
+          {
+            "key": "Content-Security-Policy",
+            "value": "upgrade-insecure-requests; frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
+          }
+        ]
+      },
+      {
+        "source": "/admin/**",
+        "headers": [
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex, nofollow, noarchive"
+          }
+        ]
+      },
+      {
+        "source": "/telecaller/**",
+        "headers": [
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex, nofollow, noarchive"
+          }
+        ]
+      },
+      {
+        "source": "**/*.@(jpg|jpeg|gif|png|svg|webp|js|css)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "max-age=31536000"
+          }
+        ]
+      }
+    ]
+  }
 }

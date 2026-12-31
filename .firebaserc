@@ -1,17 +1,5 @@
 {
   "projects": {
     "default": "gurukul-bhose-5ad08"
-  },
-  "targets": {
-    "gurukul-bhose-5ad08": {
-      "hosting": {
-        "public": [
-          "gurukul-bhose-web"
-        ],
-        "admin": [
-          "gurukul-bhose-admin"
-        ]
-      }
-    }
   }
 }

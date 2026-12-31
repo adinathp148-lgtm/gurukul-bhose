@@ -3,8 +3,9 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import { AdminLayout } from '@shared/layouts/AdminLayout';
 import { ProtectedRoute } from '@shared/routes/ProtectedRoute';
 
-// Admin Login Portals
+// Admin Login & Registration Portals
 import { AdminLoginPage } from '@shared/pages/auth/AdminLoginPage';
+import { AdminRegisterPage } from '@shared/pages/auth/AdminRegisterPage';
 import { SuperAdminLoginPage } from '@shared/pages/auth/SuperAdminLoginPage';
 
 // Admin & CRM Workspace Pages
@@ -71,8 +72,8 @@ export const AppRoutes = () => {
       {/* 1. Public Authentication Portals */}
       <Route path="/login" element={<AdminLoginPage />} />
       <Route path="/admin/login" element={<AdminLoginPage />} />
-      <Route path="/register" element={<Navigate to="/admin/login" replace />} />
-      <Route path="/admin/register" element={<Navigate to="/admin/login" replace />} />
+      <Route path="/register" element={<AdminRegisterPage />} />
+      <Route path="/admin/register" element={<AdminRegisterPage />} />
       <Route path="/super-admin/login" element={<SuperAdminLoginPage />} />
       <Route path="/telecaller/login" element={<TelecallerLoginPage />} />
       <Route path="/telecaller/register" element={<TelecallerRegisterPage />} />

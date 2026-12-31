@@ -111,6 +111,12 @@ async function main() {
       await buildTelecaller();
       syncDist();
     } else {
+      // Clean stale bundles from dist before full rebuild
+      const distDir = path.join(rootDir, 'dist');
+      if (fs.existsSync(distDir)) {
+        fs.rmSync(distDir, { recursive: true, force: true });
+        console.log('✓ Cleaned stale dist/ directory before full build');
+      }
       // Build all 3
       await buildPublic();
       await buildAdmin();

@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { Shield, Lock, Mail, ArrowRight, AlertCircle, CheckCircle2, KeyRound } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
-import { ALLOWED_ADMIN_EMAIL, isAuthorizedAdminEmail } from '../../services/auth/authService';
 import { Button } from '../../components/common/Button';
 import { Modal } from '../../components/common/Modal';
 
@@ -31,11 +30,6 @@ export const SuperAdminLoginPage = () => {
     e.preventDefault();
     setError(null);
 
-    if (!isAuthorizedAdminEmail(email)) {
-      setError(`अधिकृत नसलेला ईमेल! सुपर ॲडमिन लॉगिन फक्त ${ALLOWED_ADMIN_EMAIL} या अधिकृत ईमेल पत्त्यानेच करता येईल.`);
-      return;
-    }
-
     setLoading(true);
     const res = await login(email, password, 'super_admin');
     if (res.success) {
@@ -53,14 +47,6 @@ export const SuperAdminLoginPage = () => {
 
   const handleResetSubmit = async (e) => {
     e.preventDefault();
-    if (!isAuthorizedAdminEmail(resetEmail)) {
-      setResetStatus({
-        loading: false,
-        message: null,
-        error: `पासवर्ड रीसेट फक्त अधिकृत ॲडमिन ईमेल (${ALLOWED_ADMIN_EMAIL}) साठीच उपलब्ध आहे.`
-      });
-      return;
-    }
     setResetStatus({ loading: true, message: null, error: null });
     const res = await requestPasswordReset(resetEmail);
     if (res.success) {

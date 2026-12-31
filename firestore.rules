@@ -210,36 +210,43 @@ service cloud.firestore {
       return isAuthenticated() && request.auth.uid == userId;
     }
 
-    function isAuthorizedAdminEmail() {
-      return isAuthenticated() &&
-        'email' in request.auth.token &&
-        request.auth.token.email != null &&
-        request.auth.token.email is string &&
-        request.auth.token.email.lower() == 'gurukulbhose@gmail.com';
-    }
-
     // Role resolution with custom claims priority and Firestore fallback
     function getUserRole() {
-      return ('role' in request.auth.token) ? request.auth.token.role :
-        exists(/databases/$(database)/documents/users/$(request.auth.uid)) ?
+      return ('role' in request.auth.token && request.auth.token.role is string && request.auth.token.role != '') ?
+        request.auth.token.role :
+        (exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+         'role' in get(/databases/$(database)/documents/users/$(request.auth.uid)).data) ?
           get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role :
-        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ?
+        (exists(/databases/$(database)/documents/admins/$(request.auth.uid)) &&
+         'role' in get(/databases/$(database)/documents/admins/$(request.auth.uid)).data) ?
           get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role :
         '';
     }
 
-    function isSuperAdmin() {
-      return isAuthorizedAdminEmail() && (
-        getUserRole() == 'super_admin' ||
-        getUserRole() == 'superadmin'
+    // Verify the authenticated user's account is not marked inactive
+    function isAccountActive() {
+      return (
+        !exists(/databases/$(database)/documents/users/$(request.auth.uid)) ||
+        !('status' in get(/databases/$(database)/documents/users/$(request.auth.uid)).data) ||
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.status != 'inactive'
+      ) && (
+        !exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        !('status' in get(/databases/$(database)/documents/admins/$(request.auth.uid)).data) ||
+        get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.status != 'inactive'
       );
     }
 
+    // Role-based Super Admin & Admin privileges (custom claim or Firestore users/admins role, status != 'inactive')
+    function isSuperAdmin() {
+      return isAuthenticated() &&
+        isAccountActive() &&
+        getUserRole() in ['super_admin', 'superadmin'];
+    }
+
     function isAdmin() {
-      return isAuthorizedAdminEmail() && (
-        isSuperAdmin() ||
-        getUserRole() == 'admin'
-      );
+      return isAuthenticated() &&
+        isAccountActive() &&
+        getUserRole() in ['admin', 'super_admin', 'superadmin'];
     }
 
     function isTelecaller() {
@@ -592,23 +599,23 @@ service cloud.firestore {
       // - SuperAdmin can create any valid user
       // - Admin can create telecaller accounts
       // - Self-registration (isOwner):
-      //   * Authorized admin email (gurukulbhose@gmail.com) may self-heal with admin/super_admin/superadmin role
-      //   * Any other email may ONLY self-register with role 'telecaller' or 'pending_applicant'
+      //   * May create own user document as 'admin', 'super_admin', 'superadmin', 'telecaller', or 'pending_applicant'
       allow create: if isValidUser(request.resource.data) && (
         isSuperAdmin() ||
         (isAdmin() && request.resource.data.role == 'telecaller') ||
-        (isOwner(userId) && isAuthorizedAdminEmail() && request.resource.data.role in ['admin', 'super_admin', 'superadmin']) ||
-        (isOwner(userId) && !isAuthorizedAdminEmail() && request.resource.data.role in ['telecaller', 'pending_applicant'])
+        (
+          isOwner(userId) &&
+          (!('uid' in request.resource.data) || request.resource.data.uid == userId) &&
+          request.resource.data.role in ['admin', 'super_admin', 'superadmin', 'telecaller', 'pending_applicant']
+        )
       );
 
       // Update:
       // - SuperAdmin: full update capability
-      // - Authorized admin email self-heal on own user doc
       // - Admin: can update telecaller records (cannot escalate telecaller role)
       // - Self: can update personal details provided sensitive fields remain untouched
       allow update: if isValidUser(request.resource.data) && (
         isSuperAdmin() ||
-        (isOwner(userId) && isAuthorizedAdminEmail() && request.resource.data.role in ['admin', 'super_admin', 'superadmin']) ||
         (isAdmin() && resource.data.role == 'telecaller' && request.resource.data.role == 'telecaller') ||
         (
           isOwner(userId) &&
@@ -623,8 +630,22 @@ service cloud.firestore {
     // Legacy Admins Collection (maintained for backward compatibility)
     match /admins/{userId} {
       allow read: if isOwner(userId) || isAdmin();
-      allow create: if isSuperAdmin() || (isOwner(userId) && isAuthorizedAdminEmail());
-      allow update: if isSuperAdmin() || (isOwner(userId) && isAuthorizedAdminEmail());
+      allow create: if isValidUser(request.resource.data) && (
+        isSuperAdmin() ||
+        (
+          isOwner(userId) &&
+          (!('uid' in request.resource.data) || request.resource.data.uid == userId) &&
+          request.resource.data.role in ['admin', 'super_admin', 'superadmin']
+        )
+      );
+      allow update: if isValidUser(request.resource.data) && (
+        isSuperAdmin() ||
+        (
+          isOwner(userId) &&
+          isAdmin() &&
+          areImmutableFieldsUnchanged(['role', 'status', 'employeeId', 'createdAt', 'uid'])
+        )
+      );
       allow delete: if isSuperAdmin();
     }
 
