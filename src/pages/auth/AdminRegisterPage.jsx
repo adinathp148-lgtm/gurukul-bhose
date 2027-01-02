@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useLanguage } from '../../contexts/LanguageContext';
+import { ALLOWED_ADMIN_EMAIL, isAuthorizedAdminEmail } from '../../services/auth/authService';
 import { Button } from '../../components/common/Button';
 import { getPublicWebsiteUrl } from '../../services/navigation/navigationUrls';
 
@@ -57,6 +58,15 @@ export const AdminRegisterPage = () => {
 
     if (!formData.email.trim() || !formData.email.includes('@')) {
       setError(isMarathi ? 'कृपया अधिकृत वैध ईमेल पत्ता प्रविष्ट करा.' : 'Please enter a valid official email address.');
+      return;
+    }
+
+    if (!isAuthorizedAdminEmail(formData.email)) {
+      setError(
+        isMarathi
+          ? `अधिकृत नसलेला ईमेल! ॲडमिन खाते फक्त ${ALLOWED_ADMIN_EMAIL} साठीच उपलब्ध आहे.`
+          : `Unauthorized email! Admin access is strictly restricted to ${ALLOWED_ADMIN_EMAIL}.`
+      );
       return;
     }
 
@@ -195,7 +205,7 @@ export const AdminRegisterPage = () => {
                 onPointerDown={unlockFields}
                 value={formData.email}
                 onChange={handleChange}
-                placeholder="admin.bhose2026@gurukulbhose.com"
+                placeholder="admin@gurukulbhose.com"
                 className="w-full text-xs pl-9 pr-3 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-gurukul-saffron-500 focus:outline-none bg-white"
               />
             </div>

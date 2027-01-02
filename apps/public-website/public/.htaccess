@@ -3,6 +3,10 @@ Options -MultiViews
   RewriteEngine On
   RewriteBase /
 
+  # Redirect disabled public admin registration routes to Admin Login
+  RewriteRule ^register/?$ /admin/login [R=302,L]
+  RewriteRule ^admin/register/?$ /admin/login [R=302,L]
+
   # Rewrite shared images/icons requested under /telecaller/ or /admin/
   RewriteRule ^telecaller/images/(.*)$ /images/$1 [L]
   RewriteRule ^telecaller/gurukul-logo\.png$ /gurukul-logo.png [L]

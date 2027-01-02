@@ -21,18 +21,46 @@ import {
 } from '../../firebase/config.js';
 import { demoUsers } from '../../data/initialData.js';
 
+export const ALLOWED_ADMIN_EMAIL = 'gurukulbhose@gmail.com';
+export const ALLOWED_ADMIN_UID = 'enKYgJ9SRnPayiOlmQkZWk66MMt1';
+
+export const isAuthorizedAdminEmail = (email) =>
+  (email || '').trim().toLowerCase() === ALLOWED_ADMIN_EMAIL;
+
+export const isAuthorizedAdminAccount = ({ email, uid } = {}) => {
+  if (!isAuthorizedAdminEmail(email)) return false;
+  if (uid !== undefined && uid !== null && String(uid).trim() !== '') {
+    return String(uid).trim() === ALLOWED_ADMIN_UID;
+  }
+  return true;
+};
+
 /**
  * Robust User Role Determination Utility
- * Resolves roles from Firebase Custom Claims and Firestore profile documents.
+ * Strictly restricts Admin and Super Admin roles to ALLOWED_ADMIN_EMAIL (gurukulbhose@gmail.com)
+ * and ALLOWED_ADMIN_UID (enKYgJ9SRnPayiOlmQkZWk66MMt1).
  */
 export const determineUserRole = ({ customRole, profileData, email, uid = null, portalHint = null }) => {
   const normEmail = (email || '').trim().toLowerCase();
 
-  // 1. Check Custom Claims
+  // 1. Authorized Admin Account ONLY (gurukulbhose@gmail.com + enKYgJ9SRnPayiOlmQkZWk66MMt1)
+  if (isAuthorizedAdminAccount({ email: normEmail, uid })) {
+    const cr = customRole ? String(customRole).toLowerCase() : '';
+    const pr = profileData?.role ? String(profileData.role).toLowerCase() : '';
+    if (cr === 'superadmin' || cr === 'super_admin' || pr === 'superadmin' || pr === 'super_admin' || portalHint === 'super_admin') {
+      return 'super_admin';
+    }
+    return 'admin';
+  }
+
+  // 2. Non-admin emails can NEVER receive admin or super_admin role
+  if (portalHint === 'admin' || portalHint === 'super_admin') {
+    return 'unauthorized';
+  }
+
+  // 3. Telecaller role resolution (for telecaller portal)
   if (customRole) {
     const cr = String(customRole).toLowerCase();
-    if (cr === 'superadmin' || cr === 'super_admin') return 'super_admin';
-    if (cr === 'admin') return 'admin';
     if (cr === 'telecaller') {
       if (profileData?.status === 'pending' || profileData?.status === 'pending_approval' || profileData?.status === 'inactive' || profileData?.role === 'pending_applicant') {
         return 'pending_applicant';
@@ -41,11 +69,8 @@ export const determineUserRole = ({ customRole, profileData, email, uid = null, 
     }
   }
 
-  // 2. Check Firestore Profile Role
   if (profileData?.role) {
     const pr = String(profileData.role).toLowerCase();
-    if (pr === 'superadmin' || pr === 'super_admin') return 'super_admin';
-    if (pr === 'admin') return 'admin';
     if (pr === 'telecaller') {
       if (profileData.status === 'pending' || profileData.status === 'pending_approval' || profileData.status === 'inactive' || profileData.role === 'pending_applicant') {
         return 'pending_applicant';
@@ -55,21 +80,7 @@ export const determineUserRole = ({ customRole, profileData, email, uid = null, 
     if (pr === 'pending_applicant') return 'pending_applicant';
   }
 
-  // 3. Local registered admins check (for offline/demo fallback)
-  try {
-    const localAdmins = JSON.parse(localStorage.getItem('gurukul_local_admins') || '[]');
-    const localAdmin = localAdmins.find(a => (a.email || '').toLowerCase() === normEmail);
-    if (localAdmin && localAdmin.status !== 'inactive') {
-      return localAdmin.role === 'super_admin' || localAdmin.role === 'superadmin' ? 'super_admin' : 'admin';
-    }
-  } catch (e) {}
-
-  // 4. Non-admin emails without an admin profile cannot enter admin portals
-  if (portalHint === 'admin' || portalHint === 'super_admin') {
-    return 'unauthorized';
-  }
-
-  // 5. Registered telecallers check
+  // 4. Registered telecallers check
   try {
     const registeredTCs = JSON.parse(localStorage.getItem('gurukul_registered_telecallers') || '[]');
     const tc = registeredTCs.find(t => (t.email || '').toLowerCase() === normEmail);
@@ -100,7 +111,7 @@ export const determineUserRole = ({ customRole, profileData, email, uid = null, 
 
 /**
  * Authentication and User Management Service
- * Supports Real Firebase Authentication & Custom Claims.
+ * Strictly enforces ALLOWED_ADMIN_EMAIL + Firebase Auth password verification for Admin/Super Admin portals.
  */
 
 // 1. Sign In With Email & Password
@@ -114,9 +125,27 @@ export const loginWithEmail = async (email, password, portalHint = null) => {
     };
   }
 
+  // Strictly block any email other than gurukulbhose@gmail.com on Admin / Super Admin login portals
+  if ((portalHint === 'admin' || portalHint === 'super_admin') && !isAuthorizedAdminEmail(normalizedEmail)) {
+    return {
+      success: false,
+      error: `अधिकृत नसलेला ईमेल! ॲडमिन लॉगिन फक्त ${ALLOWED_ADMIN_EMAIL} या अधिकृत ईमेल आणि पासवर्डनेच करता येईल.`
+    };
+  }
+
   if (isConfigured && auth) {
     try {
       const cred = await signInWithEmailAndPassword(auth, normalizedEmail, password);
+
+      // Double-check authenticated Firebase email AND UID for admin portals
+      if ((portalHint === 'admin' || portalHint === 'super_admin') && (!isAuthorizedAdminEmail(cred.user.email) || cred.user.uid !== ALLOWED_ADMIN_UID)) {
+        await signOut(auth).catch(() => {});
+        localStorage.removeItem('gurukul_active_user');
+        return {
+          success: false,
+          error: `अधिकृत नसलेले खाते! ॲडमिन लॉगिन फक्त ${ALLOWED_ADMIN_EMAIL} या अधिकृत खात्यानेच करता येईल.`
+        };
+      }
 
       // Retrieve idTokenResult to read custom claims
       const tokenResult = await cred.user.getIdTokenResult();
@@ -171,7 +200,7 @@ export const loginWithEmail = async (email, password, portalHint = null) => {
         localStorage.removeItem('gurukul_active_user');
         return {
           success: false,
-          error: 'हे खाते ॲडमिन पोर्टलसाठी अधिकृत नाही. कृपया आधी ॲडमिन नोंदणी (Admin Registration) पूर्ण करा.'
+          error: `हे खाते ॲडमिन पोर्टलसाठी अधिकृत नाही. ॲडमिन लॉगिन फक्त ${ALLOWED_ADMIN_EMAIL} साठीच उपलब्ध आहे.`
         };
       }
 
@@ -179,7 +208,7 @@ export const loginWithEmail = async (email, password, portalHint = null) => {
       const rawFullName = profile?.fullName || profile?.displayName || cred.user.displayName;
       const resolvedFullName = (rawFullName && !rawFullName.toLowerCase().includes('super admin') && rawFullName !== 'Administrator')
         ? rawFullName
-        : (rawFullName || normalizedEmail.split('@')[0] || 'Admin');
+        : (isAuthorizedAdminEmail(cred.user.email) ? 'Gurukul Bhose Admin' : (rawFullName || normalizedEmail.split('@')[0]));
 
       // Update Firebase Auth user displayName if missing or mismatch
       try {
@@ -189,10 +218,10 @@ export const loginWithEmail = async (email, password, portalHint = null) => {
         }
       } catch (e) {}
 
-      const isAdminRole = role === 'admin' || role === 'super_admin' || role === 'superadmin';
+      const isStrictAdmin = isAuthorizedAdminEmail(cred.user.email) && cred.user.uid === ALLOWED_ADMIN_UID;
 
-      // Self-heal: Ensure admin document exists in 'users' and 'admins' collections
-      if (isAdminRole) {
+      // Self-heal: Ensure authorized admin document exists in 'users' and 'admins' collections
+      if (isStrictAdmin && (role === 'admin' || role === 'super_admin' || role === 'superadmin')) {
         try {
           const adminPayload = {
             uid: cred.user.uid,
@@ -212,8 +241,8 @@ export const loginWithEmail = async (email, password, portalHint = null) => {
         }
       }
 
-      // Check account approval / activation status
-      if (profile?.status === 'inactive' || profile?.status === 'deactivated') {
+      // Check account approval / activation status (never lock out the verified primary admin)
+      if (!isStrictAdmin && (profile?.status === 'inactive' || profile?.status === 'deactivated')) {
         await signOut(auth).catch(() => {});
         return {
           success: false,
@@ -221,7 +250,7 @@ export const loginWithEmail = async (email, password, portalHint = null) => {
         };
       }
 
-      if (!isAdminRole && (profile?.status === 'pending' || profile?.status === 'pending_approval' || role === 'pending_applicant' || profile?.role === 'pending_applicant')) {
+      if (!isStrictAdmin && (profile?.status === 'pending' || profile?.status === 'pending_approval' || role === 'pending_applicant' || profile?.role === 'pending_applicant')) {
         await signOut(auth).catch(() => {});
         return {
           success: false,
@@ -253,7 +282,7 @@ export const loginWithEmail = async (email, password, portalHint = null) => {
       console.error('Firebase Auth Login Error:', err);
       let errorMsg = 'लॉगिन अयशस्वी झाले. ईमेल किंवा पासवर्ड चुकीचा आहे.';
       if (err.code === 'auth/user-not-found' || err.code === 'auth/invalid-credential') {
-        errorMsg = 'या ईमेलचा युझर अस्तित्वात नाही किंवा तपशील चुकीचा आहे.';
+        errorMsg = 'ईमेल किंवा पासवर्ड चुकीचा आहे. कृपया अधिकृत ॲडमिन तपशील तपासा.';
       } else if (err.code === 'auth/wrong-password') {
         errorMsg = 'पासवर्ड चुकीचा आहे. कृपया पुन्हा प्रयत्न करा.';
       } else if (err.code === 'auth/user-disabled') {
@@ -264,7 +293,7 @@ export const loginWithEmail = async (email, password, portalHint = null) => {
   }
 
   // Firebase Auth is NOT configured:
-  if (portalHint === 'admin' || portalHint === 'super_admin') {
+  if (portalHint === 'admin' || portalHint === 'super_admin' || isAuthorizedAdminEmail(normalizedEmail)) {
     return {
       success: false,
       error: 'ऑथेंटिकेशन सर्व्हर (Firebase Auth) कॉन्फिगर केलेले नाही. कृपया प्रशासकाशी संपर्क साधा.'
@@ -1049,6 +1078,13 @@ export const createAdminAccount = async ({ fullName, email, phone, designation, 
     return { success: false, error: 'नाव आणि ईमेल आवश्यक आहेत.' };
   }
 
+  if (!isAuthorizedAdminEmail(email)) {
+    return {
+      success: false,
+      error: `अधिकृत नसलेला ईमेल! ॲडमिन खाते फक्त ${ALLOWED_ADMIN_EMAIL} या अधिकृत ईमेल पत्त्यासाठीच मर्यादित आहे.`
+    };
+  }
+
   const now = new Date().toISOString();
   const uid = `admin-${Date.now()}`;
   const cleanPhone = (phone || '').trim();
@@ -1105,6 +1141,12 @@ export const registerAdminAccount = async ({ fullName, email, mobileNumber, desi
   }
 
   const normalizedEmail = (email || '').trim().toLowerCase();
+  if (!isAuthorizedAdminEmail(normalizedEmail)) {
+    return {
+      success: false,
+      error: `अधिकृत नसलेला ईमेल! ॲडमिन खाते फक्त ${ALLOWED_ADMIN_EMAIL} या अधिकृत ईमेलसाठीच उपलब्ध आहे.`
+    };
+  }
   const cleanPhone = (mobileNumber || '').trim();
   const validPhone = cleanPhone.length >= 10 && cleanPhone.length <= 15 ? cleanPhone : null;
   const now = new Date().toISOString();

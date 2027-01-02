@@ -236,21 +236,27 @@ service cloud.firestore {
       );
     }
 
-    // Role-based Super Admin & Admin privileges (custom claim or Firestore users/admins role, status != 'inactive')
-    function isSuperAdmin() {
+    // Single Authorized Admin verification (strict UID + email lock)
+    function isAuthorizedAdmin() {
       return isAuthenticated() &&
-        isAccountActive() &&
-        getUserRole() in ['super_admin', 'superadmin'];
+        request.auth.uid == 'enKYgJ9SRnPayiOlmQkZWk66MMt1' &&
+        'email' in request.auth.token &&
+        request.auth.token.email != null &&
+        request.auth.token.email is string &&
+        request.auth.token.email.lower() == 'gurukulbhose@gmail.com';
+    }
+
+    // Super Admin & Admin privileges strictly locked to the single authorized admin account
+    function isSuperAdmin() {
+      return isAuthorizedAdmin();
     }
 
     function isAdmin() {
-      return isAuthenticated() &&
-        isAccountActive() &&
-        getUserRole() in ['admin', 'super_admin', 'superadmin'];
+      return isAuthorizedAdmin();
     }
 
     function isTelecaller() {
-      return isAuthenticated() && getUserRole() == 'telecaller';
+      return isAuthenticated() && !isAuthorizedAdmin() && getUserRole() == 'telecaller';
     }
 
     function isStaff() {
@@ -596,29 +602,28 @@ service cloud.firestore {
       allow read: if isOwner(userId) || isAdmin();
 
       // Create:
-      // - SuperAdmin can create any valid user
-      // - Admin can create telecaller accounts
-      // - Self-registration (isOwner):
-      //   * May create own user document as 'admin', 'super_admin', 'superadmin', 'telecaller', or 'pending_applicant'
+      // - Authorized Admin can create any valid user (including admin/super_admin/telecaller)
+      // - Non-admin self-registration (isOwner && !isAuthorizedAdmin):
+      //   * Strictly restricted to 'telecaller' or 'pending_applicant' roles ONLY
       allow create: if isValidUser(request.resource.data) && (
-        isSuperAdmin() ||
+        isAuthorizedAdmin() ||
         (isAdmin() && request.resource.data.role == 'telecaller') ||
         (
           isOwner(userId) &&
+          !isAuthorizedAdmin() &&
           (!('uid' in request.resource.data) || request.resource.data.uid == userId) &&
-          request.resource.data.role in ['admin', 'super_admin', 'superadmin', 'telecaller', 'pending_applicant']
+          request.resource.data.role in ['telecaller', 'pending_applicant']
         )
       );
 
       // Update:
-      // - SuperAdmin: full update capability
-      // - Admin: can update telecaller records (cannot escalate telecaller role)
-      // - Self: can update personal details provided sensitive fields remain untouched
+      // - Authorized Admin: full update capability on any valid user (including own doc)
+      // - Self (non-admin): can update personal details provided sensitive fields remain untouched
       allow update: if isValidUser(request.resource.data) && (
-        isSuperAdmin() ||
-        (isAdmin() && resource.data.role == 'telecaller' && request.resource.data.role == 'telecaller') ||
+        isAuthorizedAdmin() ||
         (
           isOwner(userId) &&
+          !isAuthorizedAdmin() &&
           areImmutableFieldsUnchanged(['role', 'status', 'employeeId', 'createdAt', 'uid'])
         )
       );
@@ -627,26 +632,11 @@ service cloud.firestore {
       allow delete: if isSuperAdmin();
     }
 
-    // Legacy Admins Collection (maintained for backward compatibility)
+    // Legacy Admins Collection (restricted exclusively to the single authorized admin)
     match /admins/{userId} {
-      allow read: if isOwner(userId) || isAdmin();
-      allow create: if isValidUser(request.resource.data) && (
-        isSuperAdmin() ||
-        (
-          isOwner(userId) &&
-          (!('uid' in request.resource.data) || request.resource.data.uid == userId) &&
-          request.resource.data.role in ['admin', 'super_admin', 'superadmin']
-        )
-      );
-      allow update: if isValidUser(request.resource.data) && (
-        isSuperAdmin() ||
-        (
-          isOwner(userId) &&
-          isAdmin() &&
-          areImmutableFieldsUnchanged(['role', 'status', 'employeeId', 'createdAt', 'uid'])
-        )
-      );
-      allow delete: if isSuperAdmin();
+      allow read: if isAuthorizedAdmin();
+      allow create, update: if isAuthorizedAdmin() && isValidUser(request.resource.data);
+      allow delete: if isAuthorizedAdmin();
     }
 
     // 2. Telecaller Profiles Collection

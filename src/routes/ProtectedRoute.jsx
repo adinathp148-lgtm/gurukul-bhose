@@ -1,6 +1,7 @@
 import React from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
+import { isAuthorizedAdminEmail, ALLOWED_ADMIN_EMAIL, ALLOWED_ADMIN_UID } from '../services/auth/authService';
 
 export const ProtectedRoute = ({ children, allowedRoles = [], loginPath = null }) => {
   const { currentUser, role, isSuperAdmin, isAdmin, loading } = useAuth();
@@ -31,7 +32,7 @@ export const ProtectedRoute = ({ children, allowedRoles = [], loginPath = null }
     if (isTelecallerRoute) {
       return <Navigate to={isBasenameTelecaller ? '/login' : '/telecaller/login'} state={{ from: location }} replace />;
     }
-    return <Navigate to="/admin/register" state={{ from: location }} replace />;
+    return <Navigate to="/admin/login" state={{ from: location }} replace />;
   }
 
   // If user is pending admin approval or inactive, deny access to protected portals
@@ -56,26 +57,26 @@ export const ProtectedRoute = ({ children, allowedRoles = [], loginPath = null }
   // Check role authorization
   if (allowedRoles.length > 0) {
     const normalizedRole = (role || '').toLowerCase();
+    const userEmail = (currentUser?.email || '').trim().toLowerCase();
+    const userUid = (currentUser?.uid || '').trim();
+    const isStrictAdmin = isAuthorizedAdminEmail(userEmail) && (!userUid || userUid === ALLOWED_ADMIN_UID);
 
     const isAllowed = allowedRoles.some(r => {
       const nr = r.toLowerCase();
-      if (nr === 'superadmin' || nr === 'super_admin') return isSuperAdmin || isAdmin;
-      if (nr === 'admin') return isAdmin;
+      if (nr === 'superadmin' || nr === 'super_admin') return isStrictAdmin && (isSuperAdmin || isAdmin);
+      if (nr === 'admin') return isStrictAdmin && isAdmin;
       return nr === normalizedRole;
     });
 
     if (!isAllowed) {
-      // Route access denied:
-      // When attempting to access an Admin route without Admin credentials:
-      // Redirect to /admin/register so the user can register or sign in as Admin.
       const isAdminRoute = !isTelecallerRoute;
       if (isAdminRoute) {
         return (
           <Navigate 
-            to="/admin/register" 
+            to="/admin/login" 
             state={{ 
               from: location,
-              errorMessage: `सध्याचे खाते (${currentUser?.email || normalizedRole}) ॲडमिन पॅनेलसाठी अधिकृत नाही. कृपया ॲडमिन खाते नोंदवा किंवा लॉगिन करा.`
+              errorMessage: `सध्याचे खाते (${currentUser?.email || normalizedRole}) ॲडमिन पॅनेलसाठी अधिकृत नाही. ॲडमिन लॉगिन फक्त ${ALLOWED_ADMIN_EMAIL} या अधिकृत खात्यानेच करता येईल.`
             }} 
             replace 
           />

@@ -307,22 +307,22 @@ test('Phase 9.8: Admin Profile & Password Security', async () => {
   assert.equal(validPassRes.success, true);
 });
 
-test('Phase 9.9: Admin Account Creation & Status Management', async () => {
-  // Missing required fields must be rejected
-  const invalidRes = await createAdminAccount({
-    fullName: '',
-    email: '',
+test('Phase 9.9: Admin Account Creation & Status Management (Strictly gurukulbhose@gmail.com)', async () => {
+  // Unauthorized email must be rejected
+  const blockedRes = await createAdminAccount({
+    fullName: 'Prof. Ramesh Shinde',
+    email: 'ramesh.admin@gurukulbhose.com',
     phone: '9822001122',
     designation: 'Assistant Dean',
     password: 'SecureAdmin#2026',
     role: 'admin'
   });
-  assert.equal(invalidRes.success, false);
+  assert.equal(blockedRes.success, false);
 
-  // Valid admin email is permitted
+  // Authorized admin email is permitted
   const createRes = await createAdminAccount({
     fullName: 'Gurukul Bhose Admin',
-    email: 'admin@gurukulbhose.com',
+    email: 'gurukulbhose@gmail.com',
     phone: '9822001122',
     designation: 'Principal & Director',
     password: 'SecureAdmin#2026',

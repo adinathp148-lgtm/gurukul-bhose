@@ -52,32 +52,53 @@ export const Footer = ({ showStaffLink = true }) => {
 
   const crmUrls = {
     admin: `${adminBaseUrl}/admin/login`,
+    adminLogin: `${adminBaseUrl}/admin/login`,
     adminDashboard: `${adminBaseUrl}/admin/dashboard`,
     adminProfile: `${adminBaseUrl}/admin/profile`,
     telecaller: `${telecallerBaseUrl}/login`,
     telecallerDashboard: `${telecallerBaseUrl}/dashboard`,
-    login: `${adminBaseUrl}/login`,
+    login: `${adminBaseUrl}/admin/login`,
     telecallerRegister: `${telecallerBaseUrl}/register`,
-    adminRegister: `${adminBaseUrl}/admin/register`
+    adminRegister: `${adminBaseUrl}/admin/login`
   };
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const formattedAddress = typeof institution?.address === 'object'
-    ? `${institution.address.line1 || ''}, ${institution.address.landmark ? institution.address.landmark + ', ' : ''}${institution.address.taluka ? 'ता. ' + institution.address.taluka + ', ' : ''}${institution.address.district ? 'जि. ' + institution.address.district : ''} ${institution.address.pincode ? '- ' + institution.address.pincode : ''}`
-    : (institution?.address || 'दंडोबा डोंगर पायथ्याला, यल्लामा मंदिर जवळ, मिरज-पंढरपूर हायवे लगत, नायरा पेट्रोल पंपाच्या मागे, भोसे, ता. मिरज, जि. सांगली.');
+  const hasDevanagari = (str) => typeof str === 'string' && /[\u0900-\u097F]/.test(str);
+
+  const defaultAddressMr = 'दंडोबा डोंगर पायथ्याला, यल्लामा मंदिर जवळ, मिरज-पंढरपूर हायवे लगत, नायरा पेट्रोल पंपाच्या मागे, भोसे, तालुका- मिरज, जिल्हा-सांगली.';
+  const defaultAddressEn = 'Foothills of Dandoba, Near Yallamma Temple, Adjacent to Miraj-Pandharpur Highway, Behind Nayara Petrol Pump, Bhose, Tal. Miraj, Dist. Sangli.';
+
+  const rawAddress = typeof institution?.address === 'object' && institution?.address !== null
+    ? `${institution.address.line1 || ''}${institution.address.landmark ? ', ' + institution.address.landmark : ''}${institution.address.taluka ? (isMarathi ? ', ता. ' : ', Tal. ') + institution.address.taluka : ''}${institution.address.district ? (isMarathi ? ', जि. ' : ', Dist. ') + institution.address.district : ''}${institution.address.pincode ? ' - ' + institution.address.pincode : ''}`.replace(/^,\s*/, '')
+    : (institution?.address || '');
+
+  const formattedAddress = isMarathi
+    ? (rawAddress || defaultAddressMr)
+    : (institution?.addressEn || (rawAddress && !hasDevanagari(rawAddress) ? rawAddress : defaultAddressEn));
 
   const formattedPhones = Array.isArray(institution?.phones) && institution.phones.length > 0
     ? institution.phones.join(' / ')
-    : '९८५०४४९८०० / ९८५०४४९८०८ / ७०२०२६०९६८';
+    : (isMarathi ? '९८५०४४९८०० / ९८५०४४९८०८ / ७०२०२६०९६८' : '9850449800 / 9850449808 / 7020260968');
 
   const footerEmail = institution?.email || 'contact@gurukulbhose.com';
-  const workingHours = institution?.workingHours || 'सोमवार - रविवार: ९ AM - ५ PM (७ दिवस सुरू)';
-  const copyrightText = websiteSettings?.footerCopyright || (isMarathi 
-    ? `© ${new Date().getFullYear()} गुरुकुल विद्यामंदिर व गुरुकुल जुनियर कॉलेज, भोसे. सर्व हक्क राखीव.`
-    : `© ${new Date().getFullYear()} Gurukul Vidyamandir & Gurukul Junior College, Bhose. All rights reserved.`);
+  const rawHours = institution?.workingHours || institution?.officeHours || '';
+  const workingHours = isMarathi
+    ? (rawHours ? rawHours.replace(/\s*\(Opened All 7 Days\)/i, ' (७ दिवस सुरू)') : 'सोमवार ते रविवार: सकाळी ९:०० ते संध्याकाळी ५:०० (७ दिवस सुरू)')
+    : (institution?.workingHoursEn || (rawHours && !hasDevanagari(rawHours) ? rawHours : 'Monday - Sunday: 9:00 AM - 5:00 PM (Open All 7 Days)'));
+
+  const taglineText = isMarathi
+    ? (institution?.tagline || 'विद्यामंदिर व ज्युनिअर कॉलेज')
+    : (institution?.taglineEn || (institution?.tagline && !hasDevanagari(institution.tagline) ? institution.tagline : 'Vidyamandir & Junior College'));
+
+  const rawCopyright = websiteSettings?.footerCopyright;
+  const copyrightText = isMarathi
+    ? (rawCopyright || `© ${new Date().getFullYear()} गुरुकुल विद्यामंदिर व गुरुकुल जुनियर कॉलेज, भोसे. सर्व हक्क राखीव.`)
+    : (websiteSettings?.footerCopyrightEn || (rawCopyright && !hasDevanagari(rawCopyright)
+      ? rawCopyright
+      : `© ${new Date().getFullYear()} Gurukul Vidya Mandir And Jr.College Bhose. All rights reserved.`));
 
   return (
     <footer className="bg-gurukul-navy-950 text-slate-300 relative border-t-4 border-gurukul-saffron-500">
@@ -97,20 +118,23 @@ export const Footer = ({ showStaffLink = true }) => {
               <img 
                 src="/gurukul-logo.png" 
                 alt="Gurukul Vidya Mandir And Jr.College Bhose Logo" 
+                width="48"
+                height="48"
+                loading="lazy"
                 className="w-12 h-12 object-contain bg-white/10 backdrop-blur-sm rounded-xl p-1 shadow-lg shrink-0" 
               />
               <div>
-                <h4 className="font-bold text-white text-sm sm:text-base leading-snug">{isMarathi ? 'गुरुकुल विद्यामंदिर व ज्युनिअर कॉलेज, भोसे' : 'Gurukul Vidya Mandir And Jr.College Bhose'}</h4>
+                <h2 className="font-bold text-white text-sm sm:text-base leading-snug">{isMarathi ? 'गुरुकुल विद्यामंदिर व ज्युनिअर कॉलेज, भोसे' : 'Gurukul Vidya Mandir And Jr.College Bhose'}</h2>
                 <p className="text-xs text-gurukul-saffron-400 font-medium">
-                  {institution?.tagline || (isMarathi ? 'विद्यामंदिर व ज्युनिअर कॉलेज' : 'Vidyamandir & Junior College')}
+                  {taglineText}
                 </p>
               </div>
             </div>
 
             <p className="text-xs text-slate-400 leading-relaxed">
               {isMarathi
-                ? 'गुरुकुल विद्यामंदिर व गुरुकुल जुनियर कॉलेज, भोसे (ता. मिरज, जि. सांगली). इ. ५ वी ते १२ वी सैनिक पॅटर्न निवासी स्कूल व कॉलेज. १५ वर्षे अविरत सेवेत, शेकडो विद्यार्थी सरकारी नोकरीत कार्यरत.'
-                : 'Gurukul Vidya Mandir And Jr.College Bhose (Miraj, Sangli). 5th to 12th Std. Sainik Pattern Residential School & College. 15 years in dedicated service with hundreds of successful alumni in civil & defence jobs.'}
+                ? 'गुरुकुल विद्यामंदिर व गुरुकुल जुनियर कॉलेज, भोसे (ता. मिरज, जि. सांगली). प्री-प्रायमरी (Nursery, LKG, UKG) व इ. १ ली ते १२ वी सैनिक पॅटर्न निवासी स्कूल व कॉलेज. १५ वर्षे अविरत सेवेत, शेकडो विद्यार्थी सरकारी नोकरीत कार्यरत.'
+                : 'Gurukul Vidya Mandir And Jr.College Bhose (Miraj, Sangli). Pre-Primary (Nursery, LKG, UKG) & 1st to 12th Std. Sainik Pattern Residential School & College. 15 years in dedicated service with hundreds of successful alumni in civil & defence jobs.'}
             </p>
 
             <div className="pt-2">
@@ -123,58 +147,58 @@ export const Footer = ({ showStaffLink = true }) => {
 
           {/* Column 2: Quick Links */}
           <div>
-            <h4 className="font-bold text-white text-sm mb-4 border-l-2 border-gurukul-saffron-500 pl-2.5">
-              {isMarathi ? 'महत्त्वाचे दुवे (Quick Links)' : 'Quick Links'}
-            </h4>
+            <h2 className="font-bold text-white text-sm mb-4 border-l-2 border-gurukul-saffron-500 pl-2.5">
+              {isMarathi ? 'महत्त्वाचे दुवे' : 'Quick Links'}
+            </h2>
             <ul className="space-y-2 text-xs">
               <li>
                 <Link to="/" className="hover:text-gurukul-saffron-400 transition-colors flex items-center gap-1.5">
-                  <ChevronRight className="w-3 h-3 text-gurukul-saffron-500" /> {isMarathi ? 'मुख्यपृष्ठ (Home)' : 'Home'}
+                  <ChevronRight className="w-3 h-3 text-gurukul-saffron-500" /> {isMarathi ? 'मुख्यपृष्ठ' : 'Home'}
                 </Link>
               </li>
               <li>
                 <Link to="/about" className="hover:text-gurukul-saffron-400 transition-colors flex items-center gap-1.5">
-                  <ChevronRight className="w-3 h-3 text-gurukul-saffron-500" /> {isMarathi ? 'आमच्याबद्दल (About Us)' : 'About Us'}
+                  <ChevronRight className="w-3 h-3 text-gurukul-saffron-500" /> {isMarathi ? 'आमच्याबद्दल' : 'About Us'}
                 </Link>
               </li>
               <li>
                 <Link to="/staff" className="hover:text-gurukul-saffron-400 transition-colors flex items-center gap-1.5">
-                  <ChevronRight className="w-3 h-3 text-gurukul-saffron-500" /> {isMarathi ? 'शिक्षक व कर्मचारी (Staff)' : 'Faculty & Staff'}
+                  <ChevronRight className="w-3 h-3 text-gurukul-saffron-500" /> {isMarathi ? 'शिक्षक व कर्मचारी' : 'Faculty & Staff'}
                 </Link>
               </li>
               <li>
                 <Link to="/vidyamandir" className="hover:text-gurukul-saffron-400 transition-colors flex items-center gap-1.5">
-                  <ChevronRight className="w-3 h-3 text-gurukul-saffron-500" /> {isMarathi ? 'गुरुकुल प्री-प्रायमरी (Nursery, LKG, UKG)' : 'Gurukul Pre-Primary (Nursery, LKG, UKG)'}
+                  <ChevronRight className="w-3 h-3 text-gurukul-saffron-500" /> {isMarathi ? 'गुरुकुल प्री-प्रायमरी' : 'Gurukul Pre-Primary'}
                 </Link>
               </li>
               <li>
                 <Link to="/gurukul-vidyamandir" className="hover:text-gurukul-saffron-400 transition-colors flex items-center gap-1.5">
-                  <ChevronRight className="w-3 h-3 text-gurukul-saffron-500" /> {isMarathi ? 'गुरुकुल विद्यामंदिर (1 ली ते 10 वी)' : 'Gurukul Vidyamandir (1st–10th)'}
+                  <ChevronRight className="w-3 h-3 text-gurukul-saffron-500" /> {isMarathi ? 'गुरुकुल विद्यामंदिर (१ ली ते १० वी)' : 'Gurukul Vidyamandir (1st–10th)'}
                 </Link>
               </li>
               <li>
                 <Link to="/gurukul-junior-college" className="hover:text-gurukul-saffron-400 transition-colors flex items-center gap-1.5">
-                  <ChevronRight className="w-3 h-3 text-gurukul-saffron-500" /> {isMarathi ? 'गुरुकुल जुनियर कॉलेज (11 वी 12 वी)' : 'Gurukul Junior College (11th & 12th)'}
+                  <ChevronRight className="w-3 h-3 text-gurukul-saffron-500" /> {isMarathi ? 'गुरुकुल जुनियर कॉलेज (११ वी १२ वी)' : 'Gurukul Junior College (11th & 12th)'}
                 </Link>
               </li>
               <li>
                 <Link to="/talent-search-academy" className="hover:text-gurukul-saffron-400 transition-colors flex items-center gap-1.5">
-                  <ChevronRight className="w-3 h-3 text-gurukul-saffron-500" /> {isMarathi ? 'टॅलेंट सर्च अकॅडमी (Talent Search)' : 'Talent Search Academy'}
+                  <ChevronRight className="w-3 h-3 text-gurukul-saffron-500" /> {isMarathi ? 'टॅलेंट सर्च अकॅडमी' : 'Talent Search Academy'}
                 </Link>
               </li>
               <li>
                 <Link to="/science-academy" className="hover:text-gurukul-saffron-400 transition-colors flex items-center gap-1.5">
-                  <ChevronRight className="w-3 h-3 text-gurukul-saffron-500" /> {isMarathi ? 'सायन्स अकॅडमी (NEET / JEE / NDA)' : 'Science Academy (NEET/JEE)'}
+                  <ChevronRight className="w-3 h-3 text-gurukul-saffron-500" /> {isMarathi ? 'सायन्स अकॅडमी' : 'Science Academy'}
                 </Link>
               </li>
               <li>
                 <Link to="/computer-institute" className="hover:text-gurukul-saffron-400 transition-colors flex items-center gap-1.5">
-                  <ChevronRight className="w-3 h-3 text-gurukul-saffron-500" /> {isMarathi ? 'कम्प्युटर कोर्सेस (MSCIT, Tally, टायपिंग)' : 'Computer Courses (MSCIT, Tally, Typing)'}
+                  <ChevronRight className="w-3 h-3 text-gurukul-saffron-500" /> {isMarathi ? 'कम्प्युटर इन्स्टिट्यूट' : 'Computer Institute'}
                 </Link>
               </li>
               <li>
                 <Link to="/notices" className="hover:text-gurukul-saffron-400 transition-colors flex items-center gap-1.5">
-                  <ChevronRight className="w-3 h-3 text-gurukul-saffron-500" /> {isMarathi ? 'सूचना पत्रक (Notices)' : 'Notices & Bulletins'}
+                  <ChevronRight className="w-3 h-3 text-gurukul-saffron-500" /> {isMarathi ? 'सूचना पत्रक' : 'Notices & Bulletins'}
                 </Link>
               </li>
             </ul>
@@ -182,9 +206,9 @@ export const Footer = ({ showStaffLink = true }) => {
 
           {/* Column 3: Contact Details */}
           <div>
-            <h4 className="font-bold text-white text-sm mb-4 border-l-2 border-gurukul-saffron-500 pl-2.5">
-              {isMarathi ? 'कॅम्पस संपर्क (Contact)' : 'Campus Contact'}
-            </h4>
+            <h2 className="font-bold text-white text-sm mb-4 border-l-2 border-gurukul-saffron-500 pl-2.5">
+              {isMarathi ? 'कॅम्पस संपर्क' : 'Campus Contact'}
+            </h2>
             <ul className="space-y-3 text-xs">
               <li className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-gurukul-saffron-400 shrink-0 mt-0.5" />
@@ -211,13 +235,13 @@ export const Footer = ({ showStaffLink = true }) => {
 
           {/* Column 4: Admissions & Downloads */}
           <div className="space-y-4">
-            <h4 className="font-bold text-white text-sm border-l-2 border-gurukul-saffron-500 pl-2.5">
+            <h2 className="font-bold text-white text-sm border-l-2 border-gurukul-saffron-500 pl-2.5">
               {isMarathi ? 'प्रवेश व माहिती पत्रक' : 'Admissions & Downloads'}
-            </h4>
+            </h2>
             <p className="text-xs text-slate-400">
               {isMarathi 
-                ? 'चालू शैक्षणिक वर्षामध्ये ५ वी ते १२ वी मराठी व इंग्रजी सेमी तसेच सायन्स व आर्टस् प्रवेश सुरू आहेत.'
-                : 'Admissions are open for 5th to 12th Std. (Marathi & Semi-English Medium) and 11th & 12th Science and Arts.'}
+                ? 'चालू शैक्षणिक वर्षामध्ये प्री-प्रायमरी (Nursery, LKG, UKG), इ. १ ली ते १० वी मराठी व सेमी-इंग्रजी तसेच ११ वी व १२ वी सायन्स व आर्टस् प्रवेश सुरू आहेत.'
+                : 'Admissions are open for Pre-Primary (Nursery, LKG, UKG), 1st to 10th Std. (Marathi & Semi-English Medium), and 11th & 12th Science and Arts.'}
             </p>
 
             <a 
@@ -227,14 +251,14 @@ export const Footer = ({ showStaffLink = true }) => {
               className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold border border-slate-700 transition-colors"
             >
               <Download className="w-4 h-4 text-gurukul-saffron-400" />
-              <span>{isMarathi ? 'माहिती पत्रक डाऊनलोड करा (Brochure)' : 'Download Information Brochure'}</span>
+              <span>{isMarathi ? 'माहिती पत्रक डाऊनलोड करा' : 'Download Information Brochure'}</span>
             </a>
 
             <Link 
               to="/admission-enquiry"
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-gurukul-saffron-500 hover:bg-gurukul-saffron-600 text-white text-xs font-bold shadow-md transition-colors"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-gurukul-saffron-600 hover:bg-gurukul-saffron-700 text-white text-xs font-bold shadow-md transition-colors"
             >
-              <span>{isMarathi ? 'ऑनलाईन प्रवेश अर्ज / Enquiry' : 'Online Admission Enquiry'}</span>
+              <span>{isMarathi ? 'ऑनलाईन प्रवेश अर्ज' : 'Online Admission Enquiry'}</span>
             </Link>
           </div>
 
@@ -244,7 +268,7 @@ export const Footer = ({ showStaffLink = true }) => {
         <div className="mt-12 pt-6 border-t border-slate-800/80 flex flex-col md:flex-row items-center justify-between text-xs text-slate-400 gap-4 text-center md:text-left">
           <p>{copyrightText}</p>
           
-          <div className="flex flex-wrap items-center justify-center md:justify-end gap-3 sm:gap-4 relative">
+          <div className="flex flex-wrap items-center justify-center md:justify-end gap-3 sm:gap-4 relative md:pr-16 2xl:pr-0">
             {/* Backdrop overlay when Admin Menu is open to prevent background buttons/text bleed */}
             {crmMenuOpen && (
               <div 
@@ -273,7 +297,7 @@ export const Footer = ({ showStaffLink = true }) => {
                 <ChevronUp className={`w-3.5 h-3.5 text-yellow-400/80 transition-transform duration-200 shrink-0 ${crmMenuOpen ? 'rotate-180' : ''}`} />
               </button>
 
-              {/* CRM & Admin Profile Popover Menu (opens upward with 100% solid background) */}
+              {/* CRM & Admin Profile Popover Menu (centered in viewport on mobile, opens upward on desktop) */}
               {crmMenuOpen && (
                 <div 
                   className="fixed inset-x-4 bottom-24 mx-auto max-w-sm z-[70] sm:absolute sm:inset-x-auto sm:bottom-full sm:right-0 sm:mb-3 sm:mx-0 sm:w-96 sm:max-w-[calc(100vw-2rem)] sm:z-50 bg-slate-900 rounded-2xl shadow-2xl shadow-black/95 border border-slate-700/90 py-3 animate-in fade-in slide-in-from-bottom-2 text-left ring-1 ring-white/10 overflow-hidden"
@@ -307,7 +331,7 @@ export const Footer = ({ showStaffLink = true }) => {
                   <a
                     href={crmUrls.admin}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="noopener noreferrer nofollow"
                     onClick={() => setCrmMenuOpen(false)}
                     className="flex items-start gap-3 px-4 py-2.5 hover:bg-slate-800 transition-colors group bg-slate-900"
                     style={{ backgroundColor: '#0f172a' }}
@@ -332,7 +356,7 @@ export const Footer = ({ showStaffLink = true }) => {
                   <a
                     href={crmUrls.telecaller}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="noopener noreferrer nofollow"
                     onClick={() => setCrmMenuOpen(false)}
                     className="flex items-start gap-3 px-4 py-2.5 hover:bg-slate-800 border-t border-slate-800/80 transition-colors group bg-slate-900"
                     style={{ backgroundColor: '#0f172a' }}
@@ -361,7 +385,7 @@ export const Footer = ({ showStaffLink = true }) => {
                     <a
                       href={crmUrls.login}
                       target="_blank"
-                      rel="noopener noreferrer"
+                      rel="noopener noreferrer nofollow"
                       onClick={() => setCrmMenuOpen(false)}
                       className="font-bold text-slate-200 hover:text-yellow-400 flex items-center gap-1.5 transition-colors shrink-0"
                     >
@@ -372,7 +396,7 @@ export const Footer = ({ showStaffLink = true }) => {
                       <a
                         href={crmUrls.telecallerRegister}
                         target="_blank"
-                        rel="noopener noreferrer"
+                        rel="noopener noreferrer nofollow"
                         onClick={() => setCrmMenuOpen(false)}
                         className="font-bold text-emerald-400 hover:text-emerald-300 text-[11px] transition-colors"
                         title={isMarathi ? 'समुपदेशक नोंदणी' : 'Telecaller Register'}
@@ -387,12 +411,12 @@ export const Footer = ({ showStaffLink = true }) => {
 
             <span className="text-slate-700">•</span>
             <a 
-              href={`${adminBaseUrl}/login`} 
+              href={`${adminBaseUrl}/admin/login`} 
               target="_blank" 
-              rel="noopener noreferrer" 
+              rel="noopener noreferrer nofollow" 
               className="hover:text-gurukul-saffron-400 transition-colors text-slate-400 hover:text-white"
             >
-              {isMarathi ? 'स्टाफ लॉगिन (Staff Login)' : 'Staff Login'}
+              {isMarathi ? 'स्टाफ लॉगिन' : 'Staff Login'}
             </a>
             <span className="text-slate-700">•</span>
             <button

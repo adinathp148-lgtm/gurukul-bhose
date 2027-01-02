@@ -72,8 +72,8 @@ export const AppRoutes = () => {
       {/* 1. Public Authentication Portals */}
       <Route path="/login" element={<AdminLoginPage />} />
       <Route path="/admin/login" element={<AdminLoginPage />} />
-      <Route path="/register" element={<AdminRegisterPage />} />
-      <Route path="/admin/register" element={<AdminRegisterPage />} />
+      <Route path="/register" element={<Navigate to="/admin/login" replace />} />
+      <Route path="/admin/register" element={<Navigate to="/admin/login" replace />} />
       <Route path="/super-admin/login" element={<SuperAdminLoginPage />} />
       <Route path="/telecaller/login" element={<TelecallerLoginPage />} />
       <Route path="/telecaller/register" element={<TelecallerRegisterPage />} />

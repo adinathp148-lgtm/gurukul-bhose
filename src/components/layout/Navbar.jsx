@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { 
   Menu, 
@@ -18,14 +18,12 @@ import {
   LogIn
 } from 'lucide-react';
 import { useCMS } from '../../contexts/CMSContext';
-import { useAuth } from '../../contexts/AuthContext';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { LanguageSwitcher } from '../common/LanguageSwitcher';
 import { getAdminPanelUrl, getTelecallerPanelUrl } from '../../services/navigation/navigationUrls';
 
 export const Navbar = ({ showAdminLink = true }) => {
   const { institution, websiteSettings } = useCMS();
-  const { currentUser, role } = useAuth();
   const { language, isMarathi } = useLanguage();
   const location = useLocation();
 
@@ -38,9 +36,9 @@ export const Navbar = ({ showAdminLink = true }) => {
   const telecallerBaseUrl = getTelecallerPanelUrl();
 
   const crmUrls = {
-    admin: `${adminBaseUrl}/admin/register`,
+    admin: `${adminBaseUrl}/admin/login`,
     telecaller: `${telecallerBaseUrl}/login`,
-    login: `${adminBaseUrl}/admin/register`
+    login: `${adminBaseUrl}/admin/login`
   };
 
   const isActive = (path) => location.pathname === path;
@@ -63,43 +61,45 @@ export const Navbar = ({ showAdminLink = true }) => {
     setCrmOpen(false);
   };
 
+  const navRef = useRef(null);
+
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') closeMenu();
     };
-    if (mobileMenuOpen) {
-      window.addEventListener('keydown', handleKeyDown);
-    }
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [mobileMenuOpen]);
+    const handleClickOutside = (e) => {
+      if (navRef.current && !navRef.current.contains(e.target)) {
+        setAcademicsOpen(false);
+        setGalleryOpen(false);
+        setCrmOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-white shadow-sm transition-all">
-      {/* 0. Dynamic Website Announcement Bar */}
-      {websiteSettings?.announcementBar?.enabled && websiteSettings?.announcementBar?.text && (
-        <div className="bg-gradient-to-r from-gurukul-saffron-600 to-gurukul-saffron-500 text-white text-xs sm:text-sm py-2 px-4 font-semibold shadow-xs flex items-center justify-center text-center gap-2 flex-wrap">
-          <span className="leading-tight text-center">{websiteSettings.announcementBar.text}</span>
-          {websiteSettings.announcementBar.linkUrl && (
-            <Link 
-              to={websiteSettings.announcementBar.linkUrl} 
-              className="underline text-yellow-200 hover:text-white font-bold inline-flex items-center gap-1 shrink-0 text-center leading-tight"
-            >
-              <span>{websiteSettings.announcementBar.linkText || 'अधिक वाचा →'}</span>
-            </Link>
-          )}
-        </div>
-      )}
+    <header ref={navRef} className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200/80 transition-all">
+      {/* Subtle top saffron-gold institutional accent bar */}
+      <div className="h-1 w-full bg-gradient-to-r from-gurukul-navy-950 via-gurukul-saffron-500 to-gurukul-gold-400" />
 
       {/* Main Navigation Bar */}
       <div className="w-full px-3 sm:px-4 lg:px-5 2xl:px-8">
-        <div className="flex items-center justify-between h-15 sm:h-16 lg:h-16 xl:h-16 2xl:h-17 gap-1.5 xl:gap-2 2xl:gap-6">
+        <div className="flex items-center justify-between h-14 sm:h-16 gap-1.5 xl:gap-2 2xl:gap-6">
           
           {/* Logo & Identity */}
           <Link to="/" className="flex items-center gap-2 sm:gap-2.5 group shrink min-w-0 py-1 text-left">
             <img 
               src={websiteSettings?.logoUrl && websiteSettings.logoUrl !== '/favicon.svg' ? websiteSettings.logoUrl : '/gurukul-logo.png'} 
               alt="Gurukul Vidya Mandir And Jr.College Bhose Logo" 
-              className="w-9 h-9 sm:w-10 sm:h-10 lg:w-10.5 lg:h-10.5 2xl:w-11 2xl:h-11 object-contain group-hover:scale-105 transition-transform shrink-0 drop-shadow-xs" 
+              width="40"
+              height="40"
+              decoding="async"
+              className="w-8 h-8 sm:w-10 sm:h-10 2xl:w-11 2xl:h-11 object-contain group-hover:scale-105 transition-transform shrink-0 drop-shadow-xs" 
             />
             <div className="flex flex-col justify-center text-left min-w-0">
               <span className="block font-black text-[12px] sm:text-sm lg:text-[13px] xl:text-[15px] 2xl:text-base text-gurukul-navy-950 leading-tight tracking-tight text-left line-clamp-2 sm:line-clamp-1 2xl:whitespace-nowrap">
@@ -112,7 +112,7 @@ export const Navbar = ({ showAdminLink = true }) => {
           </Link>
 
           {/* Desktop Nav Links */}
-          <nav className="hidden xl:flex items-center gap-0.5 xl:gap-1 2xl:gap-1.5 text-xs xl:text-[12.5px] 2xl:text-sm font-semibold text-slate-700">
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 2xl:gap-1.5 text-xs xl:text-[13px] 2xl:text-sm font-semibold text-slate-700" aria-label="Main Navigation">
             <Link 
               to="/" 
               className={`h-8 sm:h-8.5 inline-flex items-center justify-center px-2 xl:px-2.5 2xl:px-3 rounded-lg whitespace-nowrap transition-all ${
@@ -136,16 +136,21 @@ export const Navbar = ({ showAdminLink = true }) => {
             </Link>
 
             {/* Academics Dropdown */}
-            <div className="relative">
+            <div
+              className="relative"
+              onMouseEnter={() => {
+                setAcademicsOpen(true);
+                setGalleryOpen(false);
+                setCrmOpen(false);
+              }}
+              onMouseLeave={() => setAcademicsOpen(false)}
+            >
               <button
                 type="button"
+                aria-expanded={academicsOpen}
+                aria-haspopup="true"
                 onClick={() => {
-                  setAcademicsOpen(!academicsOpen);
-                  setGalleryOpen(false);
-                  setCrmOpen(false);
-                }}
-                onMouseEnter={() => {
-                  setAcademicsOpen(true);
+                  setAcademicsOpen(prev => !prev);
                   setGalleryOpen(false);
                   setCrmOpen(false);
                 }}
@@ -160,10 +165,8 @@ export const Navbar = ({ showAdminLink = true }) => {
               </button>
 
               {academicsOpen && (
-                <div 
-                  onMouseLeave={() => setAcademicsOpen(false)}
-                  className="absolute left-0 mt-1 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-100 py-2.5 z-50 animate-in fade-in slide-in-from-top-2 text-left"
-                >
+                <div className="absolute left-0 pt-1.5 z-50">
+                  <div className="w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-200/80 py-2.5 animate-fadeIn text-left">
                   <Link
                     to="/vidyamandir"
                     onClick={closeMenu}
@@ -275,6 +278,7 @@ export const Navbar = ({ showAdminLink = true }) => {
                       </span>
                     </div>
                   </Link>
+                  </div>
                 </div>
               )}
             </div>
@@ -302,16 +306,21 @@ export const Navbar = ({ showAdminLink = true }) => {
             </Link>
 
             {/* Gallery Dropdown */}
-            <div className="relative">
+            <div
+              className="relative"
+              onMouseEnter={() => {
+                setGalleryOpen(true);
+                setAcademicsOpen(false);
+                setCrmOpen(false);
+              }}
+              onMouseLeave={() => setGalleryOpen(false)}
+            >
               <button
                 type="button"
+                aria-expanded={galleryOpen}
+                aria-haspopup="true"
                 onClick={() => {
-                  setGalleryOpen(!galleryOpen);
-                  setAcademicsOpen(false);
-                  setCrmOpen(false);
-                }}
-                onMouseEnter={() => {
-                  setGalleryOpen(true);
+                  setGalleryOpen(prev => !prev);
                   setAcademicsOpen(false);
                   setCrmOpen(false);
                 }}
@@ -326,10 +335,8 @@ export const Navbar = ({ showAdminLink = true }) => {
               </button>
 
               {galleryOpen && (
-                <div 
-                  onMouseLeave={() => setGalleryOpen(false)}
-                  className="absolute left-0 mt-1 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-100 py-2.5 z-50 animate-in fade-in slide-in-from-top-2 text-left"
-                >
+                <div className="absolute left-0 pt-1.5 z-50">
+                  <div className="w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-200/80 py-2.5 animate-fadeIn text-left">
                   <Link
                     to="/gallery"
                     onClick={closeMenu}
@@ -338,7 +345,7 @@ export const Navbar = ({ showAdminLink = true }) => {
                     <ImageIcon className="w-5 h-5 text-gurukul-saffron-500 shrink-0 mt-0.5 group-hover:scale-110 transition-transform" />
                     <div className="text-left flex-1 min-w-0">
                       <span className="block font-bold text-sm text-slate-900 group-hover:text-gurukul-saffron-600 transition-colors whitespace-nowrap">
-                        {isMarathi ? 'फोटो गॅलरी (Photos)' : 'Photo Gallery (Photos)'}
+                        {isMarathi ? 'फोटो गॅलरी' : 'Photo Gallery'}
                       </span>
                       <span className="block text-xs text-slate-500 font-medium mt-0.5 whitespace-nowrap">
                         {isMarathi ? 'कॅम्पस, स्नेहसंमेलन व उपक्रम क्षणचित्रे' : 'Campus, Gatherings & Activities Photos'}
@@ -353,13 +360,14 @@ export const Navbar = ({ showAdminLink = true }) => {
                     <Video className="w-5 h-5 text-red-500 shrink-0 mt-0.5 group-hover:scale-110 transition-transform" />
                     <div className="text-left flex-1 min-w-0">
                       <span className="block font-bold text-sm text-slate-900 group-hover:text-gurukul-saffron-600 transition-colors whitespace-nowrap">
-                        {isMarathi ? 'व्हिडिओ गॅलरी (Videos)' : 'Video Gallery (Videos)'}
+                        {isMarathi ? 'व्हिडिओ गॅलरी' : 'Video Gallery'}
                       </span>
                       <span className="block text-xs text-slate-500 font-medium mt-0.5 whitespace-nowrap">
                         {isMarathi ? 'कॅम्पस टूअर, वृत्त व सांस्कृतिक व्हिडिओ' : 'Campus Tour, News & Cultural Videos'}
                       </span>
                     </div>
                   </Link>
+                  </div>
                 </div>
               )}
             </div>
@@ -388,14 +396,14 @@ export const Navbar = ({ showAdminLink = true }) => {
           </nav>
 
           {/* Action CTAs (Right-aligned, cleanly centered buttons) */}
-          <div className="hidden xl:flex items-center gap-2 xl:gap-2.5 shrink-0">
+          <div className="hidden lg:flex items-center gap-2 xl:gap-2.5 shrink-0">
             {/* Language Switcher */}
             <LanguageSwitcher />
 
             {/* Apply Action Button */}
             <Link 
               to="/admission-enquiry" 
-              className="h-8 sm:h-8.5 inline-flex items-center justify-center px-3.5 xl:px-4 text-xs font-bold text-white bg-gradient-to-r from-gurukul-saffron-600 to-gurukul-saffron-500 hover:from-gurukul-saffron-700 hover:to-gurukul-saffron-600 rounded-lg shadow-xs hover:shadow transition-all whitespace-nowrap shrink-0"
+              className="btn-shimmer h-8 sm:h-8.5 inline-flex items-center justify-center px-3.5 xl:px-4 text-xs font-bold text-white bg-gradient-to-r from-gurukul-saffron-600 to-gurukul-saffron-500 hover:from-gurukul-saffron-700 hover:to-gurukul-saffron-600 rounded-lg shadow-xs hover:shadow-md hover:shadow-orange-500/30 hover:-translate-y-0.5 transition-all whitespace-nowrap shrink-0"
             >
               <span>
                 {isMarathi ? 'प्रवेश अर्ज' : 'Apply Now'}
@@ -404,11 +412,11 @@ export const Navbar = ({ showAdminLink = true }) => {
           </div>
 
           {/* Mobile menu toggle button */}
-          <div className="flex xl:hidden items-center gap-1.5 sm:gap-2 shrink-0">
+          <div className="flex lg:hidden items-center gap-1 sm:gap-2 shrink-0">
             <LanguageSwitcher compact />
             <Link 
               to="/admission-enquiry" 
-              className="hidden sm:inline-flex h-8.5 sm:h-9 items-center justify-center px-2.5 sm:px-3 text-xs sm:text-sm font-bold text-white bg-gurukul-saffron-500 hover:bg-gurukul-saffron-600 rounded-lg whitespace-nowrap shrink-0 shadow-sm"
+              className="hidden sm:inline-flex h-8 sm:h-9 items-center justify-center px-2.5 sm:px-3 text-xs sm:text-sm font-bold text-white bg-gurukul-saffron-500 hover:bg-gurukul-saffron-600 rounded-lg whitespace-nowrap shrink-0 shadow-sm"
             >
               <span>{isMarathi ? 'प्रवेश अर्ज' : 'Apply'}</span>
             </Link>
@@ -427,7 +435,7 @@ export const Navbar = ({ showAdminLink = true }) => {
       {/* Mobile Backdrop Overlay */}
       {mobileMenuOpen && (
         <div 
-          className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-40 xl:hidden animate-fadeIn"
+          className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-40 lg:hidden animate-fadeIn"
           onClick={closeMenu}
           aria-hidden="true"
         />
@@ -436,14 +444,14 @@ export const Navbar = ({ showAdminLink = true }) => {
       {/* Mobile Drawer Navigation */}
       {mobileMenuOpen && (
         <div 
-          className="relative z-50 xl:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-8 space-y-2 max-h-[85vh] overflow-y-auto shadow-2xl text-left"
+          className="relative z-50 lg:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-8 space-y-2 max-h-[85vh] overflow-y-auto shadow-2xl text-left"
           role="dialog"
           aria-modal="true"
           aria-label="Mobile Navigation Menu"
         >
           {/* Mobile Language Switcher Bar */}
           <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
-            <span className="text-sm font-bold text-slate-700 text-left">भाषा निवडा / Select Language:</span>
+            <span className="text-sm font-bold text-slate-700 text-left">{isMarathi ? 'भाषा निवडा:' : 'Select Language:'}</span>
             <LanguageSwitcher />
           </div>
 
@@ -468,7 +476,7 @@ export const Navbar = ({ showAdminLink = true }) => {
 
           {/* Mobile Academics Group */}
           <div className="pt-2 pb-1 px-3 text-xs font-bold uppercase tracking-wider text-slate-400 text-left">
-            {isMarathi ? 'Academics (शाळा व अकॅडमीज)' : 'Academics (School & Academies)'}
+            {isMarathi ? 'शैक्षणिक विभाग व अकॅडमीज' : 'Academics & Academies'}
           </div>
           <Link 
             to="/vidyamandir" 
@@ -549,7 +557,7 @@ export const Navbar = ({ showAdminLink = true }) => {
 
           {/* Mobile Gallery Group */}
           <div className="pt-2 pb-1 px-3 text-xs font-bold uppercase tracking-wider text-slate-400 text-left">
-            {isMarathi ? 'गॅलरी (Gallery & Videos)' : 'Media (Gallery & Videos)'}
+            {isMarathi ? 'गॅलरी व व्हिडिओ' : 'Gallery & Videos'}
           </div>
           <Link 
             to="/gallery" 
@@ -557,7 +565,7 @@ export const Navbar = ({ showAdminLink = true }) => {
             className="flex items-center gap-2.5 pl-6 pr-3 py-2 text-sm font-semibold text-slate-700 hover:text-gurukul-saffron-600 hover:bg-orange-50/50 rounded-lg transition-colors text-left"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-gurukul-saffron-500 shrink-0" />
-            <span className="text-left">{isMarathi ? 'फोटो गॅलरी (Photos)' : 'Photo Gallery (Photos)'}</span>
+            <span className="text-left">{isMarathi ? 'फोटो गॅलरी' : 'Photo Gallery'}</span>
           </Link>
           <Link 
             to="/videos" 
@@ -565,7 +573,7 @@ export const Navbar = ({ showAdminLink = true }) => {
             className="flex items-center gap-2.5 pl-6 pr-3 py-2 text-sm font-semibold text-slate-700 hover:text-gurukul-saffron-600 hover:bg-orange-50/50 rounded-lg transition-colors text-left"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-gurukul-saffron-500 shrink-0" />
-            <span className="text-left">{isMarathi ? 'व्हिडिओ गॅलरी (Videos)' : 'Video Gallery (Videos)'}</span>
+            <span className="text-left">{isMarathi ? 'व्हिडिओ गॅलरी' : 'Video Gallery'}</span>
           </Link>
           <Link 
             to="/notices" 
@@ -590,7 +598,7 @@ export const Navbar = ({ showAdminLink = true }) => {
             onClick={closeMenu}
             className="flex items-center justify-center px-3 py-3 rounded-lg text-base font-bold bg-gurukul-saffron-500 hover:bg-gurukul-saffron-600 text-white text-center shadow-md transition-colors"
           >
-            <span className="text-center">{isMarathi ? 'ऑनलाईन प्रवेश अर्ज करा (Apply Now)' : 'Apply Online for Admission'}</span>
+            <span className="text-center">{isMarathi ? 'ऑनलाईन प्रवेश अर्ज करा' : 'Apply Online for Admission'}</span>
           </Link>
         </div>
       )}

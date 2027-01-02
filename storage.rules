@@ -7,21 +7,19 @@ service firebase.storage {
       return request.auth != null;
     }
 
-    function getUserRole() {
-      return ('role' in request.auth.token) ? request.auth.token.role :
-        firestore.exists(/databases/(default)/documents/users/$(request.auth.uid)) ?
-          firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.role :
-        firestore.exists(/databases/(default)/documents/admins/$(request.auth.uid)) ?
-          firestore.get(/databases/(default)/documents/admins/$(request.auth.uid)).data.role :
-        '';
+    function isAuthorizedAdmin() {
+      return isAuthenticated() &&
+        request.auth.uid == 'enKYgJ9SRnPayiOlmQkZWk66MMt1' &&
+        request.auth.token.email != null &&
+        request.auth.token.email.lower() == 'gurukulbhose@gmail.com';
     }
     
     function isAdmin() {
-      return isAuthenticated() && getUserRole() in ['admin', 'super_admin', 'superadmin'];
+      return isAuthorizedAdmin();
     }
     
     function isSuperAdmin() {
-      return isAuthenticated() && getUserRole() in ['super_admin', 'superadmin'];
+      return isAuthorizedAdmin();
     }
 
     // Validation Helpers
